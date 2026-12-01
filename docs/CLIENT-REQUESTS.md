@@ -831,3 +831,9 @@ signed-in admin (assumed, not confirmed). The admin list showed only 500.
 - E1: placed on: every page's footer (30 pages), the home page, About Us, top of
   Events ("Get new events by email"), top of Open Calls, articles (kept).
   Each signup records where it came from. Admin list shows everyone.
+
+- AI tuning (owner "PROCEED", 2026-12-01; Julie 01/12 asked about duplicates): exact
+  copies of live events skipped (counted in History); reworded titles and twin
+  drafts flagged; "no chapter" quiet for galleries outside chapters; ended drafts
+  out of the queue; soonest-ending first; 10 event pages per gallery; Keep both
+  explained. Live dry run: 1 skipped, 1 newly flagged, 4 twins, 6 ended.

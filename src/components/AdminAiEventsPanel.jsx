@@ -6,7 +6,7 @@ import ThumbImage from "@/components/ThumbImage";
 import { useDataRevision } from "@/lib/dataRevision";
 import { loadAll } from "@/lib/loadAll";
 import { CHAPTER_OPTIONS } from "@/lib/chaptersData";
-import { CHAPTER_ZONES, EVENT_TYPES, dateRange, daysWaiting, draftSection, isSocial, listingFits, siteKey } from "@/lib/aiEvents";
+import { CHAPTER_ZONES, EVENT_TYPES, dateRange, daysWaiting, draftLastDay, draftSection, isSocial, listingFits, siteKey } from "@/lib/aiEvents";
 
 /**
  * Admin → AI Events (C8): review what the weekly check found, choose which
@@ -85,7 +85,9 @@ export default function AdminAiEventsPanel() {
 
   if (loading) return <div className="flex justify-center py-10"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
 
-  const rows = drafts.filter((d) => draftSection(d) === section);
+  // Soonest-ending first, so nothing runs out while waiting; undated last.
+  const rows = drafts.filter((d) => draftSection(d) === section)
+    .sort((a, b) => (section === "history" ? 0 : (draftLastDay(a) || "9999").localeCompare(draftLastDay(b) || "9999")));
   const lastRun = runs[0];
   return (
     <div className="border border-border bg-card p-4 sm:p-6" data-testid="ai-events">
@@ -152,7 +154,7 @@ function DraftRow({ d, from, busy, editing, setEditing, act, dup, trial }) {
       <p className="break-words font-heading text-xl">{d.title}</p>
       <p className="mt-1 text-sm text-muted-foreground [overflow-wrap:anywhere]">
         {dateRange(d)}{d.start_time ? ` · ${String(d.start_time).slice(0, 5)}` : ""} · {[d.venue, d.address, d.chapter].filter(Boolean).join(", ") || "location missing"} · {d.event_type}
-        {STATE[d.state] ? ` · ${STATE[d.state]}` : ""}
+        {STATE[d.state] ? ` · ${STATE[d.state]}` : ["new", "changes"].includes(d.state) && draftSection(d) === "history" ? " · Ended before it was reviewed" : ""}
         {late ? " · No reply from the organiser" : d.state === "awaiting_organiser" ? ` · waiting ${daysWaiting(d)} day${daysWaiting(d) === 1 ? "" : "s"}` : ""}
       </p>
       {from && <p className="mt-1 font-mono-caps text-[10px] text-muted-foreground">Found on: {from.name}</p>}
@@ -174,6 +176,7 @@ function DraftRow({ d, from, busy, editing, setEditing, act, dup, trial }) {
             <button type="button" className={btn} disabled={busy} onClick={() => act(d, "update_existing")}>Update existing</button>
             <button type="button" className={btn} disabled={busy} onClick={() => act(d, "reject", {}, "Duplicate")}>Skip</button>
           </div>
+          <p className="mt-2 text-xs text-muted-foreground"><b>Skip</b>: it is the same event (it will not come back). <b>Update existing</b>: same event, use these new details. <b>Keep both</b>: only if it is a different event.</p>
         </div>
       )}
       {d.evidence?.date_text && <p className="mt-2 text-xs text-muted-foreground">On the page: “{d.evidence.date_text}”</p>}
@@ -377,7 +380,7 @@ function Runs({ runs }) {
           return (
             <li key={r.id} className="py-3 text-sm">
               <details>
-                <summary className="cursor-pointer">{when(r.started_at)} · {r.status} · {res.length} of {(r.source_ids || []).length} checked · {res.reduce((n, x) => n + (x.found || 0), 0)} drafts · {bad.length} could not be checked · AI ${Number(r.cost_usd || 0).toFixed(3)} · {r.report_sent_at ? "email sent" : r.report_error || "no email"}</summary>
+                <summary className="cursor-pointer">{when(r.started_at)} · {r.status} · {res.length} of {(r.source_ids || []).length} checked · {res.reduce((n, x) => n + (x.found || 0), 0)} drafts · {res.reduce((n, x) => n + (x.onSite || 0), 0)} already on the site, skipped · {bad.length} could not be checked · AI ${Number(r.cost_usd || 0).toFixed(3)} · {r.report_sent_at ? "email sent" : r.report_error || "no email"}</summary>
                 <ul className="mt-2 space-y-1 pl-4 text-xs text-muted-foreground">
                   {res.map((x, i) => <li key={i}>{x.name}: {STATUS[x.status] || x.status}{x.detail ? ` (${x.detail})` : ""} · {x.found || 0} drafts</li>)}
                 </ul>

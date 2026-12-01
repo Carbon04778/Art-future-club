@@ -426,10 +426,14 @@ export function checkEvent(e, text, { today, source = {}, pageUrl, others = [], 
   // ...nor is another event's title.
   if (venue && (others.some((o) => words(o) === words(venue)) || norm(venue) === norm(city) || CHAPTER_NAMES.some((c) => norm(c) === norm(venue)))) venue = null;
   let chapter = chapterFor(city) || chapterFor(address) || chapterFor(venue);
-  if (!chapter && city) { chapter = "Other"; flag("chapter", `City on the page: ${city}. No matching chapter.`); }
+  // A gallery whose own listing is outside every chapter: "Other" is expected,
+  // so it is a quiet note, not a warning (35 of 79 warnings on 2026-12-01).
+  const outside = !!source.city && singlePlace(source.city) && !chapterFor(source.city);
+  const soft = (field, message) => flags.push({ field, message, soft: true });
+  if (!chapter && city) { chapter = "Other"; (outside ? soft : flag)("chapter", `City on the page: ${city}. No matching chapter.`); }
   if (!chapter && source.city && singlePlace(source.city)) {
-    chapter = chapterFor(source.city);
-    if (chapter) flag("chapter", `City taken from the gallery's listing (${source.city}), not the page.`);
+    chapter = chapterFor(source.city) || "Other";
+    soft("chapter", `City taken from the gallery's listing (${source.city}).`);
   }
   if (!chapter) flag("chapter", "City not clear. This gallery may have more than one location.");
   if (!venue && source.name) { venue = source.name; flag("venue", "Venue taken from the gallery's listing, not the page."); }
@@ -512,24 +516,49 @@ export function classify(c, drafts, events, sourceName = "", elsewhere = []) {
   if (pub) return c.start_date ? { action: "update", key, update_of: pub.event_id } : { action: "skip", key };
 
   const day = (x) => (x ? String(x).slice(0, 10) : null);
+  const placeOf = (e) => [e.venue, e.organizer_name].map(norm).filter(Boolean);
+  const nearBy = (e) => placeOf(e).some((p) => p === norm(c.venue) || p === norm(sourceName) || (p.length > 5 && norm(sourceName).includes(p)));
+  const overlaps = (s, e) => !c.start_date || !s || (s <= (c.end_date || c.start_date) && (e || s) >= c.start_date);
   const dup = events.find((e) => {
     const k = matchKey(e.title);
     const alike = k === key || (Math.min(k.length, key.length) >= 8 && (k.includes(key) || key.includes(k)));
     if (!alike) return false;
-    const place = [e.venue, e.organizer_name].map(norm).filter(Boolean);
-    const near = place.some((p) => p === norm(c.venue) || p === norm(sourceName) || (p.length > 5 && norm(sourceName).includes(p)));
     const es = day(e.start_date), ee = day(e.end_date) || es;
-    const overlap = !c.start_date || (es <= (c.end_date || c.start_date) && ee >= c.start_date);
-    return overlap && (near || (k === key && day(e.start_date) === c.start_date));
+    return overlaps(es, ee) && (nearBy(e) || (k === key && es === c.start_date));
   });
+  // Exactly what is already on the site: same title, same dates, same place.
+  // Not a draft at all (25 of 30 rejections checked on 2026-12-01 were these).
+  if (dup && matchKey(dup.title) === key && c.start_date && day(dup.start_date) === c.start_date && (day(dup.end_date) || null) === (c.end_date || null) && nearBy(dup)) {
+    return { action: "skip", key, reason: "on_site", duplicate_of: dup.id };
+  }
+  // Same show, reworded title: shared main words, same place, overlapping dates.
+  const like = dup || events.find((e) => nearBy(e) && overlaps(day(e.start_date), day(e.end_date) || day(e.start_date)) && similarTitle(e.title, c.title));
   // The same show found on another website and still waiting.
   const twin = elsewhere.find((d) => d.match_key === key && key.length >= 8 && c.start_date && sameDates(d) && ["new", "changes", "checked", "awaiting_organiser", "published"].includes(d.state));
-  return { action: "draft", key, duplicate_of: dup?.id || null, twin: twin || null };
+  // The same gallery has a waiting draft that reads like this one.
+  const sibling = drafts.find((d) => d.match_key !== key && ["new", "changes"].includes(d.state) && similarTitle(d.title || d.match_key, c.title) && overlaps(d.start_date, d.end_date || d.start_date));
+  return { action: "draft", key, duplicate_of: like?.id || null, twin: twin || null, sibling: sibling || null };
 }
+
+const STOP = new Set("the and for with from new solo show exhibition exhibitions group gallery galerie art arts works work presents featuring curated by of a an in at on to des der die la le el di del".split(" "));
+/** Main words of a title, without small words, dates or numbers. */
+export const titleWords = (t) => new Set(matchKey(t).split(" ").filter((w) => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w)));
+/** Do two titles share most of their main words? ("Roger Ballen. The Works: Drawing meets Photography" / "roger ballen.! drawing meets photography") */
+export function similarTitle(a, b) {
+  const x = titleWords(a), y = titleWords(b);
+  const both = [...x].filter((w) => y.has(w)).length;
+  return both >= 2 && both / Math.min(x.size, y.size) >= 0.6;
+}
+
+/** The last day of a draft, or "" when it has no date. */
+export const draftLastDay = (d) => d.end_date || d.start_date || "";
 
 /** Which Admin section a draft belongs in. */
 export function draftSection(d, now = Date.now()) {
   if (d.state === "new" || d.state === "changes") {
+    // Ended while waiting: out of the way, into History.
+    const today = new Date(now).toISOString().slice(0, 10);
+    if (draftLastDay(d) && draftLastDay(d) < today) return "history";
     if (d.duplicate_of) return "duplicates";
     if (d.state === "changes" || d.update_of || (d.flags || []).some((f) => !f.soft)) return "checking";
     return "ready";

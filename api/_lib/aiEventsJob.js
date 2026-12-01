@@ -10,7 +10,7 @@ import { EVENT_TYPES, checkEvent, classify, eventPageLinks, hostOf, isPrivateIp,
 export const UA = "ArtFutureClub-Events/1.0 (+https://www.artfutureclub.com)";
 const MODEL = "mistral-small-latest";
 const PRICE_IN = 0.15e-6, PRICE_OUT = 0.6e-6;
-const MAX_BYTES = 3_000_000, PAGE_CHARS = 24_000, MAX_DETAILS = 5;
+const MAX_BYTES = 3_000_000, PAGE_CHARS = 24_000, MAX_DETAILS = 10;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ---------------------------------------------------------------- database */
@@ -224,7 +224,7 @@ export async function startRun(db, trigger) {
 }
 
 /** Saves what one site gave. `pool` is every earlier draft, of every site. */
-async function saveSite(db, run, source, r, events, pool, listings) {
+async function saveSite(db, run, source, r, events, pool, listings, tally = {}) {
   let found = 0;
   const host = hostOf(source.url);
   for (const raw of r.events) {
@@ -232,7 +232,8 @@ async function saveSite(db, run, source, r, events, pool, listings) {
     // The same website may have been read through another listing before.
     const here = (d) => d.source_id === source.id || (host && hostOf(d.source_url) === host);
     const k = classify(c, pool.filter(here), events, source.name, pool.filter((d) => !here(d)));
-    if (k.action === "skip") continue;
+    if (k.action === "skip") { if (k.reason === "on_site") tally.onSite = (tally.onSite || 0) + 1; continue; }
+    if (k.sibling) c.flags = [...c.flags, { field: "duplicate", message: `Looks like another waiting draft from this gallery: "${String(k.sibling.title || "").slice(0, 80)}".` }];
     if (k.twin) c.flags = [...c.flags, { field: "duplicate", message: `The same show was also found on ${hostOf(k.twin.source_url)}.` }];
     const row = { ...c, source_id: source.id, run_id: run.id, match_key: k.key, duplicate_of: k.duplicate_of || null, update_of: k.update_of || null };
     const saved = await db.insert("ai_event_draft", row);
@@ -263,7 +264,7 @@ export async function stepRun(db, cfg) {
   const events = todo.length ? await all(db, `event?start_date=gte.${since}&select=id,title,venue,organizer_name,start_date,end_date&order=id`) : [];
   const [sources, pool, listings] = todo.length ? await Promise.all([
     all(db, "ai_event_source?select=*&order=name,id"),
-    all(db, "ai_event_draft?select=id,source_id,state,match_key,start_date,end_date,event_id,source_url&order=id"),
+    all(db, "ai_event_draft?select=id,source_id,state,match_key,title,start_date,end_date,event_id,source_url&order=id"),
     all(db, "collector_profile?website=not.is.null&select=id,display_name,based_in,website,user_id&order=id"),
   ]) : [[], [], []];
   const byId = new Map(sources.map((s) => [s.id, s]));
@@ -295,9 +296,10 @@ export async function stepRun(db, cfg) {
       }
       const r = await reader(source, { key, today });
       let found = 0, status = r.status, detail = r.detail;
-      try { found = await saveSite(db, run, source, r, events, pool, listingsOf(source, bySite)); } catch (e) { status = "error"; detail = `could not save: ${String(e.message).slice(0, 100)}`; }
+      const tally = {};
+      try { found = await saveSite(db, run, source, r, events, pool, listingsOf(source, bySite), tally); } catch (e) { status = "error"; detail = `could not save: ${String(e.message).slice(0, 100)}`; }
       await db.update(`ai_event_source?id=eq.${id}`, { last_checked: new Date().toISOString(), last_status: status, last_detail: detail || null, ...(status === "ok" && !r.partial ? { last_hash: r.hash } : {}) });
-      await record({ source_id: id, name: source.name, status, detail, found, cost: r.cost });
+      await record({ source_id: id, name: source.name, status, detail, found, onSite: tally.onSite || 0, cost: r.cost });
     }
   };
   await Promise.all(Array.from({ length: concurrency }, worker));

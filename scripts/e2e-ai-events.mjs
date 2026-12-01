@@ -86,9 +86,11 @@ try {
   R.ok("Run", "blocked and not-allowed sites reported", run.results.find((x) => x.name === "Gagosian")?.status === "blocked" && run.results.find((x) => /Jockey/.test(x.name))?.status === "robots");
   R.ok("Run", "report email: says it is not set up, nothing sent", !run.report_sent_at && /not set up/.test(run.report_error || ""), run.report_error);
   R.ok("Run", "nothing published", (await count("event")) === before.event);
-  const EXP = { "Against the Wind": ["2026-10-22", "2027-01-16"], "Giorgio Griffa": ["2026-10-16", "2027-01-30"], "The Studio": ["2026-10-12", "2026-12-18"], "Kim Lim, Source": ["2026-09-17", "2027-01-30"], "Regina Cassolo Bracchi": ["2026-11-26", "2027-01-29"], "Oh Haji: Becoming Flowers": ["2026-11-14", "2027-02-28"] };
+  const EXP = { "Against the Wind": ["2026-10-22", "2027-01-16"], "Giorgio Griffa": ["2026-10-16", "2027-01-30"], "The Studio": ["2026-10-12", "2026-12-18"], "Oh Haji: Becoming Flowers": ["2026-11-14", "2027-02-28"] };
   const wrong = Object.entries(EXP).filter(([t, [s, e]]) => { const d = drafts.find((x) => x.title === t); return !d || d.start_date !== s || d.end_date !== e; }).map((x) => x[0]);
-  R.ok("Drafts", "six hand-checked events saved with the right dates", wrong.length === 0, wrong.join(", "));
+  R.ok("Drafts", "hand-checked events saved with the right dates", wrong.length === 0, wrong.join(", "));
+  // Already on TEST with the same title, dates and gallery: skipped, and counted.
+  R.ok("Drafts", "shows already on the site are skipped, not drafted", !drafts.some((d) => /Kim Lim|Regina Cassolo/.test(d.title)) && run.results.reduce((n, x) => n + (x.onSite || 0), 0) >= 2, `${run.results.reduce((n, x) => n + (x.onSite || 0), 0)} skipped`);
   R.ok("Drafts", "no ended event saved", drafts.every((d) => !(d.end_date || d.start_date) || (d.end_date || d.start_date) >= run.started_at.slice(0, 10)));
   R.ok("Drafts", "every draft has its source link", drafts.every((d) => /^https?:/.test(d.source_url)));
   R.ok("Drafts", "unclear details are flagged", drafts.filter((d) => !d.start_date || !d.chapter).every((d) => d.flags.length));

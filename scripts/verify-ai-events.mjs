@@ -160,7 +160,31 @@ check("rejected, new dates: suggested again", A.classify(d0, [dr({ state: "rejec
 check("published, dates changed: update for review", A.classify(d0, [dr({ state: "published", event_id: "e1", start_date: "2026-12-01" })], []).update_of === "e1");
 check("open draft is not doubled", A.classify(d0, [dr({ start_date: "2026-12-01" })], []).action === "skip");
 const live = { id: "L", title: "Quiet & Light", venue: "Gee", start_date: "2026-12-05T10:00:00Z", end_date: "2027-01-20T10:00:00Z" };
-check("already on the site: flagged duplicate", A.classify(d0, [], [live], "Gee").duplicate_of === "L");
+check("exactly what is on the site (title, dates, place): not a draft at all", A.classify(d0, [], [live], "Gee").action === "skip" && A.classify(d0, [], [live], "Gee").reason === "on_site");
+check("same show, other end date: a draft, flagged as possible duplicate", A.classify(d0, [], [{ ...live, end_date: "2027-02-20T10:00:00Z" }], "Gee").action === "draft" && A.classify(d0, [], [{ ...live, end_date: "2027-02-20T10:00:00Z" }], "Gee").duplicate_of === "L");
+check("same title elsewhere in town: never skipped", A.classify(d0, [], [{ ...live, venue: "Other Place", organizer_name: "Other" }], "Gee").action === "draft");
+{
+  // From live, 2026-12-01: titles reworded by the gallery or by Julie.
+  const show = (title, x = {}) => ({ ...d0, title, start_date: "2026-11-05", end_date: "2027-03-28", venue: "Christophe Guye Galerie", ...x });
+  const pub = { id: "P", title: "Words unspoken reveal undisclosed truths", venue: "Galleri Format", organizer_name: "Christophe Guye Galerie", start_date: "2026-11-06T12:00:00Z", end_date: "2027-02-28T12:00:00Z" };
+  check("reworded title, same gallery, overlapping dates: flagged", A.classify(show("Truths undisclosed reveal unspoken words"), [], [pub], "Christophe Guye Galerie").duplicate_of === "P");
+  check("titles sharing main words", A.similarTitle("Roger Ballen. The Works: Drawing meets Photography", "roger ballen.! drawing meets photography") && !A.similarTitle("Somewhere", "Jennifer Brou | Somewhere Still") && !A.similarTitle("Summer Group Show", "Winter Group Show"));
+  const waiting = [{ id: "W", title: "Roger Ballen. The Works: Drawing meets Photography", match_key: A.matchKey("Roger Ballen. The Works: Drawing meets Photography"), state: "new", start_date: "2026-10-16", end_date: "2027-02-21" }];
+  check("two drafts of one show from the same gallery: the second is marked", A.classify(show("roger ballen.! drawing meets photography", { start_date: "2026-11-06", end_date: "2027-03-14" }), waiting, [], "Christophe Guye Galerie").sibling?.id === "W");
+  check("rejected stays rejected under the same dates", A.classify(show("X Y Z show"), [{ match_key: A.matchKey("X Y Z show"), state: "rejected", start_date: "2026-11-05", end_date: "2027-03-28" }], []).action === "skip");
+}
+{
+  const out = (x) => A.checkEvent({ ...base, ...oneDay, city: x.city ?? null }, "Day\n5 December 2026\n" + (x.page || ""), { ...opt, source: { name: "G", city: x.listing } });
+  let z = out({ city: "Boston", page: "Boston", listing: "Boston" });
+  check("gallery outside the chapters: 'Other' is a quiet note", z.chapter === "Other" && z.flags.filter((f2) => f2.field === "chapter").every((f2) => f2.soft));
+  z = out({ city: "Boston", page: "Boston", listing: "Hong Kong" });
+  check("Hong Kong gallery, show in Boston: still a warning", z.flags.some((f2) => f2.field === "chapter" && !f2.soft));
+  z = out({ listing: "Maine" });
+  check("no city on the page, gallery outside the chapters: Other, quietly", z.chapter === "Other" && !z.flags.some((f2) => f2.field === "chapter" && !f2.soft));
+  z = out({ listing: "Hong Kong, London" });
+  check("gallery in two cities, no city on the page: a warning", z.flags.some((f2) => f2.field === "chapter" && !f2.soft));
+}
+check("ended while waiting: into History", A.draftSection({ state: "new", end_date: "2026-09-10", flags: [] }, Date.parse("2026-12-01T12:00:00Z")) === "history" && A.draftSection({ state: "new", end_date: "2026-12-01", flags: [] }, Date.parse("2026-12-01T12:00:00Z")) === "ready" && A.draftSection({ state: "new", flags: [] }, Date.parse("2026-12-01T12:00:00Z")) === "ready");
 check("same title, other place and time: not a duplicate", A.classify(d0, [], [{ ...live, venue: "Zed", start_date: "2026-11-30T10:00:00Z" }], "Gee").duplicate_of === null);
 check("same place, long over: not a duplicate", A.classify(d0, [], [{ ...live, start_date: "2025-01-01T10:00:00Z", end_date: "2025-02-01T10:00:00Z" }], "Gee").duplicate_of === null);
 check("sections", A.draftSection({ state: "new", flags: [] }) === "ready" && A.draftSection({ state: "new", flags: [1] }) === "checking" && A.draftSection({ state: "new", duplicate_of: "x" }) === "duplicates" && A.draftSection({ state: "published" }) === "history" && A.draftSection({ state: "awaiting_organiser" }) === "organiser");
