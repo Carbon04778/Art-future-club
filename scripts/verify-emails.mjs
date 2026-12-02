@@ -70,7 +70,7 @@ function memDb(rows = {}) {
 }
 const sent = [];
 const mail = async (_u, o) => { sent.push(JSON.parse(o.body)); return new Response(JSON.stringify({ id: `p${sent.length}` })); };
-const cfg = { resendKey: "k", from: "AFC <hello@afc.com>", siteUrl: site, mail };
+const cfg = { provider: "resend", key: "k", from: "AFC <hello@afc.com>", siteUrl: site, mail };
 const q = (x) => ({ id: `o${Math.random()}`, status: "queued", attempts: 0, send_after: new Date(0).toISOString(), created_date: new Date().toISOString(), data: {}, ...x });
 
 let db = memDb({ profiles: [{ id: "u1", email: "Ann@x.com", full_name: "Ann Lee" }, { id: "u2", email: "bo@x.com", full_name: "Bo" }] });
@@ -118,7 +118,7 @@ r = await drain(db, cfg);
 check("sending off: nothing goes out", r.off && sent.length === 0);
 check("…and old emails are dropped, not sent in a flood later", db.T.email_outbox[0].status === "skipped" && db.T.email_outbox[1].status === "queued");
 db.T.email_settings[0].enabled = true;
-check("email service not set up: says so", (await drain(db, { ...cfg, resendKey: "" })).off === true);
+check("email service not set up: says so", (await drain(db, { ...cfg, key: "" })).off === true);
 
 db = memDb({ profiles: [{ id: "u1", email: "ann@x.com" }] });
 db.T.email_outbox.push(q({ kind: "inquiry", to_user: "u1" }), q({ kind: "inquiry", to_user: "u1", id: "o2" }));
@@ -158,6 +158,18 @@ db.T.email_outbox.forEach((x) => { x.created_date = old(16); });
 await daily(db, { now }); db.T.email_outbox.forEach((x) => { x.created_date = old(16); });
 c = await daily(db, { now });
 check("never more than 3 times", c.start_profile === 0 && db.T.email_outbox.filter((x) => x.kind === "start_profile").length === 3);
+
+/* ---- Brevo (the club's service) */
+{
+  const { mailConfig, parseFrom, sendMail } = await import("../api/_lib/sendmail.js");
+  check("Brevo chosen when its key is set", mailConfig({ BREVO_API_KEY: "b", RESEND_API_KEY: "r", REPORT_FROM_EMAIL: "x" }).provider === "brevo" && mailConfig({ RESEND_API_KEY: "r" }).provider === "resend" && mailConfig({}).provider === null);
+  check("sender name and address read", JSON.stringify(parseFrom("Art Future Club <hello@artfutureclub.com>")) === JSON.stringify({ name: "Art Future Club", email: "hello@artfutureclub.com" }) && parseFrom("hello@x.com").email === "hello@x.com");
+  let got = null;
+  const id = await sendMail({ provider: "brevo", key: "kb", from: "Art Future Club <hello@artfutureclub.com>", mail: async (u, o) => { got = { u, o, b: JSON.parse(o.body) }; return new Response('{"messageId":"<m1@brevo>"}', { status: 201 }); } }, { to: ["a@x.com"], subject: "S", html: "<p>H</p>", text: "H", headers: { "List-Unsubscribe": "<https://x>" }, key: "afc-1" });
+  check("Brevo: right address, key header and body", got.u === "https://api.brevo.com/v3/smtp/email" && got.o.headers["api-key"] === "kb" && got.b.sender.email === "hello@artfutureclub.com" && got.b.to[0].email === "a@x.com" && got.b.htmlContent === "<p>H</p>" && !("textContent" in got.b) && got.b.headers["List-Unsubscribe"] === "<https://x>" && id === "<m1@brevo>");
+  let e = null; try { await sendMail({ provider: "brevo", key: "kb", from: "a@b.c", mail: async () => new Response('{"code":"unauthorized","message":"Key not found"}', { status: 401 }) }, { to: "a@x.com", subject: "S", html: "h" }); } catch (x) { e = x; }
+  check("Brevo refusal reported with its reason", e?.status === 401 && /Key not found/.test(e.message));
+}
 
 /* ---- endpoints */
 const call = async (h, req) => { const res = { setHeader() {}, end(b) { this.body = JSON.parse(b); } }; await h({ headers: {}, url: "/api/x", query: {}, ...req }, res); return res; };

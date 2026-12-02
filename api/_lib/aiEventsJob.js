@@ -3,6 +3,7 @@
  * the report. Never writes public.event. See src/lib/aiEvents.js for the rules
  * and migration 034 for approvals. (_lib: Vercel does not expose this file.)
  */
+import { mailReady, sendMail } from "./sendmail.js";
 import { createHash } from "node:crypto";
 import { lookup } from "node:dns/promises";
 import { EVENT_TYPES, checkEvent, classify, eventPageLinks, hostOf, isPrivateIp, mergeDetail, pageLayout, pageText, placeDraft, plain, reportEmail, robotsAllows, shareImage, siteKey } from "../../src/lib/aiEvents.js";
@@ -322,7 +323,10 @@ function listingsOf(source, bySite) {
   return same.slice().sort((a, b) => Number(b.id === source.listing_id) - Number(a.id === source.listing_id));
 }
 
-export async function sendReport(db, run, { resendKey, from, siteUrl, mail = fetch }) {
+export async function sendReport(db, run, { mailer, siteUrl, mail, resendKey, from }) {
+  // Older callers (and tests) pass a Resend key directly.
+  const m0 = mailer || { provider: resendKey ? "resend" : null, key: resendKey, from };
+  const mcfg = { ...m0, mail: mail || m0.mail };
   const [s] = await db.get("ai_event_settings?select=*");
   // The site's email switch and test mode apply here too (Batch F, 037).
   // Missing before migration 037: the report then works as before.
@@ -330,7 +334,7 @@ export async function sendReport(db, run, { resendKey, from, siteUrl, mail = fet
   const ok = (x) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
   let to = [...new Set([...(s?.report_emails || []), ...(es?.admin_emails || [])].map((x) => String(x).toLowerCase()))].filter(ok);
   const save = (x) => db.update(`ai_event_run?id=eq.${run.id}`, x);
-  if (!resendKey || !from) { await save({ report_error: "Email is not set up yet." }); return false; }
+  if (!mailReady(mcfg)) { await save({ report_error: "Email is not set up yet." }); return false; }
   if (es && !es.enabled) { await save({ report_error: "Email sending is off (Admin → Emails)." }); return false; }
   if (!to.length) { await save({ report_error: "No report email address saved." }); return false; }
   let prefix = "";
@@ -344,8 +348,7 @@ export async function sendReport(db, run, { resendKey, from, siteUrl, mail = fet
   const m = reportEmail({ run, drafts, siteUrl, trial: s.trial_mode, totalSources: run.source_ids.length });
   try {
     // The key makes a repeated call send one email, not two.
-    const r = await mail("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json", "Idempotency-Key": `ai-events-${run.id}` }, body: JSON.stringify({ from, to, subject: prefix + m.subject, html: m.html }), signal: AbortSignal.timeout(20000) });
-    if (!r.ok) throw new Error(`Email service error ${r.status}`);
+    await sendMail(mcfg, { to, subject: prefix + m.subject, html: m.html, key: `ai-events-${run.id}` });
     await save({ report_sent_at: new Date().toISOString(), report_error: null });
     return true;
   } catch (e) { await save({ report_error: String(e.message).slice(0, 150) }); return false; }

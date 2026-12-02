@@ -7,6 +7,7 @@
 import { categoryOf, render, URGENT, CATEGORIES } from "../../src/lib/emails.js";
 import { recommendEvents } from "../../src/lib/eventSearch.js";
 import { chapterFor } from "../../src/lib/aiEvents.js";
+import { mailReady, sendMail } from "./sendmail.js";
 
 const DAY = 86_400_000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -41,18 +42,7 @@ export function blockedBy(pref, kind) {
   return null;
 }
 
-/** Sends one rendered email through Resend. */
-async function post(cfg, { to, subject, html, text, headers, key }) {
-  const r = await (cfg.mail || fetch)("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${cfg.resendKey}`, "Content-Type": "application/json", "Idempotency-Key": key },
-    body: JSON.stringify({ from: cfg.from, to, subject, html, text, headers }),
-    signal: AbortSignal.timeout(20000),
-  });
-  const body = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(`Email service ${r.status}: ${body?.message || ""}`.slice(0, 200)), { status: r.status });
-  return body.id || null;
-}
+const post = (cfg, m) => sendMail(cfg, m);
 
 /**
  * Sends what is due. Returns counts. Safe to run twice at once: each email is
@@ -67,7 +57,7 @@ export async function drain(db, cfg, limit = 40) {
     await db.update(`email_outbox?status=eq.queued&created_date=lt.${iso(now - 2 * DAY)}`, { status: "skipped", reason: "sending was off" });
     return { ...done, off: true };
   }
-  if (!cfg.resendKey || !cfg.from) return { ...done, off: true, reason: "email service not set up" };
+  if (!mailReady(cfg)) return { ...done, off: true, reason: "email service not set up" };
   const due = await db.get(`email_outbox?status=eq.queued&send_after=lte.${iso(now)}&select=*&order=send_after&limit=${limit}`);
   const admins = (s.admin_emails || []).filter((e) => EMAIL.test(e));
   for (const row of due) {
@@ -225,7 +215,7 @@ export async function sendTest(db, cfg, kind, data) {
   const [s] = await db.get("email_settings?select=*");
   const to = (s?.test_recipients || []).filter((e) => EMAIL.test(e));
   if (!to.length) throw new Error("Save a test email address first.");
-  if (!cfg.resendKey || !cfg.from) throw new Error("The email service is not set up yet (RESEND_API_KEY, REPORT_FROM_EMAIL).");
+  if (!mailReady(cfg)) throw new Error("The email service is not set up yet (BREVO_API_KEY and REPORT_FROM_EMAIL in Vercel).");
   const m = render(kind, data, { site: cfg.siteUrl, name: "Julie", prefsUrl: `${cfg.siteUrl}/email-settings`, unsubUrl: `${cfg.siteUrl}/email-settings` });
   return post(cfg, { to, subject: `[TEST] ${m.subject}`, html: m.html, text: m.text, key: `afc-test-${kind}-${Date.now()}` });
 }

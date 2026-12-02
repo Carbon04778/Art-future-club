@@ -9,6 +9,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { makeDb } from "./_lib/aiEventsJob.js";
 import { daily, drain, sendTest } from "./_lib/mailer.js";
+import { mailConfig } from "./_lib/sendmail.js";
 import { KINDS, SAMPLES } from "../src/lib/emails.js";
 
 export const config = { maxDuration: 120 };
@@ -34,7 +35,7 @@ export default async function handler(req, res) {
     if (!who) return send(401, { error: "Not allowed." });
     if (!url || !env.SUPABASE_SERVICE_ROLE_KEY) return send(503, { error: "Not set up yet: SUPABASE_SERVICE_ROLE_KEY" });
     const db = makeDb(url, env.SUPABASE_SERVICE_ROLE_KEY);
-    const cfg = { resendKey: env.RESEND_API_KEY, from: env.REPORT_FROM_EMAIL, siteUrl: (env.VITE_SITE_URL || "https://www.artfutureclub.com").replace(/\/+$/, "") };
+    const cfg = mailConfig(env);
     let body = req.body;
     if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
     body = body || {};

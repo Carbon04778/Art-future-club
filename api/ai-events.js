@@ -10,6 +10,7 @@
  */
 import { timingSafeEqual } from "node:crypto";
 import { makeDb, sendReport, startRun, stepRun } from "./_lib/aiEventsJob.js";
+import { mailConfig } from "./_lib/sendmail.js";
 
 export const config = { maxDuration: 300 };
 
@@ -41,7 +42,7 @@ export default async function handler(req, res) {
 
     const db = makeDb(url, env.SUPABASE_SERVICE_ROLE_KEY);
     const cfg = {
-      key: env.MISTRAL_API_KEY, resendKey: env.RESEND_API_KEY, from: env.REPORT_FROM_EMAIL,
+      key: env.MISTRAL_API_KEY, mailer: mailConfig(env),
       siteUrl: (env.VITE_SITE_URL || "https://www.artfutureclub.com").replace(/\/+$/, ""),
       // Admin calls return quickly and are repeated; the schedule works longer.
       deadline: Date.now() + (cron ? 190_000 : 20_000),
