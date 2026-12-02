@@ -98,7 +98,8 @@ exception when others then
 end $$;
 revoke all on function public.email_enqueue(text, uuid, text, text, jsonb, interval, boolean) from public, anon, authenticated;
 
--- A new account: welcome, after a few minutes (they may still be signing up).
+-- A new account: welcome, after a few minutes. The sender only sends it once
+-- the owner has confirmed the address (bots sign up with strangers' emails).
 create or replace function public.email_on_profile_new() returns trigger language plpgsql security definer set search_path = public as $$
 begin
   perform public.email_enqueue('welcome', new.id, new.email, 'welcome:' || new.id, '{}'::jsonb, interval '10 minutes');

@@ -95,6 +95,10 @@ check("unsubscribed: nothing sent, and why is recorded", sent.length === 0 && db
 db.T.email_outbox.push(q({ kind: "message", to_user: "u2", data: { from: "Ann" } }));
 await drain(db, cfg);
 check("message already read on the site: not emailed", sent.length === 0 && db.T.email_outbox.at(-1).reason === "already read on the site");
+db.T.email_outbox.push(q({ kind: "welcome", to_user: "u2" }));
+sent.length = 0;
+await drain(db, { ...cfg, confirmed: async (id) => id !== "u2" });
+check("account never confirmed (a bot using a stranger's address): not emailed", sent.length === 0 && db.T.email_outbox.at(-1).reason === "email address not confirmed");
 db.T.email_outbox.push(q({ kind: "welcome", to_user: "nobody" }));
 await drain(db, cfg);
 check("no address: skipped, not failed", db.T.email_outbox.at(-1).status === "skipped");

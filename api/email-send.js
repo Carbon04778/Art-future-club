@@ -36,6 +36,13 @@ export default async function handler(req, res) {
     if (!url || !env.SUPABASE_SERVICE_ROLE_KEY) return send(503, { error: "Not set up yet: SUPABASE_SERVICE_ROLE_KEY" });
     const db = makeDb(url, env.SUPABASE_SERVICE_ROLE_KEY);
     const cfg = mailConfig(env);
+    // Is this account's email confirmed? Asked of Supabase Auth; unknown = no.
+    cfg.confirmed = async (id) => {
+      const r = await fetch(`${url}/auth/v1/admin/users/${id}`, { headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` }, signal: AbortSignal.timeout(10000) }).catch(() => null);
+      if (!r?.ok) return false;
+      const u = await r.json().catch(() => ({}));
+      return !!(u.email_confirmed_at || u.confirmed_at);
+    };
     let body = req.body;
     if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
     body = body || {};

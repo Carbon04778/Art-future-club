@@ -69,6 +69,10 @@ export async function drain(db, cfg, limit = 40) {
       if (row.to_admins) to = admins;
       else if (row.to_email) to = [row.to_email];
       else if (row.to_user) {
+        // Only accounts whose owner confirmed the address. Bots sign up with
+        // strangers' addresses (live, Nov 2026: 130 of 178 never confirmed);
+        // emailing those people is what earns spam complaints.
+        if (cfg.confirmed && !(await cfg.confirmed(row.to_user))) { await finish({ status: "skipped", reason: "email address not confirmed" }); done.skipped++; continue; }
         const [p] = await db.get(`profiles?id=eq.${row.to_user}&select=email,full_name`);
         if (p?.email) { to = [p.email.toLowerCase()]; name = p.full_name || ""; }
       }
