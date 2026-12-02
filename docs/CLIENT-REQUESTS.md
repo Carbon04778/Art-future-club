@@ -837,3 +837,21 @@ signed-in admin (assumed, not confirmed). The admin list showed only 500.
   drafts flagged; "no chapter" quiet for galleries outside chapters; ended drafts
   out of the queue; soonest-ending first; 10 event pages per gallery; Keep both
   explained. Live dry run: 1 skipped, 1 newly flagged, 4 twins, 6 ended.
+
+## Batch F — email automations, PAID (owner, 2026-12-02: "she paid for the email marketing lets proceed")
+
+Amount not recorded here. Scope = the list sent to Julie and Michael on 2026-12-01:
+- AI emails: weekly report + failed-check alert (admin); "event awaiting your approval"
+  + 3-day reminder (gallery owner); owner replied / 7-day no reply (admin).
+- Members: welcome; start-your-profile and finish-your-profile reminders (about every
+  15 days, at most 3); submitted / approved / needs changes; admin alert on submission;
+  account-type change decided.
+- Galleries: claim-your-listing invitation (ONLY with Julie's OK — still to confirm).
+- Activity: new message, artwork inquiry (straight away); followers, comments,
+  replies (summary).
+- Discovery (opt-in): weekly suggested events; new open calls, deadline reminders.
+- Newsletter: welcome to new subscribers.
+- Every email: branding, phone-friendly, one button, unsubscribe + preferences,
+  max one a day except messages/inquiries, a sent/bounced record.
+Open questions to Julie (from that message): domain / who manages it; the 236
+accounts created together 45–90 days ago (imported?); gallery invitations OK?
