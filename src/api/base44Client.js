@@ -142,6 +142,7 @@ function clearCacheOnIdentityChange(auth) {
     "subscribeNewsletter",
     "organiserReviewAiEvent",
     "runAiEventCheck",
+    "emailAction",
   ];
   for (const method of DATA_CHANGING) {
     if (typeof auth[method] !== "function") continue;

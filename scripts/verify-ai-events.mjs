@@ -328,7 +328,7 @@ check("short names do not match inside words", S.recommendEvents([{ ...E[1], tit
 
 /* ---- wiring */
 const s = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
-check("eight weekly calls scheduled, first starts, last ends", (() => { const c = JSON.parse(s("vercel.json")).crons; return c.length === 8 && /step=start/.test(c[0].path) && /step=last/.test(c[7].path); })());
+check("eight weekly calls scheduled, first starts, last ends", (() => { const c = JSON.parse(s("vercel.json")).crons.filter((x) => x.path.startsWith("/api/ai-events")); return c.length === 8 && /step=start/.test(c[0].path) && /step=last/.test(c[7].path); })());
 
 /* ---- shared websites, other cities, twins, the lock */
 check("same website, however written", A.siteKey("https://www.massimodecarlo.com/") === A.siteKey("http://massimodecarlo.com") && A.siteKey("https://a.com/hk") !== A.siteKey("https://a.com/london") && A.siteKey("junk") === "");

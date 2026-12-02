@@ -138,6 +138,8 @@ const EXPECTED_ENTITIES = [
   "Collection",
   // C8: the weekly AI check (034).
   "AiEventDraft", "AiEventSource", "AiEventRun", "AiEventSettings",
+  // Batch F (037).
+  "EmailSettings", "EmailOutbox",
 ];
 const missing = EXPECTED_ENTITIES.filter((e) => !entities[e]);
 const extra = Object.keys(entities).filter((e) => !EXPECTED_ENTITIES.includes(e));

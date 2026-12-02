@@ -47,6 +47,7 @@ import MembershipPolicy from '@/pages/MembershipPolicy';
 import Partnership from '@/pages/Partnership';
 import AdminDashboard from '@/pages/AdminDashboard';
 import CollectorProfilePage from '@/pages/CollectorProfilePage';
+import EmailSettings from '@/pages/EmailSettings';
 import Onboarding from '@/pages/Onboarding';
 import CollectorProfileView from '@/pages/CollectorProfileView';
 import ProtectedRoute from '@/components/ProtectedRoute';
@@ -125,6 +126,8 @@ const AuthenticatedApp = () => {
         <Route path="/collectors" element={<Collectors />} />
         <Route path="/collectors/:id" element={<CollectorPublic />} />
         <Route path="/about" element={<AboutUs />} />
+        {/* Batch F: from the link in every email; no sign-in. */}
+        <Route path="/email-settings" element={<EmailSettings />} />
         <Route path="/terms" element={<TermsAndConditions />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/cookies" element={<CookiePolicy />} />

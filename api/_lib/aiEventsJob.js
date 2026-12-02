@@ -28,6 +28,8 @@ export function makeDb(url, key) {
     get: (q) => call(q),
     insert: (t, row) => call(t, { method: "POST", body: JSON.stringify(row), headers: { Prefer: "return=representation" } }).then((x) => x[0]),
     update: (q, row) => call(q, { method: "PATCH", body: JSON.stringify(row), headers: { Prefer: "return=representation" } }),
+    /** Insert, or on a clash on `col` keep the existing row (ignore) or merge. */
+    upsert: (t, row, col, ignore = false) => call(`${t}?on_conflict=${col}`, { method: "POST", body: JSON.stringify(row), headers: { Prefer: `return=representation,resolution=${ignore ? "ignore" : "merge"}-duplicates` } }).then((x) => (x?.length ? x : ignore ? null : x)),
   };
 }
 
@@ -322,15 +324,27 @@ function listingsOf(source, bySite) {
 
 export async function sendReport(db, run, { resendKey, from, siteUrl, mail = fetch }) {
   const [s] = await db.get("ai_event_settings?select=*");
-  const to = (s?.report_emails || []).filter((x) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
+  // The site's email switch and test mode apply here too (Batch F, 037).
+  // Missing before migration 037: the report then works as before.
+  const es = (await db.get("email_settings?select=*").catch(() => null))?.[0] || null;
+  const ok = (x) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
+  let to = [...new Set([...(s?.report_emails || []), ...(es?.admin_emails || [])].map((x) => String(x).toLowerCase()))].filter(ok);
   const save = (x) => db.update(`ai_event_run?id=eq.${run.id}`, x);
   if (!resendKey || !from) { await save({ report_error: "Email is not set up yet." }); return false; }
+  if (es && !es.enabled) { await save({ report_error: "Email sending is off (Admin → Emails)." }); return false; }
   if (!to.length) { await save({ report_error: "No report email address saved." }); return false; }
+  let prefix = "";
+  if (es?.test_mode) {
+    const test = (es.test_recipients || []).filter(ok);
+    if (!test.length) { await save({ report_error: "Test mode is on, but no test address is saved." }); return false; }
+    prefix = `[TEST to ${to.join(", ")}] `;
+    to = test;
+  }
   const drafts = await all(db, `ai_event_draft?run_id=eq.${run.id}&select=*&order=start_date,id`);
   const m = reportEmail({ run, drafts, siteUrl, trial: s.trial_mode, totalSources: run.source_ids.length });
   try {
     // The key makes a repeated call send one email, not two.
-    const r = await mail("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json", "Idempotency-Key": `ai-events-${run.id}` }, body: JSON.stringify({ from, to, subject: m.subject, html: m.html }), signal: AbortSignal.timeout(20000) });
+    const r = await mail("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json", "Idempotency-Key": `ai-events-${run.id}` }, body: JSON.stringify({ from, to, subject: prefix + m.subject, html: m.html }), signal: AbortSignal.timeout(20000) });
     if (!r.ok) throw new Error(`Email service error ${r.status}`);
     await save({ report_sent_at: new Date().toISOString(), report_error: null });
     return true;

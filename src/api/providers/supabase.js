@@ -103,6 +103,9 @@ const TABLES = {
   AiEventSource: "ai_event_source",
   AiEventRun: "ai_event_run",
   AiEventSettings: "ai_event_settings",
+  // Batch F (037): admins only.
+  EmailSettings: "email_settings",
+  EmailOutbox: "email_outbox",
 };
 
 /* ------------------------------------------------------------ query helpers */
@@ -501,6 +504,14 @@ export const auth = {
     const { data, error } = await client().rpc("ai_event_organiser_review", { p_draft: draftId, p_action: action, p_note: note });
     if (error) throw new Error(error.message);
     return data;
+  },
+  /** Admin → Emails: send a test of one email, or send what is due now. */
+  async emailAction(body) {
+    const { data } = await client().auth.getSession();
+    const res = await fetch("/api/email-send", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${data?.session?.access_token || ""}` }, body: JSON.stringify(body) });
+    const b = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(b.error || `Could not send (${res.status}).`);
+    return b;
   },
   /** Admin "Run now": works for a short while; call again until done. */
   async runAiEventCheck() {

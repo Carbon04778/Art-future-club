@@ -398,6 +398,8 @@ export const ENTITY_NAMES = [
   "AiEventSource",
   "AiEventRun",
   "AiEventSettings",
+  "EmailSettings",
+  "EmailOutbox",
   "Collection",
   "ProfileArchive",
   "Subscription",
@@ -662,6 +664,9 @@ export const auth = {
     Object.assign(d, { state: next, note });
     persist();
     return next;
+  },
+  async emailAction() {
+    throw new Error("Sending is not available in the demo.");
   },
   async runAiEventCheck() {
     throw new Error("The AI check is not available in the demo.");
