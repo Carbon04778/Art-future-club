@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import PasswordInput from "@/components/PasswordInput";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
@@ -11,6 +11,7 @@ import AfcAuthLayout from "@/components/AfcAuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
 import { GOOGLE_SIGN_IN_ENABLED } from "@/lib/featureLimits";
 import { toast } from "@/components/ui/use-toast";
+import HumanCheck from "@/components/HumanCheck";
 
 export default function Register() {
   const [email, setEmail] = useState("");
@@ -20,6 +21,8 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
   const [showOtp, setShowOtp] = useState(false);
   const [otpCode, setOtpCode] = useState("");
+  const check = useRef(null);
+  const resendCheck = useRef(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -28,9 +31,10 @@ export default function Register() {
       setError("Passwords do not match");
       return;
     }
+    { const why = check.current?.blocked(); if (why) { setError(why); return; } }
     setLoading(true);
     try {
-      const res = await base44.auth.register({ email, password });
+      const res = await base44.auth.register({ email, password, captchaToken: check.current?.getToken() });
       // If the backend signed the user straight in (email confirmation
       // disabled), there is no code to enter — go on to onboarding.
       if (res && res.needsVerification === false) {
@@ -40,6 +44,7 @@ export default function Register() {
       setShowOtp(true);
     } catch (err) {
       setError(err.message || "Registration failed");
+      check.current?.reset();
     } finally {
       setLoading(false);
     }
@@ -63,14 +68,17 @@ export default function Register() {
 
   const handleResend = async () => {
     setError("");
+    { const why = resendCheck.current?.blocked(); if (why) { setError(why); return; } }
     try {
-      await base44.auth.resendOtp(email);
+      await base44.auth.resendOtp(email, resendCheck.current?.getToken());
       toast({
         title: "Code sent",
         description: "Check your email for the new code.",
       });
     } catch (err) {
       setError(err.message || "Failed to resend code");
+    } finally {
+      resendCheck.current?.reset();
     }
   };
 
@@ -123,6 +131,7 @@ export default function Register() {
             "Verify"
           )}
         </Button>
+        <div className="mt-4"><HumanCheck ref={resendCheck} action="resend" /></div>
         <p className="text-center text-sm text-muted-foreground mt-4">
           Didn't receive the code?{" "}
           <button onClick={handleResend} className="text-primary font-medium hover:underline">
@@ -218,6 +227,7 @@ export default function Register() {
             autoComplete="new-password"
           />
         </div>
+        <HumanCheck ref={check} action="signup" />
         <Button type="submit" className="w-full h-12 font-medium" disabled={loading}>
           {loading ? (
             <>

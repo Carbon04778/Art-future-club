@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 
 import PasswordInput from "@/components/PasswordInput";
 import { Link } from "react-router-dom";
@@ -10,22 +10,26 @@ import { Mail, Loader2 } from "lucide-react";
 import AfcAuthLayout from "@/components/AfcAuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
 import { GOOGLE_SIGN_IN_ENABLED } from "@/lib/featureLimits";
+import HumanCheck from "@/components/HumanCheck";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const check = useRef(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    { const why = check.current?.blocked(); if (why) { setError(why); return; } }
     setLoading(true);
     try {
-      await base44.auth.loginViaEmailPassword(email, password);
+      await base44.auth.loginViaEmailPassword(email, password, check.current?.getToken());
       window.location.href = "/";
     } catch (err) {
       setError(err.message || "Invalid email or password");
+      check.current?.reset();
     } finally {
       setLoading(false);
     }
@@ -116,6 +120,7 @@ export default function Login() {
             autoComplete="current-password"
           />
         </div>
+        <HumanCheck ref={check} action="login" />
         <Button type="submit" className="w-full h-12 font-medium" disabled={loading}>
           {loading ? (
             <>

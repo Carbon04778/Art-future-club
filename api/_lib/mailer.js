@@ -66,15 +66,20 @@ export async function drain(db, cfg, limit = 40) {
     const finish = (x) => db.update(`email_outbox?id=eq.${row.id}`, { ...x, updated_date: iso(Date.now()) });
     try {
       let to = [], name = "";
+      // Any email tied to an account (even one carrying the address, like the
+      // welcome) goes only to accounts whose owner confirmed the address. Bots
+      // sign up with strangers' addresses (live, Nov 2026: 130 of 178 never
+      // confirmed); emailing those people is what earns spam complaints.
+      if (row.to_user && cfg.confirmed && !(await cfg.confirmed(row.to_user))) { await finish({ status: "skipped", reason: "email address not confirmed" }); done.skipped++; continue; }
       if (row.to_admins) to = admins;
       else if (row.to_email) to = [row.to_email];
       else if (row.to_user) {
-        // Only accounts whose owner confirmed the address. Bots sign up with
-        // strangers' addresses (live, Nov 2026: 130 of 178 never confirmed);
-        // emailing those people is what earns spam complaints.
-        if (cfg.confirmed && !(await cfg.confirmed(row.to_user))) { await finish({ status: "skipped", reason: "email address not confirmed" }); done.skipped++; continue; }
         const [p] = await db.get(`profiles?id=eq.${row.to_user}&select=email,full_name`);
         if (p?.email) { to = [p.email.toLowerCase()]; name = p.full_name || ""; }
+      }
+      if (row.to_user && !name) {
+        const [p] = await db.get(`profiles?id=eq.${row.to_user}&select=full_name`);
+        name = p?.full_name || "";
       }
       to = to.filter((e) => EMAIL.test(e));
       if (!to.length) { await finish({ status: "skipped", reason: row.to_admins ? "no admin email saved" : "no email address" }); done.skipped++; continue; }

@@ -533,17 +533,17 @@ export const auth = {
     return !!session;
   },
 
-  async loginViaEmailPassword(email, password) {
-    const { data, error } = await client().auth.signInWithPassword({ email, password });
+  async loginViaEmailPassword(email, password, captchaToken) {
+    const { data, error } = await client().auth.signInWithPassword({ email, password, ...(captchaToken ? { options: { captchaToken } } : {}) });
     if (error) throw new Error(error.message);
     return { access_token: data.session?.access_token, user: await currentUser() };
   },
 
-  async register({ email, password, full_name }) {
+  async register({ email, password, full_name, captchaToken }) {
     const { data, error } = await client().auth.signUp({
       email,
       password,
-      options: { data: { full_name: full_name || "" } },
+      options: { data: { full_name: full_name || "" }, ...(captchaToken ? { captchaToken } : {}) },
     });
     if (error) throw new Error(error.message);
 
@@ -569,15 +569,16 @@ export const auth = {
     return { access_token: data.session?.access_token, user: await currentUser() };
   },
 
-  async resendOtp(email) {
-    const { error } = await client().auth.resend({ type: "signup", email });
+  async resendOtp(email, captchaToken) {
+    const { error } = await client().auth.resend({ type: "signup", email, ...(captchaToken ? { options: { captchaToken } } : {}) });
     if (error) throw new Error(error.message);
     return { ok: true };
   },
 
-  async resetPasswordRequest(email) {
+  async resetPasswordRequest(email, captchaToken) {
     const { error } = await client().auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/reset-password`,
+      ...(captchaToken ? { captchaToken } : {}),
     });
     if (error) throw new Error(error.message);
     return { ok: true };
