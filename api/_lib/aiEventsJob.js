@@ -341,7 +341,7 @@ export async function sendReport(db, run, { mailer, siteUrl, mail, resendKey, fr
   if (es?.test_mode) {
     const test = (es.test_recipients || []).filter(ok);
     if (!test.length) { await save({ report_error: "Test mode is on, but no test address is saved." }); return false; }
-    prefix = `[TEST to ${to.join(", ")}] `;
+    prefix = "[TEST] ";
     to = test;
   }
   const drafts = await all(db, `ai_event_draft?run_id=eq.${run.id}&select=*&order=start_date,id`);

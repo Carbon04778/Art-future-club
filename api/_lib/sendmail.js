@@ -8,9 +8,11 @@
 export function mailConfig(env) {
   const siteUrl = (env.VITE_SITE_URL || "https://www.artfutureclub.com").replace(/\/+$/, "");
   const from = env.REPORT_FROM_EMAIL || "";
-  if (env.BREVO_API_KEY) return { provider: "brevo", key: env.BREVO_API_KEY, from, siteUrl };
-  if (env.RESEND_API_KEY) return { provider: "resend", key: env.RESEND_API_KEY, from, siteUrl };
-  return { provider: null, key: "", from, siteUrl };
+  // Where replies go (optional): e.g. the club's shared inbox.
+  const replyTo = env.REPLY_TO_EMAIL || "";
+  if (env.BREVO_API_KEY) return { provider: "brevo", key: env.BREVO_API_KEY, from, replyTo, siteUrl };
+  if (env.RESEND_API_KEY) return { provider: "resend", key: env.RESEND_API_KEY, from, replyTo, siteUrl };
+  return { provider: null, key: "", from, replyTo, siteUrl };
 }
 export const mailReady = (cfg) => !!(cfg?.key && cfg?.from && cfg?.provider);
 
@@ -28,15 +30,15 @@ export async function sendMail(cfg, { to, subject, html, text, headers, key }) {
     r = await f("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: { "api-key": cfg.key, "Content-Type": "application/json", Accept: "application/json" },
-      // One body type per request: the HTML (Brevo makes the plain-text part).
-      body: JSON.stringify({ sender: parseFrom(cfg.from), to: list.map((email) => ({ email })), subject, htmlContent: html, headers: { ...(headers || {}), ...(key ? { "X-AFC-Key": key } : {}) } }),
+      // HTML and a plain-text copy: spam filters expect both.
+      body: JSON.stringify({ sender: parseFrom(cfg.from), replyTo: parseFrom(cfg.replyTo || cfg.from), to: list.map((email) => ({ email })), subject, htmlContent: html, ...(text ? { textContent: text } : {}), headers: { ...(headers || {}), ...(key ? { "X-AFC-Key": key } : {}) } }),
       signal: AbortSignal.timeout(20000),
     });
   } else {
     r = await f("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${cfg.key}`, "Content-Type": "application/json", ...(key ? { "Idempotency-Key": key } : {}) },
-      body: JSON.stringify({ from: cfg.from, to: list, subject, html, text, headers }),
+      body: JSON.stringify({ from: cfg.from, reply_to: cfg.replyTo || undefined, to: list, subject, html, text, headers }),
       signal: AbortSignal.timeout(20000),
     });
   }

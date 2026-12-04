@@ -109,7 +109,10 @@ export async function drain(db, cfg, limit = 40) {
       if (s.test_mode) {
         send = (s.test_recipients || []).filter((e) => EMAIL.test(e));
         if (!send.length) { await finish({ status: "skipped", reason: "test mode, no test address" }); done.skipped++; continue; }
-        subject = `[TEST to ${to.join(", ")}] ${m.subject}`;
+        subject = `[TEST] ${m.subject}`;
+        // Who it was for, inside the email instead of a long subject.
+        m.html = m.html.replace("<body style=\"", `<body data-test-for="${to.join(", ").replace(/["<>&]/g, "")}" style="`).replace(/(<td style="background:#0f0f15[^>]*>)/, `$1<p style="margin:0 0 16px;padding:8px 10px;border:1px dashed #9494a8;font-size:13px;color:#9494a8">Test email. In real use this goes to: ${to.join(", ").replace(/["<>&]/g, "")}</p>`);
+        m.text = `Test email. In real use this goes to: ${to.join(", ")}\n\n${m.text}`;
       }
       const headers = links.oneClick ? { "List-Unsubscribe": `<${links.oneClick}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined;
       const id = await post(cfg, { to: send, subject, html: m.html, text: m.text, headers, key: `afc-${row.id}` });

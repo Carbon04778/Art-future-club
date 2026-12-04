@@ -111,7 +111,7 @@ db.T.email_settings[0].test_mode = true;
 db.T.email_outbox.push(q({ kind: "welcome", to_user: "u1" }));
 sent.length = 0;
 await drain(db, cfg);
-check("test mode: goes only to the test address, marked", sent.length === 1 && sent[0].to[0] === "owner@test.com" && /^\[TEST to ann@x\.com\]/.test(sent[0].subject));
+check("test mode: goes only to the test address, short [TEST] subject, real recipient named inside", sent.length === 1 && sent[0].to[0] === "owner@test.com" && /^\[TEST\] Welcome/.test(sent[0].subject) && /In real use this goes to: ann@x\.com/.test(sent[0].html) && /In real use this goes to: ann@x\.com/.test(sent[0].text));
 db.T.email_settings[0].test_recipients = [];
 db.T.email_outbox.push(q({ kind: "inquiry", to_user: "u1" }));
 await drain(db, cfg);
@@ -173,7 +173,7 @@ check("never more than 3 times", c.start_profile === 0 && db.T.email_outbox.filt
   check("sender name and address read", JSON.stringify(parseFrom("Art Future Club <hello@artfutureclub.com>")) === JSON.stringify({ name: "Art Future Club", email: "hello@artfutureclub.com" }) && parseFrom("hello@x.com").email === "hello@x.com");
   let got = null;
   const id = await sendMail({ provider: "brevo", key: "kb", from: "Art Future Club <hello@artfutureclub.com>", mail: async (u, o) => { got = { u, o, b: JSON.parse(o.body) }; return new Response('{"messageId":"<m1@brevo>"}', { status: 201 }); } }, { to: ["a@x.com"], subject: "S", html: "<p>H</p>", text: "H", headers: { "List-Unsubscribe": "<https://x>" }, key: "afc-1" });
-  check("Brevo: right address, key header and body", got.u === "https://api.brevo.com/v3/smtp/email" && got.o.headers["api-key"] === "kb" && got.b.sender.email === "hello@artfutureclub.com" && got.b.to[0].email === "a@x.com" && got.b.htmlContent === "<p>H</p>" && !("textContent" in got.b) && got.b.headers["List-Unsubscribe"] === "<https://x>" && id === "<m1@brevo>");
+  check("Brevo: right address, key header, HTML and plain text, reply-to", got.u === "https://api.brevo.com/v3/smtp/email" && got.o.headers["api-key"] === "kb" && got.b.sender.email === "hello@artfutureclub.com" && got.b.replyTo.email === "hello@artfutureclub.com" && got.b.to[0].email === "a@x.com" && got.b.htmlContent === "<p>H</p>" && got.b.textContent === "H" && got.b.headers["List-Unsubscribe"] === "<https://x>" && id === "<m1@brevo>");
   let e = null; try { await sendMail({ provider: "brevo", key: "kb", from: "a@b.c", mail: async () => new Response('{"code":"unauthorized","message":"Key not found"}', { status: 401 }) }, { to: "a@x.com", subject: "S", html: "h" }); } catch (x) { e = x; }
   check("Brevo refusal reported with its reason", e?.status === 401 && /Key not found/.test(e.message));
 }
