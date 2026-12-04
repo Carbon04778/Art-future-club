@@ -200,6 +200,22 @@ check("037 starts with sending off and test mode on", /enabled\s+boolean not nul
 check("038 refuses to run on TEST", /WRONG PROJECT: 038 is for LIVE only/.test(s("supabase/migrations/038_email_schedule.sql")));
 check("no secret in browser code", !/RESEND|EMAIL_SECRET|SERVICE_ROLE/.test(s("src/components/AdminEmailsPanel.jsx") + s("src/pages/EmailSettings.jsx") + s("src/lib/emails.js")));
 
+// ---------- Supabase Auth templates (sign-up code, password reset), pasted into the dashboard
+{
+  const { TEMPLATES } = await import("./build-auth-emails.mjs");
+  const file = (n) => { try { return readFileSync(new URL(`../supabase/email-templates/${n}.html`, import.meta.url), "utf8").split("\r\n").join("\n"); } catch { return ""; } };
+  const count = (h, v) => h.split(v).length - 1;
+  const su = file("confirm-signup"), rp = file("reset-password");
+  check("auth templates: files match the builder (run node scripts/build-auth-emails.mjs)", su === TEMPLATES["confirm-signup"].html && rp === TEMPLATES["reset-password"].html);
+  check("auth templates: sign-up shows the code once and has no link for it", count(su, "{{ .Token }}") === 1 && !su.includes("{{ .ConfirmationURL }}"));
+  check("auth templates: reset has the link (button and copyable)", count(rp, "{{ .ConfirmationURL }}") === 3 && !rp.includes("{{ .Token }}"));
+  const vars = (h) => h.match(/\{\{[^}]*\}\}/g) || [];
+  check("auth templates: only Supabase's own variables", [su, rp].every((h) => vars(h).every((v) => ["{{ .Token }}", "{{ .ConfirmationURL }}", "{{ .Email }}"].includes(v))));
+  check("auth templates: logo from the live site, same colours as club emails", [su, rp].every((h) => h.includes("https://www.artfutureclub.com/images/email-logo.png") && h.includes(M.BRAND.bg) && h.includes(M.BRAND.card)));
+  check("auth templates: no unsubscribe link (these are account emails)", [su, rp].every((h) => !/unsubscribe/i.test(h)));
+  check("auth templates: no banned or scary wording", [su, rp].every((h) => !/suspend|urgent|verify your account now|click here/i.test(h)));
+}
+
 console.log(`verify:emails — ${pass} passed, ${fails.length} failed`);
 if (fails.length) { for (const f of fails) console.log("  ✗", f); process.exit(1); }
 process.exit(0);
