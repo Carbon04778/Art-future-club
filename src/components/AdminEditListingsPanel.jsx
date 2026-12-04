@@ -87,6 +87,9 @@ export default function AdminEditListingsPanel() {
   const [confirmId, setConfirmId] = useState(null);
   const [error, setError] = useState("");
   const [done, setDone] = useState("");
+  // user_id → the email the account signs in with. Admin-only: profiles are
+  // readable by admins, and this panel only renders inside Admin.
+  const [accountEmails, setAccountEmails] = useState({});
 
   /*
    * Whether admin_listings is actually in the database. A ref and not state
@@ -201,6 +204,25 @@ export default function AdminEditListingsPanel() {
   useEffect(() => {
     load();
   }, [load]);
+
+  /* The sign-in email for each claimed listing on this page, in one query. */
+  useEffect(() => {
+    const ids = [...new Set(rows.map((r) => r.user_id).filter(Boolean))].filter((id) => !(id in accountEmails));
+    if (!ids.length) return;
+    let live = true;
+    base44.entities.Profile.filter({ id: { $in: ids } }, null, ids.length, "id,email")
+      .then((list) => {
+        if (!live) return;
+        setAccountEmails((m) => {
+          const next = { ...m };
+          for (const id of ids) next[id] = "";
+          for (const p of list || []) next[p.id] = p.email || "";
+          return next;
+        });
+      })
+      .catch(() => {});
+    return () => { live = false; };
+  }, [rows]);
 
   /* Deleting the last row of the last page must not leave it stranded. */
   useEffect(() => {
@@ -378,7 +400,17 @@ export default function AdminEditListingsPanel() {
                     {r.based_in ? ` · ${r.based_in}` : ""}
                     {r.user_id ? "" : " · UNCLAIMED"}
                   </p>
-                  {r.claim_email && (
+                  {r.user_id && accountEmails[r.user_id] && (
+                    <p
+                      className="mt-1 flex items-center gap-1 truncate text-xs text-foreground"
+                      data-account-email
+                    >
+                      <UserCheck className="h-3 w-3 shrink-0 text-primary" />
+                      <span className="font-mono-caps text-[10px] text-muted-foreground">Account:</span>
+                      <span className="select-all truncate">{accountEmails[r.user_id]}</span>
+                    </p>
+                  )}
+                  {r.claim_email && !(r.user_id && accountEmails[r.user_id] === r.claim_email) && (
                     <p className="mt-1 flex items-center gap-1 truncate font-mono-caps text-[10px] text-muted-foreground">
                       {r.user_id ? (
                         <UserCheck className="h-3 w-3 text-primary" />
