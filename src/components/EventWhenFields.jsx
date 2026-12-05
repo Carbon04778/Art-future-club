@@ -1,8 +1,5 @@
 import React from "react";
-import { CHAPTER_ZONES } from "@/lib/aiEvents";
-import { zoneLabel } from "@/lib/eventDates";
-
-const ZONES = [...new Set([...Object.values(CHAPTER_ZONES), "Europe/Paris", "Asia/Tokyo", "Asia/Singapore", "UTC"])];
+import ZoneOptions from "@/components/ZoneOptions";
 
 /**
  * Start, end, time zone and "no specific time" — the same fields in every
@@ -11,7 +8,6 @@ const ZONES = [...new Set([...Object.values(CHAPTER_ZONES), "Europe/Paris", "Asi
 export default function EventWhenFields({ value, onChange, inputClass = "", labelClass = "font-mono-caps text-[11px] text-muted-foreground" }) {
   const set = (patch) => onChange({ ...value, ...patch });
   const type = value.date_only ? "date" : "datetime-local";
-  const zones = value.timezone && !ZONES.includes(value.timezone) ? [value.timezone, ...ZONES] : ZONES;
   const toggle = (only) => set({
     date_only: only,
     // Keep the dates already typed; a time must be chosen, never assumed.
@@ -39,7 +35,7 @@ export default function EventWhenFields({ value, onChange, inputClass = "", labe
           <label className={labelClass}>Time zone of these times</label>
           <select aria-label="Time zone" className={`${inputClass} mt-2 bg-background text-foreground`} value={value.timezone} onChange={(e) => set({ timezone: e.target.value })}>
             <option value="">Not set (each visitor sees their own time)</option>
-            {zones.map((z) => <option key={z} value={z}>{zoneLabel(z)}</option>)}
+            <ZoneOptions current={value.timezone} />
           </select>
         </div>
       )}

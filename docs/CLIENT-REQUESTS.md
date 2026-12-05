@@ -882,3 +882,8 @@ Julie again, 05/12: "would it be possible to fully open the ai events to all gal
   one gets a website. Switched-off galleries stay off. Rehearsed in PGlite 24/24, including
   all 493 live websites read the same as the site. To run: TEST, then LIVE.
 - G2 (opening hours) and G3 (full time zones): not started; owner to decide G2.
+- 039 run on TEST (auto_add_on true; proved with throwaway galleries: pending no, published yes,
+  Instagram-only no; cleaned up) and on LIVE 2026-12-05 (on_ai_list 485, auto_add_on true).
+- G3 time zones: built (full world list, chapter cities first, "City (UTC+n)"), tested
+  317/317 in 6 visitor zones and in the real admin form on TEST (desktop + phone). Goes live
+  with the next push.

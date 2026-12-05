@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import ZoneOptions from "@/components/ZoneOptions";
 import { AlertTriangle, ExternalLink, Loader2, Play } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import FocalPointPicker from "@/components/FocalPointPicker";
@@ -229,7 +230,7 @@ function EditDraft({ d, busy, save }) {
       {input("start_date", "Starts", "date")}{input("end_date", "Ends", "date")}
       {input("start_time", "Start time (leave empty if not known)", "time")}{input("end_time", "End time", "time")}
       {label("chapter", "Chapter", <select className={box} value={f.chapter} onChange={(e) => set("chapter", e.target.value)}><option value="">Choose…</option>{CHAPTER_OPTIONS.map((c) => <option key={c}>{c}</option>)}</select>)}
-      {label("timezone", "Time zone", <select className={box} value={f.timezone} onChange={(e) => set("timezone", e.target.value)}><option value="">—</option>{[...new Set([...Object.values(CHAPTER_ZONES), "UTC"])].map((z) => <option key={z}>{z}</option>)}</select>)}
+      {label("timezone", "Time zone", <select className={box} value={f.timezone} onChange={(e) => set("timezone", e.target.value)}><option value="">—</option><ZoneOptions current={f.timezone} /></select>)}
       {input("venue", "Venue")}{input("address", "Address")}{input("organiser", "Organiser")}{input("booking_url", "Booking link", "url")}
       <div className="md:col-span-2">{label("description", "Description", <textarea rows={4} className={box} value={f.description} onChange={(e) => set("description", e.target.value)} />)}</div>
       <div className="md:col-span-2" data-photo-field>

@@ -67,6 +67,23 @@ check("search engines get a plain date when there is no time", D.isoForSeo(only(
 // ---- every form and page uses these
 const s = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 for (const f of ["src/pages/EventCalendar.jsx", "src/components/AdminEventsPanel.jsx", "src/components/gallery/ExhibitionsSection.jsx"]) check(`${f}: shared date fields`, /<EventWhenFields/.test(s(f)) && /whenToEvent\(when\)/.test(s(f)) && !/type="datetime-local"/.test(s(f)));
+// ---- G3 (Julie 03/12): every time zone in the world, not only the chapters
+{
+  const Z = await import("../src/lib/timeZones.js");
+  const groups = Z.zoneGroups({ at: new Date("2026-07-01T12:00:00Z") });
+  const all = groups.flatMap((g) => g.zones.map((z) => z.value));
+  const label = (v) => groups.flatMap((g) => g.zones).find((z) => z.value === v)?.label;
+  check("zones: chapter cities come first", groups[0].label === "Chapter cities" && groups[0].zones.some((z) => z.value === "Asia/Hong_Kong" && /^Hong Kong \(UTC\+8\)$/.test(z.label)));
+  check("zones: the whole world is offered (300+)", new Set(all).size > 300, String(new Set(all).size));
+  check("zones: places outside the chapters are there", ["Europe/Lisbon", "Africa/Lagos", "America/Sao_Paulo", "Asia/Kolkata", "Pacific/Auckland", "America/Halifax"].every((z) => all.includes(z)));
+  check("zones: labels show city and today's offset", label("Europe/Lisbon") === "Lisbon (UTC+1)" && label("Asia/Kolkata") === "Kolkata (UTC+5:30)" && label("America/Sao_Paulo") === "Sao Paulo (UTC-3)" && label("UTC") === "UTC", `${label("Europe/Lisbon")} | ${label("Asia/Kolkata")} | ${label("America/Sao_Paulo")}`);
+  check("zones: winter offsets follow the date", Z.offsetOf("Europe/Lisbon", new Date("2026-01-15T12:00:00Z")) === "UTC" && Z.offsetOf("America/New_York", new Date("2026-01-15T12:00:00Z")) === "UTC-5");
+  check("zones: grouped by region, closest offsets together", groups.some((g) => g.label === "Europe") && groups.some((g) => g.label === "Africa") && groups.some((g) => g.label === "America"));
+  check("zones: an old saved zone stays selectable", Z.zoneGroups({ current: "Mars/Olympus" })[0].zones[0].value === "Mars/Olympus");
+  const old = Z.zoneGroups({ intl: { supportedValuesOf: undefined } }).flatMap((g) => g.zones.map((z) => z.value));
+  check("zones: old browsers still get every chapter and a short world list", Object.values((await import("../src/lib/aiEvents.js")).CHAPTER_ZONES).every((z) => old.includes(z)) && old.includes("Europe/Lisbon") && old.length > 20);
+  check("zones: every event form and the AI editor use the full list", /<ZoneOptions current=\{value\.timezone\}/.test(s("src/components/EventWhenFields.jsx")) && /<ZoneOptions current=\{f\.timezone\}/.test(s("src/components/AdminAiEventsPanel.jsx")) && !/Europe\/Paris", "Asia\/Tokyo"/.test(s("src/components/EventWhenFields.jsx")));
+}
 for (const f of ["src/pages/EventCalendar.jsx", "src/pages/EventDetail.jsx"]) check(`${f}: range and status shown`, /formatRange\(/.test(s(f)) && /STATUS_LABEL\[status\]/.test(s(f)) && !/new Date\((ev|e|event)\.start_date\) < /.test(s(f)));
 
 if (!process.env.AFC_DATES_CHILD) {
