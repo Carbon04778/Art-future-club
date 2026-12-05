@@ -383,6 +383,18 @@ check("the AI key is never in browser code", !/MISTRAL|SERVICE_ROLE/.test(s("src
 check("job never writes public events", !/(insert|update)\(\s*[`"']event[?"'`]/.test(s("api/_lib/aiEventsJob.js")));
 check("migration starts with trial on and schedule off", /trial_mode\s+boolean not null default true/.test(s("supabase/migrations/034_ai_events.sql")) && /schedule_on\s+boolean not null default false/.test(s("supabase/migrations/034_ai_events.sql")));
 
+// ---------- 039: published galleries join the AI list automatically
+{
+  const m = s("supabase/migrations/039_ai_auto_sources.sql"), r = s("supabase/migrations/039_ai_auto_sources.revert.sql"), panel = s("src/components/AdminAiEventsPanel.jsx");
+  check("039: trigger on publishing or a new website", /after insert or update of status, website on public\.collector_profile/.test(m) && /new\.status is distinct from 'approved'/.test(m));
+  const types = (t) => (t.match(/\[?\(?'?"?(Collector|Curator|Advisor|Art Store|Framer|Printer)'?"?/g) || []).map((x) => x.replace(/[^A-Za-z ]/g, "")).sort().join(",");
+  check("039: skips the same listing types as the Add button", types(m.split("in (")[1]?.split(")")[0] || "") === types(panel.split("].includes(r.type)")[0].split("[").pop()), `${types(m.split("in (")[1]?.split(")")[0] || "")} vs panel`);
+  check("039: same social sites as the site's isSocial", m.includes("(instagram|facebook|linktr|twitter|x|tiktok|youtube|linkedin|artsy|wa|weixin|google)\\.(com|ee|me|qq|net)$") && s("src/lib/aiEvents.js").includes("(instagram|facebook|linktr|twitter|x|tiktok|youtube|linkedin|artsy|wa|weixin|google)\\.(com|ee|me|qq|net)$"));
+  check("039: never blocks saving a gallery", /exception when others then[\s\S]*return new;/.test(m));
+  check("039: switched-off galleries are not re-added", /exists \(select 1 from public\.ai_event_source s/.test(m));
+  check("039: undo removes the trigger and keeps the list", /drop trigger if exists afc_ai_auto_source/.test(r) && !/delete from|truncate/i.test(r));
+}
+
 console.log(`verify:ai-events — ${pass} passed, ${fails.length} failed`);
 if (fails.length) { for (const f of fails) console.log("  ✗", f); process.exit(1); }
 process.exit(0);

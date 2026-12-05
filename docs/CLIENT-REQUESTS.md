@@ -855,3 +855,30 @@ Amount not recorded here. Scope = the list sent to Julie and Michael on 2026-12-
   max one a day except messages/inquiries, a sent/bounced record.
 Open questions to Julie (from that message): domain / who manages it; the 236
 accounts created together 45–90 days ago (imported?); gallery invitations OK?
+
+## Julie, 03/12 (WhatsApp, relayed by the owner 2026-12-04)
+
+> OK So i am getting through the events quickly can we open the rest and any new added will also be included in the future.
+> also for the open times, can this take the gallery open hours automatically and we edit if needed filling this in takes extra time
+> also we need to have normal time zones not just the time zones of the chapters. some galleries are not in chapters and there is no time zone there equalivant
+
+Checked on live 2026-12-04 (read-only):
+- G1 "open the rest": the AI checks 155 galleries; 493 published listings have a
+  website (474 galleries, 9 museums, 7 institutions, 3 event spaces). A full
+  check of 155 took 3–6 min and $0.07–0.13, so ~493 fits one Sunday (8 runs).
+  New listings are not added automatically today.
+- G2 "open times": 434 of 502 listings have opening hours, as free text
+  ("Wed–Fri 12–5 pm, Sat 12–3 pm", "By appointment"). Events have one start and
+  end time, not hours per weekday. Needs a decision (see the reply to the owner).
+- G3 "time zones": the event forms and the AI editor offer only the chapter
+  zones (+ Paris, Tokyo, Singapore, UTC).
+
+Julie again, 05/12: "would it be possible to fully open the ai events to all galleries so i can add the remaining."
+
+- G1 DONE on live 2026-12-05 (owner "yes go ahead"): dry run first (330 to add; 17 skipped:
+  10 no website, 5 social only, 2 website already on the list), then all 330 added → the AI
+  list has 485 galleries, all active. Same rules as the Add button.
+- G1 automatic: migration 039 — a gallery is added when it is published, or when a published
+  one gets a website. Switched-off galleries stay off. Rehearsed in PGlite 24/24, including
+  all 493 live websites read the same as the site. To run: TEST, then LIVE.
+- G2 (opening hours) and G3 (full time zones): not started; owner to decide G2.
