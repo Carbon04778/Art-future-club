@@ -28,14 +28,15 @@ create extension if not exists pg_cron;
 -- The secret, replaced if it was saved before.
 do $$
 declare
-  secret text := 'PASTE_EMAIL_SECRET_HERE';   -- >>> put the EMAIL_SECRET value here
+  email_key text := 'PASTE_EMAIL_SECRET_HERE';   -- >>> put the EMAIL_SECRET value here
 begin
   -- Written so that "replace all" cannot also rewrite this check.
-  if secret = 'PASTE_' || 'EMAIL_SECRET_HERE' or length(trim(secret)) < 20 then
+  -- (Named email_key: vault.secrets has its own column called "secret".)
+  if email_key = 'PASTE_' || 'EMAIL_SECRET_HERE' or length(trim(email_key)) < 20 then
     raise exception 'Put the EMAIL_SECRET value (at least 20 characters) on the line marked >>> first. Nothing was changed.';
   end if;
-  perform vault.update_secret(id, trim(secret)) from vault.secrets where name = 'afc_email_secret';
-  if not found then perform vault.create_secret(trim(secret), 'afc_email_secret'); end if;
+  perform vault.update_secret(s.id, trim(email_key)) from vault.secrets s where s.name = 'afc_email_secret';
+  if not found then perform vault.create_secret(trim(email_key), 'afc_email_secret'); end if;
 end $$;
 
 select cron.unschedule('afc-email-send') where exists (select 1 from cron.job where jobname = 'afc-email-send');
