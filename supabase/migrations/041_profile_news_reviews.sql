@@ -155,6 +155,13 @@ begin
     return new;
   end if;
 
+  -- The SQL editor and server jobs run with no signed-in user (members never
+  -- can: updates are granted to signed-in users only). Leave those alone.
+  if me is null then
+    new.updated_date := now();
+    return new;
+  end if;
+
   -- Never movable to another listing or reviewer.
   new.profile_id := old.profile_id;
   new.reviewer_id := old.reviewer_id;
