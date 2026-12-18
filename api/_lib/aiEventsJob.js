@@ -6,7 +6,7 @@
 import { mailReady, sendMail } from "./sendmail.js";
 import { createHash } from "node:crypto";
 import { lookup } from "node:dns/promises";
-import { EVENT_TYPES, checkEvent, classify, eventPageLinks, hostOf, isPrivateIp, mergeDetail, pageLayout, pageText, placeDraft, plain, reportEmail, robotsAllows, shareImage, siteKey } from "../../src/lib/aiEvents.js";
+import { EVENT_TYPES, bookingFor, checkEvent, classify, eventPageLinks, hostOf, isPrivateIp, mergeDetail, pageLayout, pageText, placeDraft, plain, reportEmail, robotsAllows, shareImage, siteKey } from "../../src/lib/aiEvents.js";
 
 export const UA = "ArtFutureClub-Events/1.0 (+https://www.artfutureclub.com)";
 const MODEL = "mistral-small-latest";
@@ -238,7 +238,7 @@ async function saveSite(db, run, source, r, events, pool, listings, tally = {}) 
     if (k.action === "skip") { if (k.reason === "on_site") tally.onSite = (tally.onSite || 0) + 1; continue; }
     if (k.sibling) c.flags = [...c.flags, { field: "duplicate", message: `Looks like another waiting draft from this gallery: "${String(k.sibling.title || "").slice(0, 80)}".` }];
     if (k.twin) c.flags = [...c.flags, { field: "duplicate", message: `The same show was also found on ${hostOf(k.twin.source_url)}.` }];
-    const row = { ...c, source_id: source.id, run_id: run.id, match_key: k.key, duplicate_of: k.duplicate_of || null, update_of: k.update_of || null };
+    const row = { ...c, booking_url: bookingFor(c, !!k.update_of), source_id: source.id, run_id: run.id, match_key: k.key, duplicate_of: k.duplicate_of || null, update_of: k.update_of || null };
     const saved = await db.insert("ai_event_draft", row);
     pool.push(saved);
     found++;

@@ -603,3 +603,17 @@ ${block("Couldn't check", problems.slice(0, 15).map((r) => `<li>${esc(r.name)} Â
 <p style="color:#666;font-size:13px">AI cost: $${Number(run.cost_usd || 0).toFixed(3)}. Nothing is published until you approve it.</p></div>`;
   return { subject, html };
 }
+
+/**
+ * H4 (Julie 18/12): "the booking link it shoudl be the link of where the AI is
+ * pulling teh exhibtion so it should automatically appear".
+ *
+ * A real book / RSVP / tickets link the AI found wins. Otherwise the page the
+ * show was found on. Not for an update of a published event: there the link
+ * replaces the event's own, which may be one an admin set by hand.
+ */
+export function bookingFor(c, isUpdate = false) {
+  if (c.booking_url) return c.booking_url;
+  if (isUpdate) return null;
+  return /^https?:\/\//i.test(String(c.source_url || "")) ? c.source_url : null;
+}

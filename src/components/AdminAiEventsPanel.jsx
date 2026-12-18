@@ -7,7 +7,7 @@ import ThumbImage from "@/components/ThumbImage";
 import { useDataRevision } from "@/lib/dataRevision";
 import { loadAll } from "@/lib/loadAll";
 import { CHAPTER_OPTIONS } from "@/lib/chaptersData";
-import { CHAPTER_ZONES, EVENT_TYPES, dateRange, daysWaiting, draftLastDay, draftSection, isSocial, listingFits, siteKey } from "@/lib/aiEvents";
+import { CHAPTER_ZONES, EVENT_TYPES, bookingFor, dateRange, daysWaiting, draftLastDay, draftSection, isSocial, listingFits, siteKey } from "@/lib/aiEvents";
 
 /**
  * Admin → AI Events (C8): review what the weekly check found, choose which
@@ -195,7 +195,8 @@ function DraftRow({ d, from, busy, editing, setEditing, act, dup, trial }) {
 }
 
 function EditDraft({ d, busy, save }) {
-  const [f, setF] = useState(() => Object.fromEntries(["title", "description", "event_type", "start_date", "end_date", "start_time", "end_time", "timezone", "venue", "address", "chapter", "organiser", "booking_url"].map((k) => [k, /_time$/.test(k) ? String(d[k] || "").slice(0, 5) : d[k] || ""])));
+  // H4: an empty booking link starts as the page the show was found on.
+  const [f, setF] = useState(() => ({ ...Object.fromEntries(["title", "description", "event_type", "start_date", "end_date", "start_time", "end_time", "timezone", "venue", "address", "chapter", "organiser", "booking_url"].map((k) => [k, /_time$/.test(k) ? String(d[k] || "").slice(0, 5) : d[k] || ""])), booking_url: bookingFor(d, !!d.update_of) || "" }));
   // D6: the event's photo, chosen here and published with it.
   const [photo, setPhoto] = useState({ url: d.photo_url || "", x: d.photo_focal_x ?? 50, y: d.photo_focal_y ?? 50 });
   const [file, setFile] = useState(null);

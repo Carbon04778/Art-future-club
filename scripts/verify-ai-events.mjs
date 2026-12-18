@@ -334,6 +334,13 @@ check("eight weekly calls scheduled, first starts, last ends", (() => { const c 
 check("same website, however written", A.siteKey("https://www.massimodecarlo.com/") === A.siteKey("http://massimodecarlo.com") && A.siteKey("https://a.com/hk") !== A.siteKey("https://a.com/london") && A.siteKey("junk") === "");
 check("social pages are not gallery websites", A.isSocial("https://www.instagram.com/x") && A.isSocial("https://linktr.ee/x") && !A.isSocial("https://gagosian.com/"));
 check("listing fits its city", A.listingFits("Hong Kong", "Hong Kong") && !A.listingFits("Hong Kong", "London") && A.listingFits("Hong Kong, Belgium", "Hong Kong") && A.listingFits("Hong Kong, Belgium", "Other") && !A.listingFits("", "London"));
+// H4 (Julie 18/12): the booking link starts as the page the show was found on.
+check("booking: a real booking link the AI found is kept", A.bookingFor({ booking_url: "https://tix.example/1", source_url: "https://g.example/show" }) === "https://tix.example/1");
+check("booking: none found -> the page the show was found on", A.bookingFor({ booking_url: null, source_url: "https://g.example/show" }) === "https://g.example/show");
+check("booking: an update of a published event never gets the page as its link", A.bookingFor({ booking_url: null, source_url: "https://g.example/show" }, true) === null && A.bookingFor({ booking_url: "https://tix.example/1", source_url: "https://g.example/show" }, true) === "https://tix.example/1");
+check("booking: only web addresses", A.bookingFor({ booking_url: null, source_url: "javascript:alert(1)" }) === null && A.bookingFor({}) === null);
+check("booking: every saved draft goes through it, updates marked", /const row = \{ \.\.\.c, booking_url: bookingFor\(c, !!k\.update_of\)/.test(s("api/_lib/aiEventsJob.js")));
+check("booking: the editor shows it for drafts already waiting", /booking_url: bookingFor\(d, !!d\.update_of\) \|\| ""/.test(s("src/components/AdminAiEventsPanel.jsx")));
 const HK = { id: "hk", display_name: "MDC", based_in: "Hong Kong" }, MI = { id: "mi", display_name: "MDC (Milan)", based_in: "Milano" };
 const pd = (chapter, src, ls, x = {}) => A.placeDraft({ chapter, venue: src.name, organiser: src.name, evidence: { city: chapter }, flags: [{ field: "venue", message: "Venue taken from the gallery's listing, not the page." }], ...x }, src, ls);
 let q1 = pd("Hong Kong", { listing_id: "mi", name: "MDC (Milan)" }, [MI, HK]);
