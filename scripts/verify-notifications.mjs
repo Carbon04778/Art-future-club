@@ -78,6 +78,13 @@ await entities.CollectedWork.create({ user_id:OTHER, artist_id:myProfile.id, art
   work_ref:`${myProfile.id}-work-0`, work_title:"Piece One" });
 await entities.Follow.create({ follower_id:OTHER, following_id:ME, following_name:"Ada Maker" });
 await entities.Follow.create({ follower_id:ME, following_id:OTHER, following_name:"Bea Followed" });
+// I1: an unclaimed artist page (no account) followed through the page's own id.
+const unclaimed=await entities.ArtistProfile.create({
+  display_name:"Cara Unclaimed", discipline:"Painting", user_id:null, status:"approved",
+  avatar_url:"/images/placeholder.webp", bio:"b", based_in:"London",
+  portfolio_works:[{title:"Unclaimed Piece", image_url:"/images/placeholder.webp", added_date:now()}],
+});
+await entities.Follow.create({ follower_id:ME, following_id:unclaimed.id, following_name:"Cara Unclaimed" });
 
 /* ------------------------------------------------- drive the real hook */
 let latest=null;
@@ -114,6 +121,19 @@ for (const [kind,label] of [
   check(`notifies me about ${label}`, kinds().has(kind), [...kinds()].join(", "));
 }
 
+check("I1: a new work by an UNCLAIMED artist I follow reaches me",
+  (latest?.items||[]).some(i=>i.kind==="new_work" && /Unclaimed Piece/.test(i.text)),
+  (latest?.items||[]).filter(i=>i.kind==="new_work").map(i=>i.text).join(" | "));
+{
+  const { readFileSync } = await import("node:fs");
+  const fb = readFileSync(new URL("../src/components/FollowButton.jsx", import.meta.url), "utf8");
+  const gp = readFileSync(new URL("../src/pages/GalleryProfile.jsx", import.meta.url), "utf8");
+  check("I1: Follow targets the account, else the page itself", /artistProfile\?\.user_id \|\| artistProfile\?\.id/.test(fb));
+  check("I1: followers on either id are counted (nothing lost when a page is claimed)", /following_id: \{ \$in:/.test(fb) && /new Set\(follows\.map\(\(f\) => f\.follower_id\)\)\.size/.test(fb));
+  check("I1: signed out, Follow shows and leads to sign in", /if \(!currentUserId\) \{ navigate\("\/login"\); return; \}/.test(fb) && !/if \(!currentUserId\) \{\s*return \(/.test(fb));
+  check("I1: no Follow on your own page", /currentUserId === artistProfile\?\.user_id/.test(fb));
+  check("I1: gallery pages pass their own id too", /<FollowButton artistProfile=\{\{ id: profile\.id, user_id: profile\.user_id/.test(gp));
+}
 check("does NOT show the admin review queue to a normal member",
   !kinds().has("review_queue"), [...kinds()].join(", "));
 

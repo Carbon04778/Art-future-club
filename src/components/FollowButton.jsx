@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { UserPlus, UserCheck, Loader2 } from "lucide-react";
 
@@ -17,6 +18,12 @@ import { UserPlus, UserCheck, Loader2 } from "lucide-react";
  * 3. Unclaimed profiles. Admin-created listings have no user_id, so the
  *    component returned early and rendered nothing at all — no button, no
  *    follower count, no explanation.
+ *
+ * I1 (Julie 17/12: "lots of artists who dont have a follow button"): 17 of 86
+ * published artists, and most galleries, have no account behind them. They
+ * can be followed now: the follow points at the page itself (its id) until
+ * someone claims it. Follows on either id are counted, so nobody loses their
+ * followers when a page is claimed. Signed out, Follow leads to sign in.
  */
 export default function FollowButton({ artistProfile, currentUserId }) {
   const [following, setFollowing] = useState(false);
@@ -25,16 +32,20 @@ export default function FollowButton({ artistProfile, currentUserId }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  const targetId = artistProfile?.user_id;
+  const navigate = useNavigate();
+  // The account when there is one, otherwise the page itself.
+  const targetId = artistProfile?.user_id || artistProfile?.id || null;
+  const ids = [artistProfile?.user_id, artistProfile?.id].filter(Boolean).map(String);
+  const idsKey = ids.join(",");
 
   useEffect(() => {
-    if (!targetId) return;
+    if (!idsKey) return undefined;
     let alive = true;
     base44.entities.Follow
-      .filter({ following_id: targetId })
+      .filter({ following_id: { $in: idsKey.split(",") } })
       .then((follows) => {
         if (!alive) return;
-        setCount(follows.length);
+        setCount(new Set(follows.map((f) => f.follower_id)).size);
         const mine = currentUserId
           ? follows.find((f) => f.follower_id === currentUserId)
           : null;
@@ -45,10 +56,11 @@ export default function FollowButton({ artistProfile, currentUserId }) {
         if (alive) setCount(0);
       });
     return () => { alive = false; };
-  }, [targetId, currentUserId]);
+  }, [idsKey, currentUserId]);
 
   const toggle = async () => {
-    if (!currentUserId || busy) return;
+    if (!currentUserId) { navigate("/login"); return; }
+    if (busy) return;
     setError("");
     setBusy(true);
 
@@ -80,28 +92,11 @@ export default function FollowButton({ artistProfile, currentUserId }) {
     }
   };
 
-  // Unclaimed listing: nobody to follow yet. Show the count rather than
-  // vanishing entirely, which looked like a broken page.
-  if (!targetId) {
-    return count > 0 ? (
-      <div className="flex items-center gap-1.5 font-mono-caps text-[11px] text-muted-foreground">
-        <UserPlus className="h-4 w-4" />
-        <span>{count} followers</span>
-      </div>
-    ) : null;
-  }
-
-  if (!currentUserId) {
-    return (
-      <div className="flex items-center gap-1.5 font-mono-caps text-[11px] text-muted-foreground">
-        <UserPlus className="h-4 w-4" />
-        {count > 0 && <span>{count} followers</span>}
-      </div>
-    );
-  }
+  // Nothing to follow (no page given).
+  if (!targetId) return null;
 
   // Following yourself makes no sense.
-  if (currentUserId === targetId) {
+  if (currentUserId && currentUserId === artistProfile?.user_id) {
     return count > 0 ? (
       <div className="flex items-center gap-1.5 font-mono-caps text-[11px] text-muted-foreground">
         <UserPlus className="h-4 w-4" />
@@ -116,6 +111,8 @@ export default function FollowButton({ artistProfile, currentUserId }) {
         type="button"
         onClick={toggle}
         disabled={busy}
+        data-follow-button
+        title={currentUserId ? undefined : "Sign in to follow"}
         aria-pressed={following}
         className={`flex items-center gap-2 border px-4 py-2 font-mono-caps text-[11px] transition-colors disabled:opacity-60 ${
           following

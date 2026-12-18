@@ -350,7 +350,7 @@ export default function GalleryProfile() {
                       work={selected}
                       workRef={`gallery-work-${selected.id}`}
                     />
-                    <FollowButton artistProfile={{ user_id: profile.user_id, display_name: profile.display_name }} currentUserId={user?.id} />
+                    <FollowButton artistProfile={{ id: profile.id, user_id: profile.user_id, display_name: profile.display_name }} currentUserId={user?.id} />
                   </div>
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                     <ShareButtons url={absoluteUrl(spacePath(profile, onVenuePath))} title={`${selected.title} by ${profile.display_name}`} compact />

@@ -256,18 +256,18 @@ export default function useNotifications(userId, options = {}) {
       .filter(Boolean);
 
     if (followingIds.length) {
-      const [fArtistRes, fSpaceRes] = await Promise.allSettled([
-        base44.entities.ArtistProfile.filter(
-          { user_id: { $in: followingIds } }, "-updated_date", 100,
-          "id,display_name,user_id,portfolio_works,status,slug"
-        ),
-        base44.entities.CollectorProfile.filter(
-          { user_id: { $in: followingIds } }, "-updated_date", 100,
-          "id,display_name,user_id,type,status,slug"
-        ),
+      // A follow points at an account, or (I1) at an unclaimed page's own id.
+      const A_COLS = "id,display_name,user_id,portfolio_works,status,slug";
+      const S_COLS = "id,display_name,user_id,type,status,slug";
+      const [fArtistRes, fSpaceRes, pArtistRes, pSpaceRes] = await Promise.allSettled([
+        base44.entities.ArtistProfile.filter({ user_id: { $in: followingIds } }, "-updated_date", 100, A_COLS),
+        base44.entities.CollectorProfile.filter({ user_id: { $in: followingIds } }, "-updated_date", 100, S_COLS),
+        base44.entities.ArtistProfile.filter({ id: { $in: followingIds } }, "-updated_date", 100, A_COLS),
+        base44.entities.CollectorProfile.filter({ id: { $in: followingIds } }, "-updated_date", 100, S_COLS),
       ]);
-      const fArtists = settled(fArtistRes);
-      const fSpaces = settled(fSpaceRes);
+      const once = (list) => [...new Map(list.map((p) => [p.id, p])).values()];
+      const fArtists = once([...settled(fArtistRes), ...settled(pArtistRes)]);
+      const fSpaces = once([...settled(fSpaceRes), ...settled(pSpaceRes)]);
 
       // Only from profiles the public can actually see.
       const visible = (p) =>
