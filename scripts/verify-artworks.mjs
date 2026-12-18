@@ -152,6 +152,17 @@ check("C3: More from the artist lists their other work", /Blue Hour/.test($("[da
 check("C7: Similar Artworks shows another artist's work", /Similar Oil/.test($("[data-similar]")?.textContent || ""));
 check("C7: Similar never repeats this artist", !/Evening Light|Blue Hour/.test($("[data-similar]")?.textContent || ""));
 check("C3: search title names the work and the artist", /Evening Light by Verify Jane/.test(document.title), document.title);
+// Saatchi presentation (2026-12-18)
+const crumbs = [...container.querySelectorAll("[data-breadcrumb] li")].map((li) => li.textContent.trim()).filter(Boolean);
+check("Saatchi: breadcrumb Artists / artist / work", crumbs.join(" / ") === "Artists / Verify Jane / Evening Light", crumbs.join(" / "));
+check("Saatchi: breadcrumb links to Artists and the artist", [...container.querySelectorAll("[data-breadcrumb] a")].map((x) => x.getAttribute("href")).join() === "/artists,/artists/verify-jane");
+check("Saatchi: 'Find similar' under the picture", !!$("[data-artwork-main] [data-find-similar]") && !!container.querySelector("#similar[data-similar]"));
+check("Saatchi: About the Artist is its own coloured band", /\bbg-secondary\b/.test($("[data-about-artist]")?.className || ""));
+check("Saatchi: More from is one row", !!$("[data-more-from] [data-row-track]") && /overflow-x-auto/.test($("[data-more-from] [data-row-track]").className));
+check("Saatchi: Similar is one row", $("[data-similar] [data-row-track]")?.querySelectorAll("[data-artwork-card]").length >= 1);
+check("Saatchi: the row is named for screen readers", $("[data-similar] [data-row-track]")?.getAttribute("aria-label") === "Similar Artworks");
+check("Saatchi: Artist order kept as Julie asked (About, then More from, then Similar)",
+  (() => { const o = ["[data-about-artist]", "[data-more-from]", "[data-similar]"].map((q) => $(q)); return o.every(Boolean) && o[0].compareDocumentPosition(o[1]) & 4 && o[1].compareDocumentPosition(o[2]) & 4; })());
 check("C3: VisualArtwork data for Google", [...document.querySelectorAll('script[type="application/ld+json"]')].some((s) => /VisualArtwork/.test(s.textContent)));
 r.root.unmount();
 
@@ -178,7 +189,7 @@ async function featured(a) {
   const root = createRoot(container);
   root.render(React.createElement(MemoryRouter, null, React.createElement(FeaturedInCollections, { artist: a })));
   await settle(1500);
-  const out = { cards: [...container.querySelectorAll('[data-testid="featured-card"]')].map((x) => x.textContent), shown: !!$('[data-testid="featured-in"]') };
+  const out = { cards: [...container.querySelectorAll('[data-testid="featured-card"]')].map((x) => x.textContent), shown: !!$('[data-testid="featured-in"]'), row: !!$('[data-testid="featured-in"] [data-row-track] [data-testid="featured-card"]') };
   root.unmount();
   return out;
 }
@@ -192,6 +203,7 @@ await entities.CollectedWork.create({ user_id: "user_verifyjane", collection_id:
 await entities.CollectedWork.create({ user_id: "user_collector", collection_id: null, artist_id: "verify-jane", work_ref: "verify-jane-work-1", work_title: "Blue Hour", work_image_url: img });
 f = await featured(jane);
 check("C6: shows a collection by another member that has the artist's work", f.shown && f.cards.some((t) => /Verify Lagos Picks/.test(t)), JSON.stringify(f.cards));
+check("Saatchi: Featured in is one row", f.row);
 check("C6: leaves out the artist's own collections", !f.cards.some((t) => /Verify My Own/.test(t)));
 check("C6: unsorted saves are not a collection", f.cards.length === 1, JSON.stringify(f.cards));
 

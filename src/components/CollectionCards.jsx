@@ -9,11 +9,9 @@ import { Image } from "@/components/ui/image";
  * own page. Used for a member's Collections and for "Featured in Curated
  * Collections" (C6).
  */
-export default function CollectionCards({ cards, testId = "collection-card" }) {
+export function CollectionCard({ card: c, testId = "collection-card" }) {
   return (
-    <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
-      {cards.map((c) => (
-        <Link key={c.id} to={c.href} className="group block min-w-0" data-testid={testId} data-collection-id={c.id}>
+        <Link to={c.href} className="group block min-w-0" data-testid={testId} data-collection-id={c.id}>
           <div className="aspect-square overflow-hidden bg-muted">
             {c.cover ? (
               <Image src={c.cover} alt={c.name} fittingType="fill" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
@@ -26,7 +24,13 @@ export default function CollectionCards({ cards, testId = "collection-card" }) {
             {c.count} {c.count === 1 ? "work" : "works"}{c.by ? ` · ${c.by}` : ""}
           </p>
         </Link>
-      ))}
+  );
+}
+
+export default function CollectionCards({ cards, testId = "collection-card" }) {
+  return (
+    <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+      {cards.map((c) => <CollectionCard key={c.id} card={c} testId={testId} />)}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
-import { ArrowLeft, Maximize2, ShoppingBag } from "lucide-react";
+import { ChevronRight, Maximize2, ScanSearch, ShoppingBag } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
 import SlimFooter from "@/components/SlimFooter";
@@ -13,6 +13,7 @@ import CommentsSection from "@/components/CommentsSection";
 import InquiryModal from "@/components/InquiryModal";
 import ExpandableText from "@/components/ExpandableText";
 import PortfolioLightbox from "@/components/portfolio/PortfolioLightbox";
+import CardRow from "@/components/CardRow";
 import { findBySlugOrId, artistPath } from "@/lib/slugs";
 import { absoluteUrl, applySeo, breadcrumbs, SITE_NAME } from "@/lib/seo";
 import { addJsonLd } from "@/hooks/useEntitySeo";
@@ -30,6 +31,11 @@ import { artworkPath, findWork, legacyWorkRef, similarArtworks } from "@/lib/art
  *   2. About the Artist (information, profile link, Follow)
  *   3. More from [Artist]
  *   4. Similar Artworks (C7) — by other artists
+ * Presentation after the Saatchi pages (checked 2026-12-18): a breadcrumb
+ * trail, "Find similar" under the picture, About the Artist as its own
+ * coloured band, and More from / Similar as one row with ‹ › arrows.
+ * Saatchi puts More from BEFORE the artist; Julie asked for it after, so
+ * her order is kept.
  */
 
 const CANDIDATE_COLS = "id,display_name,slug,discipline,disciplines,based_in,chapter,status,portfolio_works";
@@ -174,11 +180,15 @@ export default function ArtworkDetail() {
 
   return (
     <>
-      <div className="px-6 pt-10 md:px-10">
-        <Link to={artistPath(artist)} className="inline-flex items-center gap-1 font-mono-caps text-[11px] text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="h-3 w-3" /> {artist.display_name}
-        </Link>
-      </div>
+      <nav aria-label="Breadcrumb" className="px-6 pt-10 md:px-10" data-breadcrumb>
+        <ol className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 font-mono-caps text-[11px] text-muted-foreground">
+          <li><Link to="/artists" className="hover:text-foreground">Artists</Link></li>
+          <li aria-hidden="true"><ChevronRight className="h-3 w-3" /></li>
+          <li className="min-w-0 break-words"><Link to={artistPath(artist)} className="hover:text-foreground">{artist.display_name}</Link></li>
+          <li aria-hidden="true"><ChevronRight className="h-3 w-3" /></li>
+          <li className="min-w-0 break-words text-foreground" aria-current="page">{work.title || "Untitled"}</li>
+        </ol>
+      </nav>
 
       {/* 1. The artwork */}
       <section className="px-6 pt-8 md:px-10" data-artwork-main>
@@ -199,6 +209,14 @@ export default function ArtworkDetail() {
                   </button>
                 ))}
               </div>
+            )}
+            {similar.length > 0 && (
+              <button type="button"
+                onClick={() => document.getElementById("similar")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                className="mt-4 inline-flex items-center gap-1.5 font-mono-caps text-[11px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                data-find-similar>
+                <ScanSearch className="h-3.5 w-3.5" /> Find similar
+              </button>
             )}
           </div>
 
@@ -247,7 +265,7 @@ export default function ArtworkDetail() {
       </section>
 
       {/* 2. About the Artist */}
-      <section className="mx-6 mt-20 border-t border-border pt-12 md:mx-10" data-about-artist>
+      <section className="mt-20 bg-secondary px-6 py-14 md:px-10" data-about-artist>
         <h2 className="font-heading text-3xl tracking-[-0.01em]">About the Artist</h2>
         <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-start">
           <Link to={artistPath(artist)} className="h-24 w-24 shrink-0 overflow-hidden rounded-full bg-muted">
@@ -271,24 +289,26 @@ export default function ArtworkDetail() {
 
       {/* 3. More from the artist */}
       {others.length > 0 && (
-        <section className="mx-6 mt-20 border-t border-border pt-12 md:mx-10" data-more-from>
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="break-words font-heading text-3xl tracking-[-0.01em]">More from {artist.display_name}</h2>
-            <Link to={artistPath(artist)} className="shrink-0 font-mono-caps text-[11px] text-primary hover:underline">View all</Link>
-          </div>
-          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
-            {others.map(({ w, i }) => <WorkCard key={w.id || i} artist={artist} work={w} index={i} />)}
-          </div>
+        <section className="mx-6 mt-20 md:mx-10" data-more-from>
+          <CardRow
+            title={`More from ${artist.display_name}`}
+            extra={<Link to={artistPath(artist)} className="font-mono-caps text-[11px] text-primary hover:underline">View all</Link>}
+            items={others}
+            keyOf={({ w, i }) => w.id || i}
+            render={({ w, i }) => <WorkCard artist={artist} work={w} index={i} />}
+          />
         </section>
       )}
 
       {/* 4. Similar Artworks (C7) */}
       {similar.length > 0 && (
-        <section className="mx-6 mt-20 border-t border-border pt-12 md:mx-10" data-similar>
-          <h2 className="font-heading text-3xl tracking-[-0.01em]">Similar Artworks</h2>
-          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
-            {similar.map((s) => <WorkCard key={`${s.artist.id}-${s.work.id || s.index}`} artist={s.artist} work={s.work} index={s.index} showArtist />)}
-          </div>
+        <section id="similar" className="mx-6 mt-20 scroll-mt-24 md:mx-10" data-similar>
+          <CardRow
+            title="Similar Artworks"
+            items={similar}
+            keyOf={(s) => `${s.artist.id}-${s.work.id || s.index}`}
+            render={(s) => <WorkCard artist={s.artist} work={s.work} index={s.index} showArtist />}
+          />
         </section>
       )}
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
-import CollectionCards from "@/components/CollectionCards";
+import { CollectionCard } from "@/components/CollectionCards";
+import CardRow from "@/components/CardRow";
 import { collectionCards } from "@/lib/artworks";
 
 /**
@@ -43,9 +44,9 @@ export default function FeaturedInCollections({ artist }) {
 
   return (
     <section className="border-t border-border px-6 py-16 md:px-10" data-testid="featured-in">
-      <p className="font-mono-caps text-[11px] text-muted-foreground">Curated</p>
-      <h2 className="mt-3 font-heading text-3xl tracking-[-0.02em] md:text-4xl">Featured in Curated Collections</h2>
-      <CollectionCards cards={cards} testId="featured-card" />
+      {/* One row with ‹ › arrows, like the Saatchi artist profile. */}
+      <CardRow eyebrow="Curated" title="Featured in Curated Collections" items={cards} keyOf={(c) => c.id}
+        render={(c) => <CollectionCard card={c} testId="featured-card" />} />
     </section>
   );
 }
