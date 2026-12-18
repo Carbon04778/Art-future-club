@@ -7,6 +7,7 @@ import ThumbImage from "@/components/ThumbImage";
 import { useDataRevision } from "@/lib/dataRevision";
 import { loadAll } from "@/lib/loadAll";
 import { CHAPTER_OPTIONS } from "@/lib/chaptersData";
+import { hoursFor } from "@/lib/openingHours";
 import { CHAPTER_ZONES, EVENT_TYPES, bookingFor, dateRange, daysWaiting, draftLastDay, draftSection, isSocial, listingFits, siteKey } from "@/lib/aiEvents";
 
 /**
@@ -200,19 +201,30 @@ function EditDraft({ d, busy, save }) {
   // H3: drafts saved before this change have no address. Start from the
   // linked gallery's own address when the show is in that gallery's city.
   const [addressNote, setAddressNote] = useState(() => ((d.flags || []).some((x) => x.field === "address" && x.soft) ? "From the gallery's listing. Change it if the show is somewhere else." : ""));
+  // H2: the same for times, from the gallery's opening hours.
+  const [timeNote, setTimeNote] = useState(() => (d.flags || []).find((x) => x.field === "start_time" && x.soft)?.message || "");
   useEffect(() => {
-    if (String(d.address || "").trim() || !d.listing_id) return undefined;
+    const noAddress = !String(d.address || "").trim(), noTime = !d.start_time;
+    if ((!noAddress && !noTime) || !d.listing_id) return undefined;
     let gone = false;
-    base44.entities.CollectorProfile.filter({ id: d.listing_id }, null, 1, "id,address,based_in")
+    base44.entities.CollectorProfile.filter({ id: d.listing_id }, null, 1, "id,address,based_in,opening_hours")
       .then((rows) => {
         const l = rows?.[0];
-        if (gone || !String(l?.address || "").trim() || (d.chapter && !listingFits(l.based_in, d.chapter))) return;
-        setF((x) => (String(x.address || "").trim() ? x : { ...x, address: String(l.address).trim().slice(0, 300) }));
-        setAddressNote("From the gallery's listing. Change it if the show is somewhere else.");
+        if (gone || !l || (d.chapter && !listingFits(l.based_in, d.chapter))) return;
+        if (noAddress && String(l.address || "").trim()) {
+          setF((x) => (String(x.address || "").trim() ? x : { ...x, address: String(l.address).trim().slice(0, 300) }));
+          setAddressNote("From the gallery's listing. Change it if the show is somewhere else.");
+        }
+        const h = noTime && d.start_date ? hoursFor(l.opening_hours, d.start_date) : null;
+        if (h) {
+          setF((x) => (x.start_time || x.end_time ? x : { ...x, start_time: h.start, end_time: h.end }));
+          const hrs = String(l.opening_hours).replace(/\s+/g, " ").slice(0, 120);
+          setTimeNote(`${h.sameDay ? "From the gallery's opening hours" : "The gallery's usual hours (it does not list the opening day)"}: "${hrs}". Change them if the event has its own.${d.timezone ? "" : " Set the time zone too."}`);
+        }
       })
       .catch(() => {});
     return () => { gone = true; };
-  }, [d.id, d.address, d.listing_id, d.chapter]);
+  }, [d.id, d.address, d.start_time, d.start_date, d.timezone, d.listing_id, d.chapter]);
   // D6: the event's photo, chosen here and published with it.
   const [photo, setPhoto] = useState({ url: d.photo_url || "", x: d.photo_focal_x ?? 50, y: d.photo_focal_y ?? 50 });
   const [file, setFile] = useState(null);
@@ -246,6 +258,7 @@ function EditDraft({ d, busy, save }) {
       {label("event_type", "Type", <select className={box} value={f.event_type} onChange={(e) => set("event_type", e.target.value)}>{EVENT_TYPES.map((t) => <option key={t}>{t}</option>)}</select>)}
       {input("start_date", "Starts", "date")}{input("end_date", "Ends", "date")}
       {input("start_time", "Start time (leave empty if not known)", "time")}{input("end_time", "End time", "time")}
+      {timeNote && <p className="-mt-1 text-xs text-muted-foreground md:col-span-2" data-time-note>{timeNote}</p>}
       {label("chapter", "Chapter", <select className={box} value={f.chapter} onChange={(e) => set("chapter", e.target.value)}><option value="">Choose…</option>{CHAPTER_OPTIONS.map((c) => <option key={c}>{c}</option>)}</select>)}
       <div className="block font-mono-caps text-[10px] text-muted-foreground">Time zone<div className="mt-1 font-sans normal-case">{<ZonePicker value={f.timezone} onChange={(z) => set("timezone", z)} className={box} />}</div></div>
       {input("venue", "Venue")}<div>{input("address", "Address")}{addressNote && <p className="mt-1 text-xs text-muted-foreground" data-address-note>{addressNote}</p>}</div>{input("organiser", "Organiser")}{input("booking_url", "Booking link", "url")}

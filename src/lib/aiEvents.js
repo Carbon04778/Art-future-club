@@ -8,6 +8,7 @@
  */
 
 import { CHAPTER_NAMES } from "./chaptersData.js";
+import { hoursFor } from "./openingHours.js";
 
 export const EVENT_TYPES = ["Exhibition", "Opening", "Talk", "Workshop", "Screening", "Performance", "Fair", "Auction", "Social", "Other"];
 
@@ -90,9 +91,18 @@ export function placeDraft(c, source, listings = []) {
   const addressHere = !String(c.address || "").trim() && pick && String(pick.address || "").trim()
     && (fits || (!c.chapter && pick === own));
   if (addressHere) flags.push({ field: "address", message: "Address taken from the gallery's listing. Change it if the show is somewhere else.", soft: true });
+  // H2 (Julie 18/12): no time on the page -> the gallery's opening hours for
+  // the opening day, at the gallery's place only, and only with a time zone
+  // (without one a time would be published as UTC).
+  const hours = !c.start_time && c.start_date && c.timezone && pick && (fits || (!c.chapter && pick === own))
+    ? hoursFor(pick.opening_hours, c.start_date) : null;
+  if (hours) flags.push({ field: "start_time", soft: true, message: hours.sameDay
+    ? `Times taken from the gallery's opening hours ("${String(pick.opening_hours).replace(/\s+/g, " ").slice(0, 120)}"). Change them if the event has its own.`
+    : `The gallery's usual opening hours ("${String(pick.opening_hours).replace(/\s+/g, " ").slice(0, 120)}"); it does not list the opening day. Please check.` });
   return {
     ...c,
     address: addressHere ? String(pick.address).trim().slice(0, 300) : c.address,
+    ...(hours ? { start_time: hours.start, end_time: hours.end } : {}),
     listing_id: pick ? pick.id : null,
     organiser: name || c.organiser,
     venue: fromListing ? (fits ? pick.display_name : name) : c.venue,

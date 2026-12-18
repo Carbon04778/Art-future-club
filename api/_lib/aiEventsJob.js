@@ -268,7 +268,7 @@ export async function stepRun(db, cfg) {
   const [sources, pool, listings] = todo.length ? await Promise.all([
     all(db, "ai_event_source?select=*&order=name,id"),
     all(db, "ai_event_draft?select=id,source_id,state,match_key,title,start_date,end_date,event_id,source_url&order=id"),
-    all(db, "collector_profile?website=not.is.null&select=id,display_name,based_in,website,user_id,address&order=id"),
+    all(db, "collector_profile?website=not.is.null&select=id,display_name,based_in,website,user_id,address,opening_hours&order=id"),
   ]) : [[], [], []];
   const byId = new Map(sources.map((s) => [s.id, s]));
   const firstOf = new Map();

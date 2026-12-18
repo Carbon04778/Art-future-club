@@ -341,6 +341,38 @@ check("booking: an update of a published event never gets the page as its link",
 check("booking: only web addresses", A.bookingFor({ booking_url: null, source_url: "javascript:alert(1)" }) === null && A.bookingFor({}) === null);
 check("booking: every saved draft goes through it, updates marked", /const row = \{ \.\.\.c, booking_url: bookingFor\(c, !!k\.update_of\)/.test(s("api/_lib/aiEventsJob.js")));
 check("booking: the editor shows it for drafts already waiting", /booking_url: bookingFor\(d, !!d\.update_of\) \|\| ""/.test(s("src/components/AdminAiEventsPanel.jsx")));
+// H2 (Julie 18/12): times from the gallery's opening hours.
+{
+  const OH = await import("../src/lib/openingHours.js");
+  const read = (t) => Object.entries(OH.parseOpeningHours(t)).map(([d, v]) => `${d}:${v.open}-${v.close}`).join(" ");
+  const cases = {
+    "Tuesday–Saturday 11am–6pm": "2:11:00-18:00 3:11:00-18:00 4:11:00-18:00 5:11:00-18:00 6:11:00-18:00",
+    "Wed–Fri 12–5 pm, Sat 12–3 pm": "3:12:00-17:00 4:12:00-17:00 5:12:00-17:00 6:12:00-15:00",
+    "Mon–Fri 9:30am–5:30pm; Sat by appointment": "1:09:30-17:30 2:09:30-17:30 3:09:30-17:30 4:09:30-17:30 5:09:30-17:30",
+    "Aperti da martedì a sabato in orario 11-19": "2:11:00-19:00 3:11:00-19:00 4:11:00-19:00 5:11:00-19:00 6:11:00-19:00",
+    "Monday - Friday 12:00 - 7:00": "1:12:00-19:00 2:12:00-19:00 3:12:00-19:00 4:12:00-19:00 5:12:00-19:00",
+    "Fri. 5-8 pm": "5:17:00-20:00",
+    "Weekends 12pm-6pm": "0:12:00-18:00 6:12:00-18:00",
+    "Sundays from 11:00 AM to 2:00": "0:11:00-14:00",
+    "Closed Mon; Tue–Sat 11–6": "2:11:00-18:00 3:11:00-18:00 4:11:00-18:00 5:11:00-18:00 6:11:00-18:00",
+    "Monday – Thursday | 11 am – 1 pm / 2 – 7 pm Friday and Saturday by appointment": "1:11:00-19:00 2:11:00-19:00 3:11:00-19:00 4:11:00-19:00",
+    "Tue-Fri 11,30-13,00 15,00-19,00.": "2:11:30-19:00 3:11:30-19:00 4:11:30-19:00 5:11:30-19:00",
+    "daily from 10:00 AM to 10:30 PM": "0:10:00-22:30 1:10:00-22:30 2:10:00-22:30 3:10:00-22:30 4:10:00-22:30 5:10:00-22:30 6:10:00-22:30",
+  };
+  for (const [t, want] of Object.entries(cases)) check(`hours: ${t.slice(0, 45)}`, read(t) === want, read(t));
+  check("hours: nothing invented", ["By appointment only", "Thursday 24 | Thursday 24 | Friday 25", "Season: late May-mid October", "Open year-round", "Frieze 2025 | Frieze 2024", "", null].every((t) => read(t) === ""));
+  check("hours: the opening day's own hours", JSON.stringify(OH.hoursFor("Mon-Fri 10am-6pm Saturday 12-4pm", "2026-12-19")) === JSON.stringify({ start: "12:00", end: "16:00", sameDay: true }));
+  check("hours: a closed opening day gets the usual hours, marked", JSON.stringify(OH.hoursFor("Tue–Sat 11–6", "2026-12-21")) === JSON.stringify({ start: "11:00", end: "18:00", sameDay: false }));
+  const G = { id: "g", display_name: "Gallery G", based_in: "London", address: "1 Cork St", opening_hours: "Tue–Sat 11am–6pm" };
+  const P = (x = {}, ls = [G]) => A.placeDraft({ chapter: "London", timezone: "Europe/London", start_date: "2026-12-18", venue: "Gallery G", address: null, evidence: {}, flags: [], ...x }, { listing_id: "g", name: "Gallery G" }, ls);
+  const p1 = P();
+  check("hours: draft with no time gets the gallery's hours, quiet note", p1.start_time === "11:00" && p1.end_time === "18:00" && p1.flags.some((f) => f.field === "start_time" && f.soft && /opening hours/.test(f.message)) && A.draftSection({ ...p1, state: "new", end_date: "2099-01-01" }) !== "checking", JSON.stringify(p1.flags));
+  check("hours: a time read from the page is kept", P({ start_time: "18:30", end_time: "20:30" }).start_time === "18:30");
+  check("hours: another city gets none", !P({ chapter: "Hong Kong", timezone: "Asia/Hong_Kong" }).start_time);
+  check("hours: no time zone, no time (would publish as UTC)", !P({ timezone: null }).start_time);
+  check("hours: by appointment gives nothing", !P({}, [{ ...G, opening_hours: "By appointment only" }]).start_time);
+  check("hours: the job loads opening hours; the editor fills waiting drafts", /select=[^"]*\bopening_hours\b/.test(s("api/_lib/aiEventsJob.js")) && /hoursFor\(l\.opening_hours, d\.start_date\)/.test(s("src/components/AdminAiEventsPanel.jsx")) && /Set the time zone too/.test(s("src/components/AdminAiEventsPanel.jsx")));
+}
 // H3 (Julie 18/12): no address on the page -> the gallery's own address.
 {
   const G = { id: "g", display_name: "Gallery G", based_in: "London", address: "1 Cork St, London W1S 3LL" };
