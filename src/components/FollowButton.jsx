@@ -25,7 +25,12 @@ import { UserPlus, UserCheck, Loader2 } from "lucide-react";
  * someone claims it. Follows on either id are counted, so nobody loses their
  * followers when a page is claimed. Signed out, Follow leads to sign in.
  */
-export default function FollowButton({ artistProfile, currentUserId }) {
+/*
+ * alwaysCount (C2, Julie: "A visible follower count"): the count is shown as
+ * "N followers" beside the button, 0 included — used in the header of gallery,
+ * venue and directory pages. Elsewhere the count only appears once it is > 0.
+ */
+export default function FollowButton({ artistProfile, currentUserId, alwaysCount = false }) {
   const [following, setFollowing] = useState(false);
   const [followId, setFollowId] = useState(null);
   const [count, setCount] = useState(0);
@@ -97,10 +102,10 @@ export default function FollowButton({ artistProfile, currentUserId }) {
 
   // Following yourself makes no sense.
   if (currentUserId && currentUserId === artistProfile?.user_id) {
-    return count > 0 ? (
+    return count > 0 || alwaysCount ? (
       <div className="flex items-center gap-1.5 font-mono-caps text-[11px] text-muted-foreground">
         <UserPlus className="h-4 w-4" />
-        <span>{count} followers</span>
+        <span data-follower-count>{count} {count === 1 ? "follower" : "followers"}</span>
       </div>
     ) : null;
   }
@@ -128,8 +133,13 @@ export default function FollowButton({ artistProfile, currentUserId }) {
           <UserPlus className="h-3.5 w-3.5" />
         )}
         {following ? "Following" : "Follow"}
-        {count > 0 && <span className="opacity-60">· {count}</span>}
+        {count > 0 && !alwaysCount && <span className="opacity-60">· {count}</span>}
       </button>
+      {alwaysCount && (
+        <span className="font-mono-caps text-[10px] text-muted-foreground" data-follower-count>
+          {count} {count === 1 ? "follower" : "followers"}
+        </span>
+      )}
       {error && <span className="text-xs text-destructive">{error}</span>}
     </div>
   );

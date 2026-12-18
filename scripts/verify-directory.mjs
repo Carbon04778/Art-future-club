@@ -94,7 +94,8 @@ const press = async (label) => { [...c.querySelectorAll("button")].find((b) => b
 
 // ---- the listing page, sign-up, header, map, Google
 const gp = src("src/pages/GalleryProfile.jsx");
-check("listing page: no photos, exhibitions or works for Directory types", /\{!isDirectoryType\(profile\.type\) && \(<>\s*<SpaceGallery[\s\S]*?<\/>\)\}\s*<div className="mt-16">\s*<GalleryAddressMap/.test(gp));
+check("listing page: no photos, exhibitions or works for Directory types", /\{!isDirectoryType\(profile\.type\) && \(<>\s*<SpaceGallery[\s\S]*?<\/>\)\}\s*(?:\{\/\*[\s\S]*?\*\/\}\s*)?<ProfileNews [^>]*\/>\s*<ProfileReviews [^>]*\/>\s*<div className="mt-16">\s*<GalleryAddressMap/.test(gp));
+// C2 (Julie): News and Reviews DO show for Directory listings, after that block.
 check("listing page: back link 'The Directory'", /isDirectoryType\(profile\.type\) \? "\/directory"/.test(gp));
 check("routes /directory and /directory/:id", /path="\/directory" element=\{<Directory \/>\}/.test(src("src/App.jsx")) && /path="\/directory\/:id" element=\{<GalleryProfile \/>\}/.test(src("src/App.jsx")));
 check("'Directory' in the main menu", /\{ to: "\/directory", label: "Directory" \}/.test(src("src/components/SiteHeader.jsx")));

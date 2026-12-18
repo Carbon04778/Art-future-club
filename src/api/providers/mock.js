@@ -227,6 +227,42 @@ function guardStatusWrite(name, prev, next) {
 }
 
 /**
+ * Mirror of afc_profile_review_guard in migration 041: a review always starts
+ * pending under the reviewer's own name; the reviewer may change rating and
+ * text (back to pending), the listing owner only the reply, admins anything.
+ */
+function guardReview(name, prev, next) {
+  if (name !== "ProfileReview") return;
+  const me = readSession();
+  const now = new Date().toISOString();
+  if (!prev) {
+    if (!me) throw new Error("Sign in to write a review.");
+    const owner = table("CollectorProfile").find((p) => p.id === next.profile_id)?.user_id;
+    if (owner && owner === me.id) throw new Error("You cannot review your own listing.");
+    if (table("ProfileReview").some((r) => r.profile_id === next.profile_id && r.reviewer_id === me.id)) {
+      throw new Error("duplicate key value violates unique constraint");
+    }
+    Object.assign(next, { reviewer_id: me.id, reviewer_name: me.full_name || "Member", status: "pending", reply: null, reply_date: null, review_note: null });
+    return;
+  }
+  for (const k of ["profile_id", "reviewer_id", "reviewer_name", "created_date"]) next[k] = prev[k];
+  if (me?.role === "admin") { if (next.reply !== prev.reply) next.reply_date = now; return; }
+  if (me && me.id === prev.reviewer_id) {
+    next.reply = prev.reply; next.reply_date = prev.reply_date; next.review_note = prev.review_note;
+    next.status = next.rating !== prev.rating || next.body !== prev.body ? "pending" : prev.status;
+    return;
+  }
+  const owner = table("CollectorProfile").find((p) => p.id === prev.profile_id)?.user_id;
+  if (me && owner === me.id && prev.status === "approved") {
+    next.rating = prev.rating; next.body = prev.body; next.status = prev.status; next.review_note = prev.review_note;
+    next.reply = (next.reply || "").trim() || null;
+    next.reply_date = next.reply !== prev.reply ? now : prev.reply_date;
+    return;
+  }
+  throw new Error("Not allowed to change this review");
+}
+
+/**
  * Return only the requested columns, mirroring PostgREST's `select`.
  *
  * The demo provider projects for real rather than ignoring the argument. If it
@@ -331,6 +367,7 @@ function entity(name) {
         row.status = STATUS.DRAFT;
       }
       guardStatusWrite(name, null, row);
+      guardReview(name, null, row);
       // Stands in for the BEFORE INSERT triggers in migration 019, so a row
       // created here comes back with its slug the way Supabase returns it.
       ensureSlug(name, row, table(name));
@@ -354,6 +391,7 @@ function entity(name) {
         updated_date: new Date().toISOString(),
       };
       guardStatusWrite(name, rows[i], next);
+      guardReview(name, rows[i], next);
       /*
        * Only regenerate when the slug was explicitly cleared — which is how the
        * database trigger behaves, and how an admin asks for a new url. A plain
@@ -401,6 +439,8 @@ export const ENTITY_NAMES = [
   "EmailSettings",
   "EmailOutbox",
   "Collection",
+  "ProfileNews",
+  "ProfileReview",
   "ProfileArchive",
   "Subscription",
   // Read-state for derived notifications — see migration 018.

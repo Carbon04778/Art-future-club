@@ -13,6 +13,7 @@ import {
 } from "@/lib/profileReadiness";
 import { useDataRevision } from "@/lib/dataRevision";
 import AdminSwitchRequests from "@/components/AdminSwitchRequests";
+import AdminReviewQueue from "@/components/AdminReviewQueue";
 
 /**
  * The review queue.
@@ -120,6 +121,8 @@ export default function AdminApprovalsPanel({ user }) {
 
       {/* A1: members asking to change profile type. Shows only when there are any. */}
       <div className="mt-6"><AdminSwitchRequests /></div>
+      {/* C2: reviews on gallery / venue / directory pages. Shows only when there are any. */}
+      <div className="mt-6"><AdminReviewQueue /></div>
 
       {error && (
         <div className="mt-4 border border-destructive bg-destructive/10 p-4">

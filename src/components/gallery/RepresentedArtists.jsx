@@ -131,7 +131,10 @@ export default function RepresentedArtists({ profile, isOwner, onUpdated }) {
   return (
     <section className="mt-16" data-represented-artists>
       <div className="flex items-end justify-between gap-4 border-b border-border pb-4">
-        <h2 className="font-heading text-3xl tracking-[-0.01em]">Represented Artists</h2>
+        <h2 className="font-heading text-3xl tracking-[-0.01em]">
+          Represented Artists
+          {shown.length > 0 && <span className="ml-3 align-middle font-mono-caps text-[11px] text-muted-foreground" data-represented-count>{shown.length}</span>}
+        </h2>
         {isOwner && !adding && (
           <button
             type="button"
@@ -214,24 +217,43 @@ export default function RepresentedArtists({ profile, isOwner, onUpdated }) {
           )}
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4" data-represented-list>
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-represented-list>
           {shown.map((a) => {
-            const pic = a.avatar_url || a.portfolio_works?.[0]?.image_url;
+            // Laid out like Julie's reference (artmajeur.com/signaturefineart):
+            // round portrait, name, discipline and place, the number of works,
+            // then three small pictures of the artist's work.
+            const works = (a.portfolio_works || []).filter((w) => w?.image_url);
+            const pic = a.avatar_url || works[0]?.image_url;
             return (
-              <div key={a.id} className="group relative" data-represented-artist={a.id}>
+              <div key={a.id} className="group relative border border-border p-4" data-represented-artist={a.id}>
                 <Link to={artistPath(a)} className="block">
-                  <div className="aspect-[4/3] overflow-hidden bg-muted">
-                    {pic ? (
-                      <Image src={pic} alt={a.display_name} fittingType="fill" className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]" />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center">
-                        <span className="font-mono-caps text-5xl text-muted-foreground/40">{a.display_name?.[0]}</span>
-                      </div>
-                    )}
+                  <div className="flex items-center gap-3 pr-6">
+                    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-muted">
+                      {pic ? (
+                        <Image src={pic} alt={a.display_name} fittingType="fill" className="h-full w-full object-cover" />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center">
+                          <span className="font-mono-caps text-xl text-muted-foreground/60">{a.display_name?.[0]}</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="break-words font-heading text-lg leading-tight tracking-[-0.01em] transition-colors group-hover:text-primary">{a.display_name}</h3>
+                      <p className="mt-1 break-words font-mono-caps text-[10px] text-muted-foreground" data-represented-meta>
+                        {[a.based_in, works.length ? `${works.length} ${works.length === 1 ? "work" : "works"}` : null].filter(Boolean).join(" · ")}
+                      </p>
+                    </div>
                   </div>
                   {disciplineLabel(a) && <p className="mt-3 break-words font-mono-caps text-[10px] text-primary">{disciplineLabel(a)}</p>}
-                  <h3 className="mt-1 break-words font-heading text-xl tracking-[-0.01em] transition-colors group-hover:text-primary">{a.display_name}</h3>
-                  {a.based_in && <p className="mt-1 break-words font-mono-caps text-[10px] text-muted-foreground">{a.based_in}</p>}
+                  {works.length > 0 && (
+                    <div className="mt-3 grid grid-cols-3 gap-1.5" data-represented-thumbs>
+                      {works.slice(0, 3).map((w, i) => (
+                        <div key={i} className="aspect-square overflow-hidden bg-muted">
+                          <Image src={w.image_url} alt={w.title || `${a.display_name}, work ${i + 1}`} fittingType="fill" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </Link>
                 {isOwner && (
                   <button

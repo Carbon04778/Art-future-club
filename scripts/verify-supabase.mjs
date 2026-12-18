@@ -140,6 +140,8 @@ const EXPECTED_ENTITIES = [
   "AiEventDraft", "AiEventSource", "AiEventRun", "AiEventSettings",
   // Batch F (037).
   "EmailSettings", "EmailOutbox",
+  // C2 (041): news posts and reviews on gallery / venue / directory pages.
+  "ProfileNews", "ProfileReview",
 ];
 const missing = EXPECTED_ENTITIES.filter((e) => !entities[e]);
 const extra = Object.keys(entities).filter((e) => !EXPECTED_ENTITIES.includes(e));

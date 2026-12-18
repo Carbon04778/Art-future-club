@@ -106,6 +106,9 @@ const TABLES = {
   // Batch F (037): admins only.
   EmailSettings: "email_settings",
   EmailOutbox: "email_outbox",
+  // C2 (041): news posts and reviews on gallery / venue / directory pages.
+  ProfileNews: "profile_news",
+  ProfileReview: "profile_review",
 };
 
 /* ------------------------------------------------------------ query helpers */

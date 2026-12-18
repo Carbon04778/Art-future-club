@@ -184,7 +184,8 @@ check("inGalleryOrder keeps the gallery order and drops unknown ids",
 
 window.localStorage.removeItem("afc_mock_session_v1");
 await auth.loginViaEmailPassword("admin@artfutureclub.com", "password123");
-const artA = await entities.ArtistProfile.create({ display_name: "Zelda Represented", discipline: "Painting", based_in: "Hong Kong", status: "approved", slug: "zelda-represented" });
+const artA = await entities.ArtistProfile.create({ display_name: "Zelda Represented", discipline: "Painting", based_in: "Hong Kong", status: "approved", slug: "zelda-represented",
+  portfolio_works: [1, 2, 3, 4].map((n) => ({ title: `W${n}`, image_url: "/images/placeholder.webp" })) });
 const artB = await entities.ArtistProfile.create({ display_name: "Amos Represented", discipline: "Sculpture", based_in: "London", status: "approved", slug: "amos-represented" });
 const artHidden = await entities.ArtistProfile.create({ display_name: "Pending Represented", discipline: "Drawing", status: "pending" });
 const artNew = await entities.ArtistProfile.create({ display_name: "Quill Searchable", discipline: "Photography", based_in: "Milano", status: "approved", slug: "quill-searchable" });
@@ -227,6 +228,11 @@ check("C1: an unpublished artist is not shown", !text().includes("Pending Repres
 const hrefs = cards().map((c) => c.querySelector("a")?.getAttribute("href"));
 check("C1: each card links to the artist's profile",
   hrefs[0] === "/artists/zelda-represented" && hrefs[1] === "/artists/amos-represented", hrefs.join(", "));
+const zCard = cards()[0];
+check("C1: card shows place and number of works", zCard?.querySelector("[data-represented-meta]")?.textContent.trim() === "Hong Kong · 4 works", zCard?.querySelector("[data-represented-meta]")?.textContent);
+check("C1: card shows three small pictures of the work", zCard?.querySelectorAll("[data-represented-thumbs] img").length === 3);
+check("C1: an artist with no works shows no pictures row", !cards()[1]?.querySelector("[data-represented-thumbs]"));
+check("C1: the heading shows how many artists", container.querySelector("[data-represented-count]")?.textContent.trim() === "2");
 check("C1: a visitor sees no Add Artist button", !container.querySelector("[data-add-represented]"));
 check("C1: a visitor sees no remove buttons", !container.querySelector("[data-represented-remove]"));
 

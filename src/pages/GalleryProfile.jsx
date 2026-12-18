@@ -20,6 +20,8 @@ import CommentsSection from "@/components/CommentsSection";
 import SpaceGallery from "@/components/gallery/SpaceGallery";
 import ExhibitionsSection from "@/components/gallery/ExhibitionsSection";
 import RepresentedArtists from "@/components/gallery/RepresentedArtists";
+import ProfileNews from "@/components/gallery/ProfileNews";
+import ProfileReviews from "@/components/gallery/ProfileReviews";
 import GalleryAddressMap from "@/components/gallery/GalleryAddressMap";
 import { Mail, Phone, Clock, MapPin } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -178,7 +180,7 @@ export default function GalleryProfile() {
           )}
         </>
       ) : (
-        <ProfileHeader profile={profile} isOwner={isOwner} onEdit={() => setEditMode(true)} />
+        <ProfileHeader profile={profile} isOwner={isOwner} userId={user?.id} onEdit={() => setEditMode(true)} />
       )}
 
       <div className="px-6 pb-24 md:px-10">
@@ -297,6 +299,11 @@ export default function GalleryProfile() {
         )}
         </>)}
         </>)}
+
+        {/* C2 (Julie, Batch C): News and Reviews on gallery, venue and
+            directory pages alike. */}
+        <ProfileNews profile={profile} isOwner={isOwner} />
+        <ProfileReviews profile={profile} user={user} canReply={isOwner} />
 
         <div className="mt-16">
           <GalleryAddressMap profile={profile} />
@@ -427,7 +434,18 @@ export default function GalleryProfile() {
   );
 }
 
-function ProfileHeader({ profile, isOwner, onEdit }) {
+function ProfileHeader({ profile, isOwner, userId, onEdit }) {
+  // C2: the review count sits beside the follower count, as on Julie's
+  // reference (artmajeur.com/signaturefineart), and jumps to the reviews.
+  const [reviewCount, setReviewCount] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    base44.entities.ProfileReview.filter({ profile_id: profile.id, status: "approved" }, null, 1000, "id")
+      .then((rows) => alive && setReviewCount((rows || []).length))
+      .catch(() => alive && setReviewCount(null));
+    return () => { alive = false; };
+  }, [profile.id]);
+
   /*
    * Show the profile's actual type. A Gallery said "Gallery / Museum", which
    * was wrong twice over: Museum is a separate type shown on the venues page,
@@ -488,9 +506,25 @@ function ProfileHeader({ profile, isOwner, onEdit }) {
                 <h1 className="mt-1 font-heading text-5xl font-medium tracking-[-0.02em] md:text-6xl">{profile.display_name}</h1>
                 {profile.based_in && <p className="mt-2 font-mono-caps text-[11px] text-muted-foreground">{profile.based_in}</p>}
               </div>
-              {isOwner && (
-                <button onClick={onEdit} className="font-mono-caps text-[11px] border border-foreground px-4 py-2 hover:bg-foreground hover:text-background">Edit Profile</button>
-              )}
+              {/* C2 (Julie): Follow / Unfollow and a visible follower count on
+                  gallery, venue and directory pages. Unclaimed listings are
+                  followed by their page id until claimed (see FollowButton). */}
+              <div className="flex flex-wrap items-start gap-3" data-profile-actions>
+                <FollowButton artistProfile={{ id: profile.id, user_id: profile.user_id, display_name: profile.display_name }} currentUserId={userId} alwaysCount />
+                {reviewCount !== null && (
+                  <a
+                    href="#reviews"
+                    onClick={(e) => { e.preventDefault(); document.getElementById("reviews")?.scrollIntoView({ behavior: "smooth" }); }}
+                    className="self-end pb-0.5 font-mono-caps text-[10px] text-muted-foreground hover:text-primary"
+                    data-header-review-count
+                  >
+                    {reviewCount} {reviewCount === 1 ? "review" : "reviews"}
+                  </a>
+                )}
+                {isOwner && (
+                  <button onClick={onEdit} className="font-mono-caps text-[11px] border border-foreground px-4 py-2 hover:bg-foreground hover:text-background">Edit Profile</button>
+                )}
+              </div>
             </div>
             {profile.bio && (
               <div className="mt-5 max-w-2xl">
