@@ -71,7 +71,7 @@ const until = async (condition, timeout = 8000, step = 50) => {
 /* ------------------------------------------------------------- fixtures */
 await auth.loginViaEmailPassword("admin@artfutureclub.com", "password123");
 const gallery = await entities.CollectorProfile.create({
-  display_name: "Editable Gallery", type: "Gallery", user_id: "user_gowner",
+  display_name: "Editable Gallery", type: "Museum", user_id: "user_gowner",
   based_in: "Hong Kong", bio: "b", avatar_url: "/images/placeholder.webp",
   status: "approved",
 });
@@ -173,6 +173,107 @@ if (del.length) {
   check("it removed the right one", after[0]?.title === "Keep This One" || after[0]?.id === keeper.id,
     after.map((w) => w.title).join(", "));
 }
+
+/* ------------------------------------- C1: a GALLERY lists represented artists */
+// A gallery (type "Gallery") shows "Represented Artists" instead of "Works";
+// venues (the Museum above) keep Works. Cards link to the artist profiles.
+const { inGalleryOrder, representedIds } = await import("../src/components/gallery/RepresentedArtists.jsx");
+check("representedIds copes with a missing column", representedIds({}).length === 0 && representedIds(null).length === 0);
+check("inGalleryOrder keeps the gallery order and drops unknown ids",
+  inGalleryOrder(["b", "x", "a"], [{ id: "a" }, { id: "b" }]).map((a) => a.id).join() === "b,a");
+
+window.localStorage.removeItem("afc_mock_session_v1");
+await auth.loginViaEmailPassword("admin@artfutureclub.com", "password123");
+const artA = await entities.ArtistProfile.create({ display_name: "Zelda Represented", discipline: "Painting", based_in: "Hong Kong", status: "approved", slug: "zelda-represented" });
+const artB = await entities.ArtistProfile.create({ display_name: "Amos Represented", discipline: "Sculpture", based_in: "London", status: "approved", slug: "amos-represented" });
+const artHidden = await entities.ArtistProfile.create({ display_name: "Pending Represented", discipline: "Drawing", status: "pending" });
+const artNew = await entities.ArtistProfile.create({ display_name: "Quill Searchable", discipline: "Photography", based_in: "Milano", status: "approved", slug: "quill-searchable" });
+const repGallery = await entities.CollectorProfile.create({
+  display_name: "Representing Gallery", type: "Gallery", user_id: "user_rowner",
+  based_in: "Hong Kong", bio: "b", status: "approved",
+  represented_artist_ids: [artA.id, artHidden.id, artB.id],
+});
+
+async function openRep(as, waitFor = "Represented Artists") {
+  window.localStorage.removeItem("afc_mock_session_v1");
+  if (as) await auth.loginViaEmailPassword(as, "password123");
+  document.body.innerHTML = "<div id='root'></div>";
+  container = document.getElementById("root");
+  const root = createRoot(container);
+  let errCap = null;
+  const orig = console.error;
+  console.error = (...a) => { if (!errCap) errCap = a.map((x) => x?.message || String(x)).join(" ").slice(0, 300); };
+  root.render(
+    React.createElement(MemoryRouter, { initialEntries: [`/gallery/${repGallery.id}`] },
+      React.createElement(Routes, null,
+        React.createElement(Route, { path: "/gallery/:id", element: React.createElement(GalleryProfile) })))
+  );
+  await until(() => (container.textContent || "").includes(waitFor));
+  await settle(300);
+  console.error = orig;
+  return errCap;
+}
+const cards = () => [...container.querySelectorAll("[data-represented-artist]")];
+
+cap = await openRep(null, "Zelda Represented");
+check("C1: a gallery page opens for a visitor", !cap, cap || "");
+check("C1: the section is called Represented Artists", text().includes("Represented Artists"));
+check("C1: a gallery has no Works section any more", ![...container.querySelectorAll("h2")].some((h) => h.textContent.trim() === "Works"));
+check("C1: no Add Work button on a gallery", !text().includes("Add Work"));
+check("C1: both published artists are shown", cards().length === 2, `${cards().length} cards`);
+check("C1: in the gallery's order, not alphabetical",
+  cards().map((c) => c.getAttribute("data-represented-artist")).join() === [artA.id, artB.id].join());
+check("C1: an unpublished artist is not shown", !text().includes("Pending Represented"));
+const hrefs = cards().map((c) => c.querySelector("a")?.getAttribute("href"));
+check("C1: each card links to the artist's profile",
+  hrefs[0] === "/artists/zelda-represented" && hrefs[1] === "/artists/amos-represented", hrefs.join(", "));
+check("C1: a visitor sees no Add Artist button", !container.querySelector("[data-add-represented]"));
+check("C1: a visitor sees no remove buttons", !container.querySelector("[data-represented-remove]"));
+
+cap = await openRep("rowner@example.com", "Zelda Represented");
+check("C1: the gallery page opens for its owner", !cap, cap || "");
+check("C1: the owner sees Add Artist", !!container.querySelector("[data-add-represented]"));
+check("C1: the owner sees a remove button per artist", container.querySelectorAll("[data-represented-remove]").length === 2);
+
+click(container.querySelector("[data-add-represented]"));
+await until(() => !!container.querySelector("[data-represented-search] input"));
+const searchBox = container.querySelector("[data-represented-search] input");
+check("C1: Add Artist opens a search box", !!searchBox);
+setInput(searchBox, "quill");
+await until(() => !!container.querySelector(`[data-represented-add="${artNew.id}"]`), 15000);
+check("C1: searching by name finds a published artist", !!container.querySelector(`[data-represented-add="${artNew.id}"]`), text().slice(-200));
+setInput(searchBox, "represented");
+await until(() => !(container.textContent || "").includes("Searching…") && !!container.querySelector("[data-represented-results]"), 15000);
+await settle(400);
+const offered = [...container.querySelectorAll("[data-represented-add]")].map((b) => b.getAttribute("data-represented-add"));
+check("C1: artists already listed are not offered again", !offered.includes(artA.id) && !offered.includes(artB.id), offered.join());
+check("C1: unpublished artists are not offered", !offered.includes(artHidden.id), offered.join());
+
+setInput(searchBox, "quill");
+await until(() => !!container.querySelector(`[data-represented-add="${artNew.id}"]`), 15000);
+click(container.querySelector(`[data-represented-add="${artNew.id}"]`));
+await until(() => cards().length === 3, 15000);
+check("C1: adding shows the artist straight away", cards().length === 3, `${cards().length} cards`);
+let saved = (await entities.CollectorProfile.filter({ id: repGallery.id }))[0];
+check("C1: the addition is saved, at the end of the list",
+  (saved.represented_artist_ids || []).join() === [artA.id, artHidden.id, artB.id, artNew.id].join(),
+  JSON.stringify(saved.represented_artist_ids));
+
+click(container.querySelector(`[data-represented-remove="${artA.id}"]`));
+await until(() => cards().length === 2, 15000);
+saved = (await entities.CollectorProfile.filter({ id: repGallery.id }))[0];
+check("C1: removing takes the artist off the page", cards().length === 2 && !text().includes("Zelda Represented"));
+check("C1: the removal is saved and nothing else changes",
+  (saved.represented_artist_ids || []).join() === [artHidden.id, artB.id, artNew.id].join(),
+  JSON.stringify(saved.represented_artist_ids));
+check("C1: removing does not touch the artist's own profile",
+  !!(await entities.ArtistProfile.filter({ id: artA.id }))[0]);
+
+// A gallery with nobody listed shows a visitor nothing at all.
+await entities.CollectorProfile.update(repGallery.id, { represented_artist_ids: [] });
+cap = await openRep(null, "Representing Gallery");
+await settle(400);
+check("C1: an empty list is hidden from visitors", !text().includes("Represented Artists"));
 
 /* ------------------------------------------------------------------ report */
 

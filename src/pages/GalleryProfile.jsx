@@ -19,6 +19,7 @@ import ShareButtons from "@/components/ShareButtons";
 import CommentsSection from "@/components/CommentsSection";
 import SpaceGallery from "@/components/gallery/SpaceGallery";
 import ExhibitionsSection from "@/components/gallery/ExhibitionsSection";
+import RepresentedArtists from "@/components/gallery/RepresentedArtists";
 import GalleryAddressMap from "@/components/gallery/GalleryAddressMap";
 import { Mail, Phone, Clock, MapPin } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -188,6 +189,13 @@ export default function GalleryProfile() {
         <SpaceGallery profile={profile} isOwner={isOwner} onUpdated={onProfileUpdated} />
         <ExhibitionsSection profile={profile} isOwner={isOwner} events={events} onReload={reloadEvents} />
 
+        {/* C1 (Julie, Batch C): on a GALLERY the "Works" section is replaced by
+            "Represented Artists" — links to the artists' own AFC profiles.
+            "This feature applies to gallery profiles only", so venues keep
+            their Works section as before. */}
+        {profile.type === "Gallery" ? (
+          <RepresentedArtists profile={profile} isOwner={isOwner} onUpdated={onProfileUpdated} />
+        ) : (<>
         <div className="mt-16 flex items-end justify-between border-b border-border pb-4">
           <h2 className="font-heading text-3xl tracking-[-0.01em]">Works</h2>
           {isOwner && (
@@ -287,6 +295,7 @@ export default function GalleryProfile() {
             ))}
           </div>
         )}
+        </>)}
         </>)}
 
         <div className="mt-16">
