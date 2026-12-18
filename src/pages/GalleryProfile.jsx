@@ -227,12 +227,13 @@ export default function GalleryProfile() {
                   {work.artist_name && (
                     <p className="font-mono-caps text-[10px] text-primary mb-1">{work.artist_name}{work.artist_discipline ? ` · ${work.artist_discipline}` : ""}</p>
                   )}
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="font-heading text-lg tracking-[-0.01em]">{work.title}</p>
-                      <p className="font-mono-caps text-[10px] text-muted-foreground mt-0.5">{work.year ? `${work.year}` : ""}{work.medium ? ` · ${work.medium}` : ""}</p>
-                    </div>
-                    {work.available_for_sale && <span className="font-mono-caps text-[10px] border border-primary px-1.5 py-0.5 text-primary shrink-0">{work.currency || "USD"} {work.price}</span>}
+                  {/* Price under the title, wrapping inside the card: a long
+                      free-text price beside the title could not shrink and
+                      spilled over it (same fix as the artist portfolio). */}
+                  <div className="min-w-0" data-work-info>
+                    <p className="break-words font-heading text-lg tracking-[-0.01em]">{work.title}</p>
+                    <p className="break-words font-mono-caps text-[10px] text-muted-foreground mt-0.5">{work.year ? `${work.year}` : ""}{work.medium ? ` · ${work.medium}` : ""}</p>
+                    {work.available_for_sale && <span className="mt-2 inline-block max-w-full break-words font-mono-caps text-[10px] border border-primary px-1.5 py-0.5 text-primary" data-work-price>{work.currency || "USD"} {work.price}</span>}
                   </div>
                   {work.description && <p className="mt-2 text-xs text-muted-foreground/70 leading-relaxed line-clamp-2">{work.description}</p>}
                   {work.tags && work.tags.length > 0 && (

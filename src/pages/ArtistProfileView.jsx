@@ -385,27 +385,33 @@ export default function ArtistProfileView() {
                       )}
                     </button>
                   )}
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h3 className="font-heading text-2xl tracking-[-0.01em]">{work.title}</h3>
-                      <p className="mt-1 font-mono-caps text-[11px] text-muted-foreground">
-                        {[work.medium, work.dimensions, work.year].filter(Boolean).join(" · ")}
-                      </p>
-                    </div>
+                  {/*
+                    Price and Enquire sit on their own line UNDER the title, not
+                    in a column beside it. The price is free text ("300 USD per
+                    panel"), and a side column that could not shrink grew wider
+                    than the card in the four-column grid: it covered the title
+                    and ran into the next card. min-w-0 + break-words keep every
+                    line inside the card however long it is.
+                  */}
+                  <div className="min-w-0" data-work-info>
+                    <h3 className="break-words font-heading text-2xl tracking-[-0.01em]">{work.title}</h3>
+                    <p className="mt-1 break-words font-mono-caps text-[11px] text-muted-foreground">
+                      {[work.medium, work.dimensions, work.year].filter(Boolean).join(" · ")}
+                    </p>
                     {/* B2: sold stays visible, with no price and no Enquire. */}
                     {isSold(work) && (
-                      <span className="shrink-0 border border-muted-foreground px-2 py-1 font-mono-caps text-[10px] text-muted-foreground">
+                      <span className="mt-3 inline-block border border-muted-foreground px-2 py-1 font-mono-caps text-[10px] text-muted-foreground">
                         {SOLD_LABEL}
                       </span>
                     )}
                     {isForSale(work) && (
-                      <div className="shrink-0 text-right">
-                        <p className="font-mono-caps text-[11px] text-primary">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2" data-work-price>
+                        <p className="min-w-0 break-words font-mono-caps text-[11px] text-primary">
                           {work.currency || "USD"} {work.price}
                         </p>
                         <button
                           onClick={() => { setInquiryWork(work); setInquiryType("purchase"); setShowInquiry(true); }}
-                          className="mt-1 inline-flex items-center gap-1 font-mono-caps text-[10px] border border-primary px-2 py-1 text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+                          className="inline-flex shrink-0 items-center gap-1 font-mono-caps text-[10px] border border-primary px-2 py-1 text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
                         >
                           <ShoppingBag className="h-3 w-3" /> Enquire
                         </button>

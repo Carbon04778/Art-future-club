@@ -310,6 +310,28 @@ for (const f of files) {
 check("no page offers the old artfuture.club address", wrongEmail.length === 0,
   wrongEmail.join(", "));
 
+/*
+ * Artwork prices are free text ("300 USD per panel", "600 (total for the
+ * triptych)"). In a column beside the title that could not shrink, a long one
+ * grew wider than the card in the four-column grid, covered the title and ran
+ * into the next card (Julie, 12/2026). The price now sits under the title and
+ * wraps, on both card kinds.
+ */
+const priceUnderTitle = (src) => {
+  const info = src.indexOf("data-work-info");
+  const price = src.indexOf("data-work-price");
+  return info > 0 && price > info && /className="min-w-0" data-work-info/.test(src);
+};
+check("artist portfolio: price sits under the title, inside the card", priceUnderTitle(artist));
+check("gallery work: price sits under the title, inside the card", priceUnderTitle(gallery));
+check("artist portfolio: long prices wrap instead of overflowing",
+  /min-w-0 break-words font-mono-caps text-\[11px\] text-primary/.test(artist));
+check("gallery work: long prices wrap instead of overflowing",
+  /max-w-full break-words font-mono-caps[^"]*" data-work-price/.test(gallery));
+check("no price column that refuses to shrink beside a title",
+  !/shrink-0 text-right">\s*<p className="font-mono-caps[^"]*text-primary/.test(artist)
+  && !/text-primary shrink-0">\{work\.currency/.test(gallery));
+
 const footer = readFileSync(join(SRC, "components/ManifestoFooter.jsx"), "utf8");
 check("the footer gives hello@artfutureclub.com",
   footer.includes("mailto:hello@artfutureclub.com"));

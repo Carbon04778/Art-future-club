@@ -70,7 +70,7 @@ const listings = read("../src/components/AdminEditListingsPanel.jsx");
 const pdf = read("../src/lib/portfolioPdf.js");
 const dir = read("../src/pages/ArtistsDirectory.jsx");
 
-check("artist page: Enquire only for works still for sale", /\{isForSale\(work\) && \(\s*<div className="shrink-0 text-right">/.test(view));
+check("artist page: Enquire only for works still for sale", /\{isForSale\(work\) && \(\s*<div className="[^"]*" data-work-price>[\s\S]{0,1500}?Enquire\s*<\/button>/.test(view));
 check("artist page: sold works are labelled", /\{isSold\(work\) && \(/.test(view) && /\{SOLD_LABEL\}/.test(view));
 check("artist edit: has a Sold tick box", /updateWork\(i, "sold", e\.target\.checked\)/.test(edit));
 check("artist edit: price hides once sold", /work\.available_for_sale && !isSold\(work\)/.test(edit));
