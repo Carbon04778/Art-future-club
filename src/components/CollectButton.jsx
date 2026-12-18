@@ -14,7 +14,7 @@ const UNSORTED = "unsorted";
  * Each collection a work is saved in is one CollectedWork row; "Unsorted"
  * (no collection) is where everything saved before collections existed is.
  */
-export default function CollectButton({ userId, artistId, artistName, work, workRef }) {
+export default function CollectButton({ userId, artistId, artistName, work, workRef, workId }) {
   const navigate = useNavigate();
   const [rows, setRows] = useState([]);         // this work's saved rows, one per collection
   const [collections, setCollections] = useState([]);
@@ -61,7 +61,7 @@ export default function CollectButton({ userId, artistId, artistName, work, work
         await base44.entities.CollectedWork.delete(existing.id);
         setRows((prev) => prev.filter((r) => r.id !== existing.id));
       } else {
-        const rec = await base44.entities.CollectedWork.create({
+        const row = {
           user_id: userId,
           collection_id: id === UNSORTED ? null : id,
           artist_id: artistId,
@@ -75,7 +75,19 @@ export default function CollectButton({ userId, artistId, artistName, work, work
           work_description: work?.description,
           work_price: work?.price,
           work_currency: work?.currency || "USD",
-        });
+          // 042: the work's own id, so the collection page can link to its
+          // artwork page even after the artist reorders their works.
+          ...((workId || work?.id) ? { work_id: workId || work.id } : {}),
+        };
+        let rec;
+        try {
+          rec = await base44.entities.CollectedWork.create(row);
+        } catch (err) {
+          // Before migration 042 the column does not exist: save without it.
+          if (!row.work_id || !/work_id/.test(String(err?.message || err))) throw err;
+          const { work_id: _drop, ...rest } = row;
+          rec = await base44.entities.CollectedWork.create(rest);
+        }
         setRows((prev) => [...prev, rec]);
       }
     } catch (err) {

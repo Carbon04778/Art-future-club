@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import ExpandableText from "@/components/ExpandableText";
 import MyCollection from "@/components/MyCollection";
+import FeaturedInCollections from "@/components/FeaturedInCollections";
 import ArtistWriting from "@/components/ArtistWriting";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
@@ -17,7 +18,7 @@ const TikTokIcon = () => (
     <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.78a4.85 4.85 0 01-1.01-.09z"/>
   </svg>
 );
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import SlimFooter from "@/components/SlimFooter";
 import LikeButton from "@/components/LikeButton";
 import CollectButton from "@/components/CollectButton";
@@ -26,7 +27,7 @@ import CommentsSection from "@/components/CommentsSection";
 import ShareButtons from "@/components/ShareButtons";
 import InquiryModal from "@/components/InquiryModal";
 import PortfolioPDFExport from "@/components/PortfolioPDFExport";
-import PortfolioLightbox from "@/components/portfolio/PortfolioLightbox";
+import { artworkPath } from "@/lib/artworks";
 import { STATUS, effectiveStatus } from "@/lib/profileReadiness";
 import { findBySlugOrId, shouldRedirectToSlug, artistPath } from "@/lib/slugs";
 import { absoluteUrl } from "@/lib/seo";
@@ -47,7 +48,6 @@ export default function ArtistProfileView() {
   const [inquiryWork, setInquiryWork] = useState(null); // work object or null for commission
   const [showInquiry, setShowInquiry] = useState(false);
   const [inquiryType, setInquiryType] = useState("purchase");
-  const [lightbox, setLightbox] = useState(null); // { workIndex, start }
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
@@ -371,11 +371,13 @@ export default function ArtistProfileView() {
                   data-artwork
                 >
                   {work.image_url && (
-                    <button
-                      type="button"
-                      onClick={() => setLightbox({ workIndex: i, start: 0 })}
-                      className="relative block w-full mb-5 group cursor-zoom-in"
+                    // C3 (Julie): a click opens the artwork's own page, which
+                    // puts the work first, then the artist, then more works.
+                    <Link
+                      to={artworkPath(profile, work, i)}
+                      className="relative block w-full mb-5 group"
                       data-artwork
+                      data-artwork-link
                     >
                       <Image src={work.image_url} alt={work.title} fittingType="fill" className="aspect-[4/5] w-full" />
                       {work.additional_images?.length > 0 && (
@@ -383,7 +385,7 @@ export default function ArtistProfileView() {
                           <Images className="h-3 w-3" /> {1 + work.additional_images.length}
                         </span>
                       )}
-                    </button>
+                    </Link>
                   )}
                   {/*
                     Price and Enquire sit on their own line UNDER the title, not
@@ -394,7 +396,7 @@ export default function ArtistProfileView() {
                     line inside the card however long it is.
                   */}
                   <div className="min-w-0" data-work-info>
-                    <h3 className="break-words font-heading text-2xl tracking-[-0.01em]">{work.title}</h3>
+                    <h3 className="break-words font-heading text-2xl tracking-[-0.01em]"><Link to={artworkPath(profile, work, i)} className="hover:text-primary">{work.title}</Link></h3>
                     <p className="mt-1 break-words font-mono-caps text-[11px] text-muted-foreground">
                       {[work.medium, work.dimensions, work.year].filter(Boolean).join(" · ")}
                     </p>
@@ -486,6 +488,10 @@ export default function ArtistProfileView() {
 
       {/* Works this member collected from others. Visitors can see it;
           only the owner can remove anything. */}
+      {/* C6: other members' collections that include this artist's work —
+          kept apart from the artist's own Collections below. */}
+      <FeaturedInCollections artist={profile} />
+
       <MyCollection userId={profile.user_id} isOwner={isOwner} />
 
       <SlimFooter />
@@ -499,63 +505,6 @@ export default function ArtistProfileView() {
         />
       )}
 
-      <AnimatePresence>
-        {lightbox && (
-          <PortfolioLightbox
-            images={[
-              profile.portfolio_works[lightbox.workIndex].image_url,
-              ...(profile.portfolio_works[lightbox.workIndex].additional_images || []),
-            ].filter(Boolean)}
-            startIndex={lightbox.start}
-            work={profile.portfolio_works[lightbox.workIndex]}
-            actions={
-              <>
-                <LikeButton
-                  targetId={`${id}-work-${lightbox.workIndex}`}
-                  targetType="portfolio_work"
-                  userId={currentUser?.id}
-                />
-                {/* Hidden on your own work, as everywhere else — you cannot
-                    collect a piece you made. */}
-                {!isOwner && (
-                  <CollectButton
-                    userId={currentUser?.id}
-                    artistId={id}
-                    artistName={profile.display_name}
-                    work={profile.portfolio_works[lightbox.workIndex]}
-                    workRef={`${id}-work-${lightbox.workIndex}`}
-                  />
-                )}
-                {/* Sharing sits to the right of Like and Collect, so the row
-                    reads: what you can do with the work, then where you can
-                    send it. */}
-                <span className="ml-auto">
-                  <ShareButtons
-                    url={`${profileUrl}#work-${lightbox.workIndex}`}
-                    title={`${profile.portfolio_works[lightbox.workIndex]?.title || "Artwork"} by ${profile.display_name}`}
-                    compact
-                  />
-                </span>
-              </>
-            }
-            comments={
-              <CommentsSection
-                targetId={`${id}-work-${lightbox.workIndex}`}
-                targetType="portfolio_work"
-                userId={currentUser?.id}
-                userName={currentUserName}
-                ownerId={profile.user_id}
-                ownerLabel={
-                  profile.portfolio_works[lightbox.workIndex]?.title
-                    ? `"${profile.portfolio_works[lightbox.workIndex].title}"`
-                    : "your work"
-                }
-              />
-            }
-            onClose={() => setLightbox(null)}
-          />
-        )}
-      </AnimatePresence>
     </>
   );
 }

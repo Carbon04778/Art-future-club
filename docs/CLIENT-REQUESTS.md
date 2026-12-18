@@ -736,6 +736,12 @@ no drafts (it had assumed at least one).
   profiles, compact cards, a collection page.
 - C6: new (reads collected_work by artist).
 - C7: new; artists have disciplines (A3) — usable for "similar".
+  PART 2 (C3, C5, C6, C7) BUILT 2026-12-18 (v12, not yet live; migration 042 must run on TEST, then live, before it goes out; $330 not paid yet, owner said finish first).
+  C3 artwork page: /artists/<artist>/works/<title>-<id>. Big picture (click to zoom), other pictures of the work, title, artist link, medium/size/year, price + "Enquire to Purchase" (or Sold), Like, Collect, Share, description, About the Artist (photo, bio, Follow, View profile), More from the artist, Similar Artworks, comments. Search title + VisualArtwork data + breadcrumbs. Portfolio pictures on the artist profile now open this page instead of the pop-up. Old likes/comments/saves are kept (same "<artist>-work-<n>" key). Migration 042 gives every work a fixed id so links survive reordering and renaming (until 042 runs, links use the position, "-i2").
+  C5 collections: compact cards (cover = FIRST work added, name, count) on the member's page; each opens a collection page. The owner can rename, delete, remove a work, move a work to another collection, or add it to another one too ("In: …" shows where it is).
+  C6 "Featured in Curated Collections" on an artist profile: other members' collections that include the artist's work, same cards; hidden when there are none; the artist's own collections and unsorted saves are not listed; who can see a collector's collection is still the database rule from 029.
+  C7 Similar Artworks — PROPOSAL for Julie (she asked how they are chosen): other artists' works only, scored 3 points per shared discipline (painting, photography, …), 2 per shared medium word (oil, canvas, bronze, ink, …), 1 for the same city/chapter; at most 2 works per artist so one artist cannot fill the row; ties broken by a fixed shuffle (same order each visit, different for each work); if fewer than 8 match, filled with the newest works. Easy to change the weights if she prefers.
+  Tests: verify:artworks 43/43 (new), verify:collectors 61/61 (3 runs in a row).
 - C8: nothing yet. New: scheduled job, website reader, AI extraction, draft
   queue, organiser approval, recommendations, search.
 - C8 + C10 fixes LIVE 2026-11-23 (v11/GitHub 01ee32c; 035 on TEST and LIVE): TEST

@@ -20,6 +20,8 @@ import ArtistCommunity from '@/pages/ArtistCommunity';
 import ForumPostDetail from '@/pages/ForumPostDetail';
 import ArtistProfileEdit from '@/pages/ArtistProfileEdit';
 import ArtistProfileView from '@/pages/ArtistProfileView';
+import ArtworkDetail from '@/pages/ArtworkDetail';
+import CollectionPage from '@/pages/CollectionPage';
 import ArtistsDirectory from '@/pages/ArtistsDirectory';
 import Upgrade from '@/pages/Upgrade';
 import Messages from '@/pages/Messages';
@@ -100,6 +102,10 @@ const AuthenticatedApp = () => {
         <Route path="/chapter/:slug" element={<CityChapterDetail />} />
         <Route path="/artists" element={<ArtistsDirectory />} />
         <Route path="/artists/:id" element={<ArtistProfileView />} />
+        {/* C3: an artwork's own page. */}
+        <Route path="/artists/:id/works/:work" element={<ArtworkDetail />} />
+        {/* C5: a collection's own page. */}
+        <Route path="/collections/:id" element={<CollectionPage />} />
         {/* Payment pages go to the home page while payments are paused (featureLimits.js). */}
         <Route path="/upgrade" element={PAYMENTS_ENABLED ? <Upgrade /> : <Navigate to="/" replace />} />
         <Route path="/gallery" element={<GalleryShowcase />} />

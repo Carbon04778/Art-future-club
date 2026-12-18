@@ -332,7 +332,10 @@ check("saving writes the uploaded avatar back into the form",
   /setForm\(\(f\) => \(\{ \.\.\.f, avatar_url/.test(artistEdit) &&
   /setForm\(\(f\) => \(\{ \.\.\.f, avatar_url \}\)\)/.test(collectorEdit));
 check("saving writes the uploaded artwork images back too",
-  /setForm\(\(f\) => \(\{ \.\.\.f, avatar_url, portfolio_works \}\)\)/.test(artistEdit));
+  (/setForm\(\(f\) => \(\{ \.\.\.f, avatar_url, portfolio_works \}\)\)/.test(artistEdit) ||
+    // 042: the same list, plus the ids the database gave new works
+    (/setForm\(\(f\) => \(\{ \.\.\.f, avatar_url, portfolio_works: withIds \}\)\)/.test(artistEdit) &&
+      /const withIds = portfolio_works\.map\(/.test(artistEdit))));
 check("pending files are cleared after saving, so they are not re-uploaded",
   /setAvatarFile\(null\)/.test(artistEdit) && /setWorkFiles\(\{\}\)/.test(artistEdit) &&
   /setAvatarFile\(null\)/.test(collectorEdit));

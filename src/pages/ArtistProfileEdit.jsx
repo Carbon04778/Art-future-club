@@ -232,11 +232,14 @@ export default function ArtistProfileEdit() {
       // Links tidied as typed: "www." gets https://, "@" goes (B13).
       const data = { ...cleanLinks(form), avatar_url, portfolio_works, user_id: user?.id };
 
+      let saved;
       if (profileId) {
         const updated = await base44.entities.ArtistProfile.update(profileId, data);
+        saved = updated;
         setModeration({ status: updated?.status, review_note: updated?.review_note || "" });
       } else {
         const created = await base44.entities.ArtistProfile.create(data);
+        saved = created;
         setProfileId(created.id);
         // A newly created profile is a draft — reflect that immediately so the
         // submit panel appears without needing a reload.
@@ -255,7 +258,12 @@ export default function ArtistProfileEdit() {
        * so every subsequent save re-uploaded the same picture and left another
        * copy in storage.
        */
-      setForm((f) => ({ ...f, avatar_url, portfolio_works }));
+      // The database gives each new work its id (042); keep it, so saving
+      // again does not hand the same work a new one and break its link.
+      const savedWorks = Array.isArray(saved?.portfolio_works) && saved.portfolio_works.length === portfolio_works.length
+        ? saved.portfolio_works : [];
+      const withIds = portfolio_works.map((w, i) => (w.id || !savedWorks[i]?.id ? w : { ...w, id: savedWorks[i].id }));
+      setForm((f) => ({ ...f, avatar_url, portfolio_works: withIds }));
       setAvatarFile(null);
       setWorkFiles({});
       setWorkRawFiles({});

@@ -6,7 +6,7 @@ import { STATUS, effectiveStatus } from "@/lib/profileReadiness";
 import { websiteUrl, socialUrl } from "@/lib/links";
 
 /** Append a JSON-LD block and hand back the function that removes it. */
-function addJsonLd(data) {
+export function addJsonLd(data) {
   const el = document.createElement("script");
   el.type = "application/ld+json";
   el.text = JSON.stringify(data);
