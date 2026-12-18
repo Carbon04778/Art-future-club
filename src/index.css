@@ -53,7 +53,6 @@
   }
   body {
     @apply bg-background text-foreground font-body;
-    cursor: none;
   }
   ::selection {
     background: hsl(var(--primary));
@@ -92,9 +91,8 @@
   }
 }
 
-/* custom cursor — hide default on touch devices */
+/* Artwork frame (LFrameCursor): mouse only, never on touch screens */
 @media (hover: none) {
-  body { cursor: auto; }
   .l-frame-cursor { display: none !important; }
 }
 

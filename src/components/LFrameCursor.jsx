@@ -1,75 +1,100 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 /**
- * The "L-Frame" Cursor — a framing tool that highlights art on hover.
- * Renders two L-shaped brackets that snap toward hovered media.
+ * The "L-Frame": four corner brackets that frame an artwork while the mouse
+ * is over its picture.
  *
- * Mounted ONCE in App.jsx, above <Routes>, so every page has a cursor.
- * `body { cursor: none }` in index.css hides the system cursor, so if this
- * component is absent or stops tracking, the user is left with no cursor at
- * all — which is what "the cursor keeps disappearing" meant.
+ * It used to REPLACE the mouse pointer on every page (`body { cursor: none }`,
+ * a 52-96 px bracket box following the mouse). Julie found it distracting: it
+ * sat on top of text and buttons while reading and clicking (18/12/2026). Now
+ * the normal pointer stays everywhere, and the frame only appears around the
+ * picture under the mouse, inside anything marked `data-artwork`.
+ *
+ * Mounted ONCE in App.jsx, above <Routes>, so every page has it. Mouse only:
+ * phones and tablets never see it (index.css hides it where there is no hover).
  */
+const GAP = 6; // px between the picture and its brackets
+
+/** The picture under the pointer inside an artwork, or null. Overlays on top
+    of a picture still count: the box that contains the pointer wins. */
+function pictureAt(target, x, y) {
+  if (!(target instanceof Element)) return null;
+  const art = target.closest('[data-artwork]');
+  if (!art) return null;
+  const imgs = target.tagName === 'IMG' ? [target] : [...art.querySelectorAll('img')];
+  return imgs.find((img) => {
+    const r = img.getBoundingClientRect();
+    return r.width > 24 && r.height > 24 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  }) || null;
+}
+
 export default function LFrameCursor() {
-  const [pos, setPos] = useState({ x: -100, y: -100 });
-  const [active, setActive] = useState(false);
-  const [visible, setVisible] = useState(true);
+  const [box, setBox] = useState(null);
+  const current = useRef(null);
+  const last = useRef({ x: -1, y: -1 });
 
   useEffect(() => {
-    const move = (e) => {
-      setPos({ x: e.clientX, y: e.clientY });
-      // e.target is not always an Element — over an SVG, a text node, or the
-      // document itself it can lack .closest, which threw and killed the
-      // listener, freezing the cursor until a page reload.
-      const el =
-        e.target instanceof Element
-          ? e.target.closest('[data-artwork], a, button, [role="button"], input, textarea, select, label')
-          : null;
-      setActive(!!el);
-      setVisible(true);
+    let raf = 0;
+    const measure = () => {
+      const img = current.current;
+      if (!img || !img.isConnected) { current.current = null; setBox(null); raf = 0; return; }
+      const r = img.getBoundingClientRect();
+      const next = { left: r.left - GAP, top: r.top - GAP, width: r.width + GAP * 2, height: r.height + GAP * 2 };
+      // Only re-render when it actually moved.
+      setBox((b) => (b && b.left === next.left && b.top === next.top && b.width === next.width && b.height === next.height ? b : next));
+      // Pictures fade and slide in as they scroll into view, so keep the
+      // frame on them while one is framed. Stops as soon as nothing is.
+      raf = requestAnimationFrame(measure);
     };
+    const frame = (img) => {
+      current.current = img;
+      if (!img) { setBox(null); cancelAnimationFrame(raf); raf = 0; return; }
+      if (!raf) measure();
+    };
+    const move = (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      last.current = { x: e.clientX, y: e.clientY };
+      // e.target is not always an Element (SVG text, the document): guarded
+      // in pictureAt, so the listener can never throw and stop working.
+      frame(pictureAt(e.target, e.clientX, e.clientY));
+    };
+    // Scrolling moves the picture under a still mouse: re-check what is there.
+    const scroll = () => {
+      if (!current.current) return;
+      const { x, y } = last.current;
+      frame(pictureAt(document.elementFromPoint(x, y), x, y));
+    };
+    // Leaving the window (devtools, another tab, an iframe) clears the frame.
+    const leave = () => frame(null);
 
-    // Leaving the window (into devtools, another tab, or an iframe such as a
-    // map tile layer) left the cursor stranded at its last position.
-    const leave = () => setVisible(false);
-    const enter = () => setVisible(true);
-
-    window.addEventListener('mousemove', move, { passive: true });
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('scroll', scroll, { passive: true, capture: true });
+    window.addEventListener('resize', scroll);
     document.addEventListener('mouseleave', leave);
-    document.addEventListener('mouseenter', enter);
     window.addEventListener('blur', leave);
-    window.addEventListener('focus', enter);
-
     return () => {
-      window.removeEventListener('mousemove', move);
+      cancelAnimationFrame(raf);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('scroll', scroll, { capture: true });
+      window.removeEventListener('resize', scroll);
       document.removeEventListener('mouseleave', leave);
-      document.removeEventListener('mouseenter', enter);
       window.removeEventListener('blur', leave);
-      window.removeEventListener('focus', enter);
     };
   }, []);
 
-  const size = active ? 96 : 52;
-
+  if (!box) return null;
   return (
     <div
-      className="l-frame-cursor pointer-events-none fixed z-[9999] transition-[width,height] duration-200 ease-out"
-      style={{
-        left: pos.x - size / 2,
-        top: pos.y - size / 2,
-        width: size,
-        height: size,
-        opacity: visible ? 1 : 0,
-      }}
+      className="l-frame-cursor pointer-events-none fixed z-40"
+      style={box}
       aria-hidden="true"
+      data-l-frame
     >
       {/* four corner L-brackets */}
-      <span className="absolute top-0 left-0 h-3 w-3 border-t-2 border-l-2 border-foreground" />
-      <span className="absolute top-0 right-0 h-3 w-3 border-t-2 border-r-2 border-foreground" />
-      <span className="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-foreground" />
-      <span className="absolute bottom-0 right-0 h-3 w-3 border-b-2 border-r-2 border-foreground" />
-      {active && (
-        <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary" />
-      )}
+      <span className="absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-foreground" />
+      <span className="absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-foreground" />
+      <span className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-foreground" />
+      <span className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-foreground" />
     </div>
   );
 }

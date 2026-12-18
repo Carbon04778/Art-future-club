@@ -906,3 +906,12 @@ Split into one item each (worked one at a time):
 
 - I1 Follow button missing on many artist pages. Not started.
 - I2 Collect the same work into more than one collection. Not started.
+
+## Cursor (relayed by the owner 2026-12-18: "They said the cursor is distracting")
+
+- DONE 2026-12-18 (v12, not yet live; owner chose the recommendation): the normal mouse
+  pointer is back on every page. The L-frame brackets no longer follow the mouse; they
+  appear only around an artwork's picture while the mouse is on it, and stay on it while
+  it scrolls or fades in. Mouse only, never on phones. Tested on TEST: pointer "auto",
+  no frame on text or margins, frame fits the picture exactly (0 px off) on an artist
+  page and the Artists page, also after scrolling; no frame on a phone tap.

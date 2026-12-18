@@ -147,7 +147,7 @@ check("the broken-image fallback is a local file",
 
 /* --------------------------------------------------------------------------
    6. The custom cursor must exist on EVERY route.
-      index.css sets `body { cursor: none }`, so a page without LFrameCursor
+      (Until 18/12/2026 index.css hid the pointer, so a page without LFrameCursor
       has no cursor at all. It was previously imported per page and six pages
       omitted it — including every auth page.
 -------------------------------------------------------------------------- */
@@ -171,8 +171,18 @@ check("no page mounts its own duplicate cursor",
 const cursor = readFileSync(join(SRC, "components/LFrameCursor.jsx"), "utf8");
 check("cursor guards against non-Element event targets",
   /instanceof Element/.test(cursor));
-check("cursor recovers when the pointer re-enters the window",
-  /mouseenter|focus/.test(cursor));
+// Julie 18/12: the bracket cursor over text and buttons was distracting.
+const css = readFileSync(join(SRC, "index.css"), "utf8");
+check("the normal mouse pointer is back on every page", !/cursor:\s*none/.test(css)
+  && !files.some((f) => /cursor-none/.test(readFileSync(f, "utf8"))));
+check("the frame only appears around a picture inside an artwork",
+  /closest\('\[data-artwork\]'\)/.test(cursor) && /querySelectorAll\('img'\)/.test(cursor) && /if \(!box\) return null;/.test(cursor));
+check("the frame never blocks clicks and sits under the top menu",
+  /pointer-events-none fixed z-40/.test(cursor));
+check("the frame is mouse only (not touch screens)",
+  /e\.pointerType !== 'mouse'/.test(cursor) && /@media \(hover: none\)\s*\{\s*\.l-frame-cursor \{ display: none !important; \}/.test(css));
+check("the frame clears when the mouse leaves the window",
+  /mouseleave/.test(cursor) && /'blur'/.test(cursor));
 
 /* --------------------------------------------------------------------------
    7. Every value the app writes must be permitted by the database.

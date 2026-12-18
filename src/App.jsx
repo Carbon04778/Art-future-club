@@ -83,17 +83,13 @@ const AuthenticatedApp = () => {
   return (
     <>
       {/*
-        Mounted ONCE here, above <Routes>, rather than per page.
+        Mounted ONCE here, above <Routes>, rather than per page, so every
+        route (auth pages render outside <Layout>) gets the artwork frame.
 
-        index.css sets `body { cursor: none }` globally so the custom cursor
-        can replace the system one. But LFrameCursor was imported into each
-        page individually and six pages never included it — Login, Register,
-        ForgotPassword, ResetPassword, Onboarding and ArticleReader — so those
-        pages had NO cursor at all. Several auth routes also render outside
-        <Layout>, so putting it there would not have covered them either.
-
-        Mounting at the router root guarantees every route has a cursor,
-        including PageNotFound and any route added later.
+        It no longer replaces the mouse pointer: the normal pointer shows
+        everywhere, and the L-frame only appears around an artwork's picture
+        while the mouse is over it (Julie, 18/12/2026: the old cursor was
+        distracting).
       */}
       <LFrameCursor />
       <RouteAnalytics />
