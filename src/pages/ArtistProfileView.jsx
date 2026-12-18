@@ -441,7 +441,7 @@ export default function ArtistProfileView() {
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                       <LikeButton targetId={`${id}-work-${i}`} targetType="portfolio_work" userId={currentUser?.id} />
                       {!isOwner && (
-                        <CollectButton userId={currentUser?.id} artistId={id} artistName={profile.display_name} work={work} workRef={`${id}-work-${i}`} />
+                        <CollectButton userId={currentUser?.id} artistId={id} artistName={profile.display_name} work={work} workRef={`${id}-work-${i}`} workId={work.id} />
                       )}
                     </div>
                     {/* Share keeps its own row. Four icons alongside Like and

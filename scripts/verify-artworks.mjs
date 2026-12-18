@@ -198,6 +198,7 @@ check("C6: unsorted saves are not a collection", f.cards.length === 1, JSON.stri
 /* -------------------------------------------- the profile links to the page */
 const profileSrc = readFileSync(new URL("../src/pages/ArtistProfileView.jsx", import.meta.url), "utf8");
 check("C3: portfolio pictures on the profile open the artwork page", /artworkPath\(profile, work, i\)/.test(profileSrc) && /data-artwork-link/.test(profileSrc));
+check("042: saving from the profile also stores the work id", /workRef=\{`\$\{id\}-work-\$\{i\}`\} workId=\{work\.id\}/.test(profileSrc));
 check("C6: the profile shows Featured in Curated Collections", /<FeaturedInCollections artist=\{profile\}/.test(profileSrc));
 const editSrc = readFileSync(new URL("../src/pages/ArtistProfileEdit.jsx", import.meta.url), "utf8");
 check("042: the artist editor keeps the ids the database gives new works", /saved\.portfolio_works/.test(editSrc) && /portfolio_works: withIds/.test(editSrc));
