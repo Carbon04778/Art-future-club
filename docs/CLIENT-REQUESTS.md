@@ -722,6 +722,7 @@ no drafts (it had assumed at least one).
 
 ### What already exists (checked in the code, 2026-11-12)
 - C1: no "Represented Artists" link between galleries and artists yet.
+  BUILT 2026-12-18 (v12, not yet live; Part 3 not paid yet, owner said build first). On a GALLERY page the Works section is replaced by "Represented Artists": the owner or an admin presses Add Artist, types a name, and adds published AFC artists; each card (photo, discipline, city) links to the artist's profile; the x on a card removes it from the list only. Visitors do not see the section while the list is empty. Venues and directory pages unchanged ("gallery profiles only"). Live had 0 gallery works, so nothing is hidden. Needs migration 040 (represented_artist_ids on collector_profile; revert file included). Tests: gallery-works 43/43 (26 new); verify:all passed; real Chrome on TEST before 040: section, search and a clear "needs migration 040, nothing saved" message all work.
 - C2: Follow exists for ARTISTS only (FollowButton, follow table keyed on
   the artist's user id). Galleries/venues/directory listings are often
   unclaimed (no owner), so following must be keyed on the listing. No
