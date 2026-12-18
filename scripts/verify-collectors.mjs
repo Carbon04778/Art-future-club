@@ -222,6 +222,18 @@ check("029: no existing row changed", !/\b(update|delete from|insert into)\b/i.t
 const undo = src("supabase/migrations/029_collectors.revert.sql");
 check("undo keeps members' collections and choices", !/drop table|drop column/i.test(undo.replace(/--.*$/gm, "")));
 
+// I2 (Julie 17/12): the same work in more than one collection, from My Collection too.
+{
+  const mc = src("src/components/MyCollection.jsx"), cb = src("src/components/CollectButton.jsx");
+  check("I2: My Collection can add a work to another collection (a new row, not a move)", /const addWork = \(w, to\)[\s\S]*?CollectedWork\.create\(\{[\s\S]*?collection_id: to === UNSORTED \? null : to/.test(mc) && /data-add-to/.test(mc));
+  check("I2: adding copies the work's details and keeps it where it is", /const COPY = \["artist_id", "artist_name", "work_ref", "work_title", "work_image_url"/.test(mc) && /setWorks\(\(prev\) => \[rec, \.\.\.prev\]\)/.test(mc));
+  check("I2: only collections it is not in yet are offered (no doubles)", /const others = collections\.filter\(\(k\) => !has\.has\(k\.id\)\)/.test(mc) && /if \(!to \|\| inCollections\(w\)\.has\(to\)\) return;/.test(mc));
+  check("I2: each work says which collections it is in", /In: \{\[\.\.\.has\]\.map\(nameOf\)/.test(mc));
+  check("I2: Move never makes a double either", /collections\.filter\(\(k\) => k\.id !== here && !has\.has\(k\.id\)\)/.test(mc));
+  check("I2: the Collect menu says several can be ticked", /tick as many as you like/.test(cb) && /role="menuitemcheckbox"/.test(cb));
+  check("I2: no rule stops a work being saved twice (one row per collection)", !/unique[^;]*work_ref|work_ref[^;]*unique/i.test(src("supabase/migrations/001_schema.sql") + src("supabase/migrations/029_collectors.sql")));
+}
+
 console.log(`verify:collectors — ${pass} passed, ${fails.length} failed`);
 if (fails.length) { for (const f of fails) console.log("  ✗", f); process.exit(1); }
 process.exit(0);

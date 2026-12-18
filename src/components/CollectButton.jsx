@@ -115,7 +115,7 @@ export default function CollectButton({ userId, artistId, artistName, work, work
 
       {open && (
         <div className="absolute left-0 top-full z-40 mt-2 w-64 border border-border bg-card p-3 shadow-lg" role="menu" data-testid="collect-menu">
-          <p className="font-mono-caps text-[10px] text-muted-foreground">Save to…</p>
+          <p className="font-mono-caps text-[10px] text-muted-foreground">Save to… <span className="normal-case">(tick as many as you like)</span></p>
           <ul className="mt-2 max-h-56 space-y-1 overflow-y-auto">
             {choices.map((k) => {
               const on = !!savedIn(k.id);

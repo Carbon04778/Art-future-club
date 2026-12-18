@@ -904,8 +904,8 @@ Split into one item each (worked one at a time):
 > [04:23, 17/12/2026] Julie Art Work: i have nto finished going through them all
 > [04:24, 17/12/2026] Julie Art Work: also in the "collections" where we are making them folders essentially can we make it so you cna collect and archive the same image more than one time in different collections? I want to archive our exhibitions by collections
 
-- I1 Follow button missing on many artist pages. Not started.
-- I2 Collect the same work into more than one collection. Not started.
+- I1 Follow button missing on many artist pages. BUILT 2026-12-18 (v12, not yet live). Cause: Follow needed an account behind the page; 17 of 86 published artists (and most galleries) have none, so no button showed; signed-out visitors saw only an icon. Now every artist and gallery page can be followed (the follow points at the page until someone claims it; follows on either id are counted, so none are lost on claiming), signed out it shows Follow and leads to sign in, and "new work from people I follow" includes unclaimed pages. No database change. Tests: notifications 27/27; on TEST an unclaimed artist: signed out Follow -> /login; signed in Follow -> Following · 1 -> kept after reload -> unfollowed (TEST left with 0 follows).
+- I2 Collect the same work into more than one collection. BUILT 2026-12-18 (v12, not yet live). Found: the Collect menu on an artwork already lets you tick several collections, but on My Collection a work could only be MOVED. Now each saved work there shows "In: ..." and has "+ Add to…" (adds it to another collection and keeps it where it is); Move no longer offers a collection that already has the work; the Collect menu says "tick as many as you like". No database change (one row per collection, no rule against it, confirmed on TEST). Tests: collectors 50/50; on TEST one artwork saved in A and B from its Collect menu ("Collected (2)"), then added to C from My Collection ("In: C, B, A"); test rows removed from TEST.
 
 ## Cursor (relayed by the owner 2026-12-18: "They said the cursor is distracting")
 

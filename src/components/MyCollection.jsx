@@ -19,7 +19,11 @@ const UNSORTED = "unsorted";
  * the database returns nothing, nothing is shown.
  *
  * `isOwner` adds the controls: new collection, rename, delete (its works go
- * back to "Unsorted"), move a work, remove a work.
+ * back to "Unsorted"), move a work, remove a work, and add a work to another
+ * collection as well (I2, Julie 17/12: "collect and archive the same image
+ * more than one time in different collections ... archive our exhibitions by
+ * collections"). Each collection a work is in is its own row, as with the
+ * Collect button, so adding never takes it out of the others.
  */
 export default function MyCollection({ userId, isOwner = false }) {
   const [works, setWorks] = useState([]);
@@ -100,6 +104,20 @@ export default function MyCollection({ userId, isOwner = false }) {
     const collection_id = to === UNSORTED ? null : to;
     await base44.entities.CollectedWork.update(w.id, { collection_id });
     setWorks((prev) => prev.map((x) => (x.id === w.id ? { ...x, collection_id } : x)));
+  });
+  // Which collections a work is in (by its work_ref), e.g. for "In: A, B".
+  const inCollections = (w) => new Set(works.filter((x) => x.work_ref === w.work_ref).map((x) => x.collection_id || UNSORTED));
+  const nameOf = (id) => (id === UNSORTED ? "Unsorted" : collections.find((k) => k.id === id)?.name || "");
+  // I2: the same work into one more collection; it stays where it is.
+  const COPY = ["artist_id", "artist_name", "work_ref", "work_title", "work_image_url", "work_medium", "work_dimensions", "work_year", "work_description", "work_price", "work_currency", "collector_profile_id"];
+  const addWork = (w, to) => run(w.id, async () => {
+    if (!to || inCollections(w).has(to)) return;
+    const rec = await base44.entities.CollectedWork.create({
+      user_id: userId,
+      collection_id: to === UNSORTED ? null : to,
+      ...Object.fromEntries(COPY.filter((k) => w[k] != null).map((k) => [k, w[k]])),
+    });
+    setWorks((prev) => [rec, ...prev]);
   });
 
   // Nothing collected and not your own page: show nothing.
@@ -185,16 +203,37 @@ export default function MyCollection({ userId, isOwner = false }) {
                       {w.artist_name}{w.work_medium ? ` · ${w.work_medium}` : ""}
                     </p>
                   </Link>
-                  {isOwner && tab !== "all" && (
-                    <div className="mt-2 flex flex-wrap items-center gap-2">
-                      <select value={w.collection_id || UNSORTED} onChange={(e) => moveWork(w, e.target.value)} disabled={busy === w.id}
-                        aria-label={`Move ${w.work_title || "work"} to another collection`}
-                        className="max-w-[9rem] border border-border bg-background px-1 py-0.5 text-[11px]">
-                        <option value={UNSORTED}>Unsorted</option>
-                        {collections.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}
-                      </select>
-                    </div>
-                  )}
+                  {isOwner && (() => {
+                    const has = inCollections(w);
+                    const here = w.collection_id || UNSORTED;
+                    const others = collections.filter((k) => !has.has(k.id));
+                    return (
+                      <div className="mt-2 space-y-1.5" data-work-collections>
+                        <p className="truncate text-[11px] text-muted-foreground" title={[...has].map(nameOf).join(", ")}>
+                          In: {[...has].map(nameOf).filter(Boolean).join(", ")}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          {tab !== "all" && (
+                            <select value={here} onChange={(e) => moveWork(w, e.target.value)} disabled={busy === w.id}
+                              aria-label={`Move ${w.work_title || "work"} to another collection`} title="Move: takes it out of this collection"
+                              className="max-w-[9rem] border border-border bg-background px-1 py-0.5 text-[11px]">
+                              <option value={here}>Move to…</option>
+                              {here !== UNSORTED && !has.has(UNSORTED) && <option value={UNSORTED}>Unsorted</option>}
+                              {collections.filter((k) => k.id !== here && !has.has(k.id)).map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}
+                            </select>
+                          )}
+                          {others.length > 0 && (
+                            <select value="" onChange={(e) => addWork(w, e.target.value)} disabled={busy === w.id} data-add-to
+                              aria-label={`Also add ${w.work_title || "work"} to another collection`} title="Add: keeps it where it is too"
+                              className="max-w-[9rem] border border-border bg-background px-1 py-0.5 text-[11px]">
+                              <option value="">+ Add to…</option>
+                              {others.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}
+                            </select>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })()}
                   {isOwner && (
                     <button type="button" onClick={() => removeWork(w)} disabled={busy === w.id}
                       aria-label={`Remove ${w.work_title || "work"} from ${tab === "all" ? "your collections" : "this collection"}`}
