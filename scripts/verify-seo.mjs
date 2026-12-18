@@ -496,6 +496,22 @@ check("the sitemap excludes profile types with no public page",
   sitemap.includes("NO_PUBLIC_PAGE"));
 check("the sitemap emits absolute locs", sitemap.includes("SITE_URL + loc"));
 
+/* ======================================================= site icon (Dec 2026)
+ * /favicon.ico and /apple-touch-icon.png were missing, so browsers, phones and
+ * Google got a web page and kept showing an old saved icon. */
+{
+  const icons = await import("./build-icons.mjs");
+  check("icons: every file exists, is a real PNG of the right size, favicon.ico holds 16/32/48", (await icons.checkIcons()).length === 0);
+  const head = read("../index.html");
+  const v = icons.ICON_VERSION;
+  check("icons: index.html links favicon.ico, the PNGs and the iPhone icon, all versioned",
+    [`/favicon.ico?v=${v}`, `/favicon-32x32.png?v=${v}`, `/favicon-16x16.png?v=${v}`, `/favicon.png?v=${v}`, `rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=${v}"`].every((s) => head.includes(s)));
+  const man = JSON.parse(read("../public/manifest.json"));
+  check("icons: the app manifest lists 192 and 512 icons that exist",
+    ["192x192", "512x512"].every((s) => man.icons.some((i) => i.sizes === s)) &&
+    man.icons.every((i) => fs.existsSync(path.join(here, "../public", i.src.split("?")[0].replace(/^\//, "")))));
+}
+
 /* ================================================================= report */
 
 console.log("");
