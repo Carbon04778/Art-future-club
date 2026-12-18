@@ -197,6 +197,22 @@ function DraftRow({ d, from, busy, editing, setEditing, act, dup, trial }) {
 function EditDraft({ d, busy, save }) {
   // H4: an empty booking link starts as the page the show was found on.
   const [f, setF] = useState(() => ({ ...Object.fromEntries(["title", "description", "event_type", "start_date", "end_date", "start_time", "end_time", "timezone", "venue", "address", "chapter", "organiser", "booking_url"].map((k) => [k, /_time$/.test(k) ? String(d[k] || "").slice(0, 5) : d[k] || ""])), booking_url: bookingFor(d, !!d.update_of) || "" }));
+  // H3: drafts saved before this change have no address. Start from the
+  // linked gallery's own address when the show is in that gallery's city.
+  const [addressNote, setAddressNote] = useState(() => ((d.flags || []).some((x) => x.field === "address" && x.soft) ? "From the gallery's listing. Change it if the show is somewhere else." : ""));
+  useEffect(() => {
+    if (String(d.address || "").trim() || !d.listing_id) return undefined;
+    let gone = false;
+    base44.entities.CollectorProfile.filter({ id: d.listing_id }, null, 1, "id,address,based_in")
+      .then((rows) => {
+        const l = rows?.[0];
+        if (gone || !String(l?.address || "").trim() || (d.chapter && !listingFits(l.based_in, d.chapter))) return;
+        setF((x) => (String(x.address || "").trim() ? x : { ...x, address: String(l.address).trim().slice(0, 300) }));
+        setAddressNote("From the gallery's listing. Change it if the show is somewhere else.");
+      })
+      .catch(() => {});
+    return () => { gone = true; };
+  }, [d.id, d.address, d.listing_id, d.chapter]);
   // D6: the event's photo, chosen here and published with it.
   const [photo, setPhoto] = useState({ url: d.photo_url || "", x: d.photo_focal_x ?? 50, y: d.photo_focal_y ?? 50 });
   const [file, setFile] = useState(null);
@@ -232,7 +248,7 @@ function EditDraft({ d, busy, save }) {
       {input("start_time", "Start time (leave empty if not known)", "time")}{input("end_time", "End time", "time")}
       {label("chapter", "Chapter", <select className={box} value={f.chapter} onChange={(e) => set("chapter", e.target.value)}><option value="">Choose…</option>{CHAPTER_OPTIONS.map((c) => <option key={c}>{c}</option>)}</select>)}
       <div className="block font-mono-caps text-[10px] text-muted-foreground">Time zone<div className="mt-1 font-sans normal-case">{<ZonePicker value={f.timezone} onChange={(z) => set("timezone", z)} className={box} />}</div></div>
-      {input("venue", "Venue")}{input("address", "Address")}{input("organiser", "Organiser")}{input("booking_url", "Booking link", "url")}
+      {input("venue", "Venue")}<div>{input("address", "Address")}{addressNote && <p className="mt-1 text-xs text-muted-foreground" data-address-note>{addressNote}</p>}</div>{input("organiser", "Organiser")}{input("booking_url", "Booking link", "url")}
       <div className="md:col-span-2">{label("description", "Description", <textarea rows={4} className={box} value={f.description} onChange={(e) => set("description", e.target.value)} />)}</div>
       <div className="md:col-span-2" data-photo-field>
         {label("photo", "Photo (shown on the event page)", <input type="file" accept="image/*" aria-label="Photo" className={`${box} file:mr-3 file:border-0 file:bg-muted file:px-2 file:py-1 file:font-mono-caps file:text-[10px]`} onChange={(e) => { const x = e.target.files?.[0]; if (x) { setFile(x); setPhoto((o) => ({ ...o, x: 50, y: 50 })); } }} />)}

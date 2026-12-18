@@ -84,8 +84,15 @@ export function placeDraft(c, source, listings = []) {
   const fits = pick && listingFits(pick.based_in, c.chapter);
   const name = pick ? pick.display_name : bareName(source.name);
   const fromListing = flags.find((f) => f.field === "venue" && /listing/.test(f.message));
+  // H3 (Julie 18/12): no address on the page -> the gallery's own address,
+  // when the show is in that gallery's city. A quiet note says where it came
+  // from, so a show held elsewhere is easy to spot and correct.
+  const addressHere = !String(c.address || "").trim() && pick && String(pick.address || "").trim()
+    && (fits || (!c.chapter && pick === own));
+  if (addressHere) flags.push({ field: "address", message: "Address taken from the gallery's listing. Change it if the show is somewhere else.", soft: true });
   return {
     ...c,
+    address: addressHere ? String(pick.address).trim().slice(0, 300) : c.address,
     listing_id: pick ? pick.id : null,
     organiser: name || c.organiser,
     venue: fromListing ? (fits ? pick.display_name : name) : c.venue,

@@ -895,5 +895,14 @@ Julie again, 05/12: "would it be possible to fully open the ai events to all gal
 Split into one item each (worked one at a time):
 - H1 Time zone: a search box — type a city, pick the zone. BUILT 2026-12-18 (v12, not yet live): search box above the list in every event form and the AI editor; finds zone cities, chapters, ~150 other art cities (Seattle → Los Angeles), accents, part words and offsets (UTC+8); Enter picks the first match. Tests 383/383; tried in the real AI editor on TEST, desktop + phone, nothing saved.
 - H2 Times: start from the gallery's opening hours, editable (this is G2). Not started.
-- H3 Address: start from the gallery's address, editable. Not started.
+- H3 Address: start from the gallery's address, editable. BUILT 2026-12-18 (v12, not yet live): when the page gives no address and the show is in the linked gallery's city, new drafts get the gallery's saved address with a quiet note; the editor does the same for drafts already waiting (live: 3 of 12 open). An address read from the page is kept; another city gets none. Tests 243/243; seen in the real AI editor on TEST, desktop + phone, nothing saved.
 - H4 Booking link: start from the page the AI found the exhibition on. BUILT 2026-12-18 (v12, not yet live): a real book/RSVP/tickets link the AI finds still wins; otherwise new drafts get the page the show was found on, and the editor shows it for drafts already waiting (live: 4 of 12 open had none). Not for updates of published events (their link may be set by hand). Publishing already fell back to the source page, so no database change. Tests 235/235; seen in the real AI editor on TEST, desktop + phone, nothing saved.
+
+## Julie, 17/12 (WhatsApp, relayed by the owner 2026-12-18, her words)
+
+> there are lots of artists who dont have a "follow" button for some reason
+> [04:23, 17/12/2026] Julie Art Work: i have nto finished going through them all
+> [04:24, 17/12/2026] Julie Art Work: also in the "collections" where we are making them folders essentially can we make it so you cna collect and archive the same image more than one time in different collections? I want to archive our exhibitions by collections
+
+- I1 Follow button missing on many artist pages. Not started.
+- I2 Collect the same work into more than one collection. Not started.

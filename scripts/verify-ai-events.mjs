@@ -341,6 +341,20 @@ check("booking: an update of a published event never gets the page as its link",
 check("booking: only web addresses", A.bookingFor({ booking_url: null, source_url: "javascript:alert(1)" }) === null && A.bookingFor({}) === null);
 check("booking: every saved draft goes through it, updates marked", /const row = \{ \.\.\.c, booking_url: bookingFor\(c, !!k\.update_of\)/.test(s("api/_lib/aiEventsJob.js")));
 check("booking: the editor shows it for drafts already waiting", /booking_url: bookingFor\(d, !!d\.update_of\) \|\| ""/.test(s("src/components/AdminAiEventsPanel.jsx")));
+// H3 (Julie 18/12): no address on the page -> the gallery's own address.
+{
+  const G = { id: "g", display_name: "Gallery G", based_in: "London", address: "1 Cork St, London W1S 3LL" };
+  const P = (x = {}, ls = [G], src = { listing_id: "g", name: "Gallery G" }) => A.placeDraft({ chapter: "London", venue: "Gallery G", address: null, evidence: {}, flags: [], ...x }, src, ls);
+  const a1 = P();
+  check("address: empty -> the gallery's address, with a quiet note", a1.address === G.address && a1.flags.some((f) => f.field === "address" && f.soft) && A.draftSection({ ...a1, state: "new", start_date: "2099-01-01" }) !== "checking", JSON.stringify(a1.flags));
+  check("address: one read from the page is kept", P({ address: "5 Other Rd" }).address === "5 Other Rd" && !P({ address: "5 Other Rd" }).flags.some((f) => f.field === "address"));
+  check("address: a show in another city does not get this gallery's address", !P({ chapter: "Hong Kong" }).address);
+  check("address: a gallery with no address saved changes nothing", P({}, [{ ...G, address: "  " }]).address === null && !P({}, [{ ...G, address: "" }]).flags.some((f) => f.field === "address"));
+  check("address: no linked listing, no address", !P({}, [G], { listing_id: null, name: "Gallery G" }).address);
+  check("address: no city read -> the gallery's own address", P({ chapter: null }).address === G.address);
+  check("address: the job loads each listing's address", /collector_profile\?website=not\.is\.null&select=[^"]*\baddress\b/.test(s("api/_lib/aiEventsJob.js")));
+  check("address: the editor fills waiting drafts from the gallery, same city only", /CollectorProfile\.filter\(\{ id: d\.listing_id \}/.test(s("src/components/AdminAiEventsPanel.jsx")) && /d\.chapter && !listingFits\(l\.based_in, d\.chapter\)/.test(s("src/components/AdminAiEventsPanel.jsx")));
+}
 const HK = { id: "hk", display_name: "MDC", based_in: "Hong Kong" }, MI = { id: "mi", display_name: "MDC (Milan)", based_in: "Milano" };
 const pd = (chapter, src, ls, x = {}) => A.placeDraft({ chapter, venue: src.name, organiser: src.name, evidence: { city: chapter }, flags: [{ field: "venue", message: "Venue taken from the gallery's listing, not the page." }], ...x }, src, ls);
 let q1 = pd("Hong Kong", { listing_id: "mi", name: "MDC (Milan)" }, [MI, HK]);
