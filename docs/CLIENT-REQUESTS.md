@@ -887,3 +887,13 @@ Julie again, 05/12: "would it be possible to fully open the ai events to all gal
 - G3 time zones: built (full world list, chapter cities first, "City (UTC+n)"), tested
   317/317 in 6 visitor zones and in the real admin form on TEST (desktop + phone). Goes live
   with the next push.
+
+## Julie, 18/12 (relayed by the owner 2026-12-18, her words)
+
+> on the events, you updated time zones but its really hard to find, can we had a search bar so i can just type in the city? also i mentioned this before but not done yet, can the time automaticaly be the opening hours of the gallery and when i check them if something is different I can go in and edit then. Entering each time is a pain and time consuming. Same with the address. if we have the address of the gallery already, can it be automatically entered in. I can edit if needed later if the location is different for some reason. again also the booking link it shoudl be the link of where the AI is pulling teh exhibtion so it should automatically appear in this section but it is not
+
+Split into one item each (worked one at a time):
+- H1 Time zone: a search box — type a city, pick the zone. BUILT 2026-12-18 (v12, not yet live): search box above the list in every event form and the AI editor; finds zone cities, chapters, ~150 other art cities (Seattle → Los Angeles), accents, part words and offsets (UTC+8); Enter picks the first match. Tests 383/383; tried in the real AI editor on TEST, desktop + phone, nothing saved.
+- H2 Times: start from the gallery's opening hours, editable (this is G2). Not started.
+- H3 Address: start from the gallery's address, editable. Not started.
+- H4 Booking link: start from the page the AI found the exhibition on. Not started.

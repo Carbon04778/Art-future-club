@@ -82,7 +82,21 @@ for (const f of ["src/pages/EventCalendar.jsx", "src/components/AdminEventsPanel
   check("zones: an old saved zone stays selectable", Z.zoneGroups({ current: "Mars/Olympus" })[0].zones[0].value === "Mars/Olympus");
   const old = Z.zoneGroups({ intl: { supportedValuesOf: undefined } }).flatMap((g) => g.zones.map((z) => z.value));
   check("zones: old browsers still get every chapter and a short world list", Object.values((await import("../src/lib/aiEvents.js")).CHAPTER_ZONES).every((z) => old.includes(z)) && old.includes("Europe/Lisbon") && old.length > 20);
-  check("zones: every event form and the AI editor use the full list", /<ZoneOptions current=\{value\.timezone\}/.test(s("src/components/EventWhenFields.jsx")) && /<ZoneOptions current=\{f\.timezone\}/.test(s("src/components/AdminAiEventsPanel.jsx")) && !/Europe\/Paris", "Asia\/Tokyo"/.test(s("src/components/EventWhenFields.jsx")));
+  // H1 (Julie 18/12): type a city instead of scrolling.
+  const at = new Date("2026-07-01T12:00:00Z");
+  const first = (q) => Z.searchZones(q, { at })[0];
+  check("zone search: a city that is a zone name", first("Lisbon")?.value === "Europe/Lisbon", JSON.stringify(first("Lisbon")));
+  check("zone search: a city that is not a zone name", first("Seattle")?.value === "America/Los_Angeles" && /^Seattle → Los Angeles \(UTC-7\)$/.test(first("Seattle").label), JSON.stringify(first("Seattle")));
+  check("zone search: chapter names", first("Milano")?.value === "Europe/Rome" && first("hong")?.value === "Asia/Hong_Kong");
+  check("zone search: small letters, accents and part words", first("sao")?.value === "America/Sao_Paulo" && first("São Paulo")?.value === "America/Sao_Paulo" && first("abu dhabi")?.value === "Asia/Dubai" && first("buenos")?.value === "America/Argentina/Buenos_Aires", JSON.stringify([first("sao"), first("buenos")]));
+  check("zone search: common art cities", Object.entries({ Barcelona: "Europe/Madrid", Mumbai: "Asia/Kolkata", Beijing: "Asia/Shanghai", "Cape Town": "Africa/Johannesburg", Miami: "America/New_York", Geneva: "Europe/Zurich", Lagos: "Africa/Lagos", Auckland: "Pacific/Auckland" }).every(([c, z]) => first(c)?.value === z));
+  check("zone search: offsets", Z.searchZones("UTC+8", { at, limit: 50 }).some((h) => h.value === "Asia/Hong_Kong") && first("utc")?.value === "UTC");
+  check("zone search: the best match comes first", first("Paris")?.value === "Europe/Paris" && first("London")?.value === "Europe/London");
+  check("zone search: nothing typed, nothing listed; nonsense finds nothing", Z.searchZones("").length === 0 && Z.searchZones("zzqqxx").length === 0);
+  check("zone search: every alias points at a real zone", Object.values(Z.CITY_ZONES).every((z) => { try { new Intl.DateTimeFormat("en", { timeZone: z }); return true; } catch { return false; } }));
+  check("zone search: a short list, not hundreds", Z.searchZones("a", { at }).length <= 12);
+  check("zone search: Enter picks, and does not submit the form", /e\.key === "Enter"\) \{ e\.preventDefault\(\); if \(hits\[0\]\) pick/.test(s("src/components/ZonePicker.jsx")));
+  check("zones: every event form and the AI editor use the full list", /<ZonePicker value=\{value\.timezone\}/.test(s("src/components/EventWhenFields.jsx")) && /<ZonePicker value=\{f\.timezone\}/.test(s("src/components/AdminAiEventsPanel.jsx")) && /<ZoneOptions current=\{value\}/.test(s("src/components/ZonePicker.jsx")) && !/Europe\/Paris", "Asia\/Tokyo"/.test(s("src/components/EventWhenFields.jsx")));
 }
 for (const f of ["src/pages/EventCalendar.jsx", "src/pages/EventDetail.jsx"]) check(`${f}: range and status shown`, /formatRange\(/.test(s(f)) && /STATUS_LABEL\[status\]/.test(s(f)) && !/new Date\((ev|e|event)\.start_date\) < /.test(s(f)));
 

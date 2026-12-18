@@ -1,5 +1,5 @@
 import React from "react";
-import ZoneOptions from "@/components/ZoneOptions";
+import ZonePicker from "@/components/ZonePicker";
 
 /**
  * Start, end, time zone and "no specific time" — the same fields in every
@@ -33,10 +33,9 @@ export default function EventWhenFields({ value, onChange, inputClass = "", labe
       {!value.date_only && (
         <div>
           <label className={labelClass}>Time zone of these times</label>
-          <select aria-label="Time zone" className={`${inputClass} mt-2 bg-background text-foreground`} value={value.timezone} onChange={(e) => set({ timezone: e.target.value })}>
-            <option value="">Not set (each visitor sees their own time)</option>
-            <ZoneOptions current={value.timezone} />
-          </select>
+          <div className="mt-2">
+            <ZonePicker value={value.timezone} onChange={(timezone) => set({ timezone })} className={inputClass} emptyLabel="Not set (each visitor sees their own time)" />
+          </div>
         </div>
       )}
     </>
