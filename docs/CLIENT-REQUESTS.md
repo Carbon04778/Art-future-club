@@ -978,3 +978,30 @@ Split into one item each (worked one at a time):
   Cross-check: 71/71 as planned, the other 257 untouched, pinned events 778 -> 774 (4 "Online"
   cleared; 2 past "online" shows from June-August keep theirs, never on the map). Live visitor
   check (phone): Zwirner London/LA shows show their own address and directions, map loads, no errors: 5/5.
+
+## Full read-only check, 2026-12-19 (owner: "run a quick full check ... just read alone so we can fix all")
+
+Nothing was changed. Ran: lint (pass), verify:all (48 groups, 2697 checks, 0 failed, build ok);
+all 1857 sitemap pages (all 200, none "not found"); real Chrome on live as a visitor, 208 pages
+(258 views, phone + desktop; every main page, 25-30 of each detail type, artworks, collections,
+chapters, sign-in-only pages, unknown addresses); live data checks; 400 random pictures (all load).
+
+To fix (found, not fixed yet):
+1. Artwork page: a work "for sale" with no price shows a bare "USD" (36 works on live). Use priceLabel.
+2. Article pages ask the database for the article by id with the readable address first: a 400
+   error on every article page (23/23), then the right lookup. Same on unknown artist/event addresses.
+3. Duplicate events: 12 HK WALLS pairs (2015/2026, past) and ~5 others with a "-2" copy
+   (The Ideal..., Beyond the Ordinary..., Mr. Mena 2015, V3RBO 2026, Active Imagination...).
+4. One event's title is a web link (https://carpenters.art/exhibitions/legenda-molenschot-paris-2026).
+5. "Art, Writing, and Friendship" ends before it starts.
+6. 189 upcoming events are not on the map (many have a good address that was never looked up).
+7. One event address is pasted website menu text (MKG127 "ARTISTS EXHIBITIONS ART FAIRS ...").
+8. SEO: main pages (Artists, Galleries, Events, Editorial, Map, About...) all have the same general
+   title, in the browser and for Google; home, Membership policy and Upgrade have no H1.
+9. Hong Kong Cultural Centre listing carries the Xiqu Centre's SEO title.
+10. Small data gaps: 2 galleries with an address but no pin (Caviar20, Sarah Bouchard Gallery);
+    1 artist without a photo (christie melville); 3 without works (JoyNess, Mia Nel, Bharat Khemlani);
+    1 work without a picture (Viktoriya Burgess, "The Draft#1").
+Checked and fine: no broken pictures, no page errors, no sideways scroll on phones, sign-in pages ask
+to sign in, unknown addresses say not available, every work has its id, no broken saved works, no
+duplicate gallery slugs, every published AI draft has its event.
