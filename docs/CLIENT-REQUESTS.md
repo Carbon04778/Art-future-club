@@ -963,3 +963,10 @@ Split into one item each (worked one at a time):
     New York/LA/Paris/London off their Hong Kong pin), 4 "Online" to clear, 19 not found (kept).
     8 vague ones checked by hand. Reviewed plan: docs/plans/j1-event-pins-live-plan.json. NOT APPLIED.
   - Tests: verify:eventmap 57/57, verify:ai-events 269/269.
+  LIVE 2026-12-19: pushed v11/GitHub 575c7e8..2853406 (with the phone card-row tweak), bundle
+  index-DIMRDmeM.js. Before the push, real Chrome on TEST (phone): throwaway gallery posted a show at
+  the gallery (gallery address, its exact pin), at Art Basel (pinned in Basel, not Hong Kong) and at
+  another venue with no address (no gallery address, no pin): 8/8; all removed. Live visitor check
+  after the push 8/8 (new code in the bundle, pages load, phone card rows with arrows, no errors).
+  043: run on TEST (own_address_rule 1), then on LIVE (owner, 2026-12-19). 042 confirmed on live
+  (352/352 approved works have ids). Live pin fix (67 moves, 4 cleared): NOT applied, waiting for OK.
