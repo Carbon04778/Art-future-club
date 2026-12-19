@@ -1,0 +1,4044 @@
+{
+ "where": "LIVE",
+ "made": "2026-12-19T06:15:27.000Z",
+ "rows": [
+  {
+   "id": "94d54fa8-8474-415b-92b8-5c884534d0e0",
+   "title": "FOR THE DURATION",
+   "venue": "Anderson Yezerski Gallery",
+   "address": "460 Harrison Ave., A16 Boston, MA 02118 U.S.A.",
+   "from": {
+    "geo_lat": 42.3438136,
+    "geo_lng": -71.0637295
+   },
+   "action": "same"
+  },
+  {
+   "id": "5d5d2f57-cd63-4b72-a4a1-44fc678ff784",
+   "title": "Snuggle and Stitch: Childhood Textiles of Hong Kong",
+   "venue": "CHAT Centre for Heritage, Arts and Textile",
+   "address": "The D. H. Chen Foundation Gallery, 45 Pak Tin Par Street Tsuen Wan, N.T., Hong Kong",
+   "from": {
+    "geo_lat": 22.3736983,
+    "geo_lng": 114.1177312
+   },
+   "action": "same"
+  },
+  {
+   "id": "74f682ff-259e-4b73-baf5-ce5bc543d786",
+   "title": "Relaxing Box",
+   "venue": "Cassina Projects",
+   "address": "Via Mecenate 76/45 20138, Milan",
+   "from": {
+    "geo_lat": 45.4471237,
+    "geo_lng": 9.2560878
+   },
+   "action": "same"
+  },
+  {
+   "id": "128b3203-d204-405a-9400-d6dae7ce1cb6",
+   "title": "NOBODY IS NOWHERE",
+   "venue": "F2T Gallery",
+   "address": "Via Statuto 13 20121 Milano (MI)",
+   "from": {
+    "geo_lat": 45.4763608,
+    "geo_lng": 9.185686
+   },
+   "action": "same"
+  },
+  {
+   "id": "194fb21f-80e7-4389-8f25-ec695bbe96fa",
+   "title": "Making It Up As I Go",
+   "venue": "Cove Street Arts",
+   "address": "71 Cove St., Portland, ME 04101",
+   "from": {
+    "geo_lat": 43.6686572,
+    "geo_lng": -70.2565735
+   },
+   "action": "same"
+  },
+  {
+   "id": "4c87bc07-2f88-402c-807f-54cd8a52980d",
+   "title": "Murray Dewart",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "c870c758-7b83-4fdc-bd8a-feabedcc90e2",
+   "title": "Geodesy",
+   "venue": "COOPER COLE",
+   "address": "1134 + 1136 Dupont Street Toronto, ON M6H 2A2, Canada",
+   "from": {
+    "geo_lat": 43.6687871,
+    "geo_lng": -79.4377605
+   },
+   "action": "same"
+  },
+  {
+   "id": "fe063c9a-8844-4207-827e-6b700b223350",
+   "title": "What Are You Looking At?",
+   "venue": "Cove Street Arts",
+   "address": "71 Cove St., Portland, ME 04101",
+   "from": {
+    "geo_lat": 43.6686572,
+    "geo_lng": -70.2565735
+   },
+   "action": "same"
+  },
+  {
+   "id": "8c162ab5-5731-4706-8438-a226ded2fd85",
+   "title": "Jenna Gribbon: Projections",
+   "venue": "David Kordansky Gallery",
+   "address": "520 W. 20th St. New York, NY 10011",
+   "from": {
+    "geo_lat": 34.0544988,
+    "geo_lng": -118.3434397
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 40.7462706,
+    "geo_lng": -74.0069444
+   },
+   "km": 3943.7,
+   "found": "Kurimanzutto Gallery, 520, West 20th Street, Chelsea District, Manhattan Community Board 4, Manhattan, New York County, New York, 10011, United States"
+  },
+  {
+   "id": "53b58264-86e6-4ae3-afe8-705ce3437170",
+   "title": "Dominik Stauch - 'Groundhog Day'",
+   "venue": "annex14",
+   "address": "Schlossmattweg 7, Linck-Haus, 3052 Zollikofen/Bern",
+   "from": {
+    "geo_lat": 47.38923,
+    "geo_lng": 8.5249523
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "6cd03eda-b202-433c-843b-65432f400b73",
+   "title": "Roundabout",
+   "venue": "annex14",
+   "address": "Rathausgasse 21, CH-3011 Bern",
+   "from": {
+    "geo_lat": 47.38923,
+    "geo_lng": 8.5249523
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 46.9483936,
+    "geo_lng": 7.451022
+   },
+   "km": 94.8,
+   "found": "JUL, 21, Rathausgasse, Altstadt, Grünes Quartier, Stadtteil I, Bern, Verwaltungskreis Bern-Mittelland, Verwaltungsregion Bern-Mittelland, Bern/Berne, 3011, Schweiz / Suisse / Svizzera / Svizra"
+  },
+  {
+   "id": "0aa59839-6cf3-4dab-8357-14911c1faf89",
+   "title": "Jung Lee – LOVE – A One-Word Journey (online only)",
+   "venue": "Christophe Guye Galerie",
+   "address": "Christophe Guye Galerie Dufourstrasse 97 8008 Zurich/Switzerland",
+   "from": {
+    "geo_lat": 47.3593244,
+    "geo_lng": 8.5515178
+   },
+   "action": "same"
+  },
+  {
+   "id": "af64b9ad-3ac2-41f0-8765-c4fa2f07b293",
+   "title": "THE STAIRWELL SHOW",
+   "venue": "Courthouse Gallery Fine Art",
+   "address": "6 Court Street, Ellsworth, Maine 04605",
+   "from": {
+    "geo_lat": 44.5387574,
+    "geo_lng": -68.4295304
+   },
+   "action": "same"
+  },
+  {
+   "id": "f62a56cf-c9fd-4348-9adb-52b768df766b",
+   "title": "Shuang Jiang: Fleeting Embers 荧荧藻",
+   "venue": "Double Q Gallery",
+   "address": "G/F, 68 Lok Ku Road, Sheung Wan",
+   "from": {
+    "geo_lat": 22.2846313,
+    "geo_lng": 114.1501616
+   },
+   "action": "same"
+  },
+  {
+   "id": "cbf76bf4-8496-4aae-af6b-3137e224180e",
+   "title": "Design Ah! Experience the Wonder of Everyday Design 設計啊！感受日常設計之奇妙",
+   "venue": "M+ Museum",
+   "address": "38 Museum Drive, West Kowloon Cultural District, Kowloon, Hong Kong",
+   "from": {
+    "geo_lat": 22.3006965,
+    "geo_lng": 114.159374
+   },
+   "action": "same"
+  },
+  {
+   "id": "09173f29-fa20-49bb-b95b-28a901867cb3",
+   "title": "Launch Pad - Denise Bergman",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "d973be63-4a0a-433b-818c-ce0b9059adf7",
+   "title": "Ho Kan: The World Opens Between Forms | 《霍剛：世界於形》",
+   "venue": "Asia Society Hong Kong Center",
+   "address": "9 Justice Drive, Admiralty, Hong Kong",
+   "from": {
+    "geo_lat": 22.2754639,
+    "geo_lng": 114.1654592
+   },
+   "action": "same"
+  },
+  {
+   "id": "c7069313-e342-4b6c-891e-ecc78be41d05",
+   "title": "Brilliance: Ming Dynasty Ceramic Treasures from the Palace Museum, 1368–1644",
+   "venue": "Hong Kong Palace Museum",
+   "address": "Hong Kong Palace Museum West Kowloon Cultural District, 8 Museum Drive, Kowloon",
+   "from": {
+    "geo_lat": 22.3015623,
+    "geo_lng": 114.1547474
+   },
+   "action": "same"
+  },
+  {
+   "id": "a5b20e9d-5d1b-4da7-b294-6d036f96da20",
+   "title": "AGAINST THE WIND  XIAO LU",
+   "venue": "10 Chancery Lane Gallery",
+   "address": "G/F, 10 Chancery Lane, SoHo, Central, Hong Kong",
+   "from": {
+    "geo_lat": 22.2806985,
+    "geo_lng": 114.15345
+   },
+   "action": "same"
+  },
+  {
+   "id": "da2f3a46-1c77-4699-b59d-de9a732c6432",
+   "title": "DEP ART GALLERY | 20 ANNI  2006 - 2026",
+   "venue": "Dep Art Gallery",
+   "address": "Via Comelico, 40 20135 Milan, Italy",
+   "from": {
+    "geo_lat": 45.4542938,
+    "geo_lng": 9.2144305
+   },
+   "action": "same"
+  },
+  {
+   "id": "918a645d-005f-41a0-b794-337689904e7b",
+   "title": "Germaine Kruip, Remanence",
+   "venue": "Axel Vervoordt Gallery",
+   "address": "Kanaal Stokerijstraat 19 2110 Wijnegem — Belgium",
+   "from": {
+    "geo_lat": 22.2495425,
+    "geo_lng": 114.168891
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "d74bab44-aced-4084-b75c-344195ef00a8",
+   "title": "Appetite by Makan Negahban",
+   "venue": "Aabee Bleue Project",
+   "address": "1700 S Santa Fe Ave  Unit #101B Los Angeles, CA 90021 United States",
+   "from": {
+    "geo_lat": 34.0242475,
+    "geo_lng": -118.2296583
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "d15c721d-fcfb-4cb2-a02b-c06070e4cf25",
+   "title": "HAS ANYONE EVER ASKED YOU WHERE THE WIND COMES FROM?",
+   "venue": "100 Tonson Foundation",
+   "address": "100 Soi Tonson, Ploenchit Rd., Lumpini, Pathumwan, Bangkok, Thailand 10330",
+   "from": {
+    "geo_lat": 13.739057,
+    "geo_lng": 100.544514
+   },
+   "action": "same"
+  },
+  {
+   "id": "7285c11e-b98e-4ea7-a5b9-a542475999e5",
+   "title": "Ho Kan: The World Opens Between Forms | 霍剛:世界於形",
+   "venue": "Asia Society Hong Kong Center",
+   "address": "9 Justice Drive, Admiralty, Hong Kong",
+   "from": {
+    "geo_lat": 22.2754639,
+    "geo_lng": 114.1654592
+   },
+   "action": "same"
+  },
+  {
+   "id": "52bd38ea-87f5-4b48-a565-9361b7bf21a2",
+   "title": "'Hong Kong Story' Permanent Exhibition",
+   "venue": "Hong Kong Museum of History",
+   "address": "100 Chatham Road South, Tsim Sha Tsui East, Kowloon, Hong Kong",
+   "from": {
+    "geo_lat": 22.3019345,
+    "geo_lng": 114.1772512
+   },
+   "action": "same"
+  },
+  {
+   "id": "4773d485-c7dc-4f93-847e-93585fda49dc",
+   "title": "Associates Artists Group Exhibition",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "54caa98a-a3cc-4215-9862-cac6338bf042",
+   "title": "Singular and Unique: A Group Exhibition",
+   "venue": "Dowling Walsh Gallery",
+   "address": "357 Main Street PO Box 524, Rockland, Maine 04841",
+   "from": {
+    "geo_lat": 44.1034304,
+    "geo_lng": -69.108984
+   },
+   "action": "same"
+  },
+  {
+   "id": "8cfd518a-0898-46f9-bcfa-d48c169dd4df",
+   "title": "Heavenly Horses: Masterpieces from the Palace Museum",
+   "venue": "Hong Kong Palace Museum",
+   "address": "Hong Kong Palace Museum West Kowloon Cultural District, 8 Museum Drive, Kowloon",
+   "from": {
+    "geo_lat": 22.3015623,
+    "geo_lng": 114.1547474
+   },
+   "action": "same"
+  },
+  {
+   "id": "f0458d87-47bd-42b9-a120-fef598c916db",
+   "title": "ARK/I’VE  Mani Mazinani  A Space Main Gallery, A Space Windows",
+   "venue": "A Space Gallery",
+   "address": "A SPACE GALLERY 401 Richmond Street West, Toronto",
+   "from": {
+    "geo_lat": 43.6478838,
+    "geo_lng": -79.3946155
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 43.6534817,
+    "geo_lng": -79.3839347
+   },
+   "km": 1.1,
+   "found": null
+  },
+  {
+   "id": "cc4eada1-dc23-4581-bee4-cdea83f6dfb1",
+   "title": "Recent Painting",
+   "venue": "Blouin Division",
+   "address": "2020, rue William  Montréal (Québec) H3J 1R8 Canada",
+   "from": {
+    "geo_lat": 43.6592307,
+    "geo_lng": -79.4506543
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "dd75b96a-cc3c-498c-863a-b8d43aa9b8a4",
+   "title": "Kim Lim: Source",
+   "venue": "Axel Vervoordt Gallery",
+   "address": "21F, Coda Designer Centre 62, Wong Chuk Hang Road Entrance via Yip Fat Street (next to Ovolo Hotel) Hong Kong",
+   "from": {
+    "geo_lat": 22.2495425,
+    "geo_lng": 114.168891
+   },
+   "action": "same"
+  },
+  {
+   "id": "03b6f6af-d051-41b3-bfab-0414819fafa7",
+   "title": "LUCIO FONTANA SPATIALISM. PIONEERING THE CONTEMPORARY",
+   "venue": "Hauser & Wirth",
+   "address": "G/F, 8 Queen's Road Central, Central, Hong Kong",
+   "from": {
+    "geo_lat": 22.2801572,
+    "geo_lng": 114.1576494
+   },
+   "action": "same"
+  },
+  {
+   "id": "103990ef-53b0-4970-b305-94907f2fd00e",
+   "title": "M+ Sigg Collection: Inner Worlds M+希克藏品：心靈圖景",
+   "venue": "M+ Museum",
+   "address": "38 Museum Drive, West Kowloon Cultural District, Kowloon, Hong Kong",
+   "from": {
+    "geo_lat": 22.3006965,
+    "geo_lng": 114.159374
+   },
+   "action": "same"
+  },
+  {
+   "id": "bd23e1b2-e9fc-4a95-90a4-062eb5e215f7",
+   "title": "Takefumi Hori",
+   "venue": "Arden Gallery",
+   "address": "129 Newbury Street  Boston, MA 02116, USA",
+   "from": {
+    "geo_lat": 42.3513245,
+    "geo_lng": -71.0767948
+   },
+   "action": "same"
+  },
+  {
+   "id": "5b443745-259f-42c6-88bc-d414ee50f64b",
+   "title": "Janet Cardiff: The Forty Part Motet 珍妮特・卡迪夫：四十聲部經文歌",
+   "venue": "M+ Museum",
+   "address": "38 Museum Drive, West Kowloon Cultural District, Kowloon, Hong Kong",
+   "from": {
+    "geo_lat": 22.3006965,
+    "geo_lng": 114.159374
+   },
+   "action": "same"
+  },
+  {
+   "id": "c21fc7ca-f17b-4e33-88a9-f1ab58fe50cc",
+   "title": "Oh My Ink Tattoo Experience",
+   "venue": "PMQ",
+   "address": "H213-H214, Hollywood",
+   "from": {
+    "geo_lat": 22.2832741,
+    "geo_lng": 114.1518456
+   },
+   "action": "same"
+  },
+  {
+   "id": "f0532106-7345-4889-80f7-c15e02a8333d",
+   "title": "Max Steven Grossman: Bookscapes",
+   "venue": "Arden Gallery",
+   "address": "129 Newbury Street  Boston, MA 02116, USA",
+   "from": {
+    "geo_lat": 42.3513245,
+    "geo_lng": -71.0767948
+   },
+   "action": "same"
+  },
+  {
+   "id": "35ca2159-dc85-44db-8f84-25f564872f0a",
+   "title": "Melanie Parke: We are the Flowers",
+   "venue": "Arden Gallery",
+   "address": "129 Newbury Street  Boston, MA 02116, USA",
+   "from": {
+    "geo_lat": 42.3513245,
+    "geo_lng": -71.0767948
+   },
+   "action": "same"
+  },
+  {
+   "id": "b4286a8d-07bc-419e-981e-027329c02135",
+   "title": "The Candles",
+   "venue": "Foundation Binz39",
+   "address": "Sihlquai 133 8005 Zürich",
+   "from": {
+    "geo_lat": 47.3849765,
+    "geo_lng": 8.533657
+   },
+   "action": "same"
+  },
+  {
+   "id": "e3c35fce-2193-411a-b64e-ff4c72ffc816",
+   "title": "Au jardin des miroirs tordus",
+   "venue": "Blouin Division",
+   "address": "2020, rue William  Montréal (Québec) H3J 1R8 Canada",
+   "from": {
+    "geo_lat": 43.6592307,
+    "geo_lng": -79.4506543
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "4a8215d8-7796-4e06-b50a-8a13cff74c80",
+   "title": "Dissent Notes from Underground",
+   "venue": "Carpenters Workshop Gallery",
+   "address": "Carpenters, London 79 Barlby Rd, Notting Hill W10 6AZ",
+   "from": {
+    "geo_lat": 34.0836821,
+    "geo_lng": -118.3374986
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 34.0424704,
+    "geo_lng": -118.4445538
+   },
+   "km": 10.9,
+   "found": null
+  },
+  {
+   "id": "070f8ab0-bcb7-4ec2-9e07-df4dbed65dc1",
+   "title": "Tony Marsh: Terra Cognita",
+   "venue": "Albertz Benda",
+   "address": "515 West 26th Street New York, NY 10001",
+   "from": {
+    "geo_lat": 34.0980398,
+    "geo_lng": -118.3698559
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 40.7501466,
+    "geo_lng": -74.0035239
+   },
+   "km": 3944.2,
+   "found": "515, West 26th Street, Chelsea District, Manhattan Community Board 4, Manhattan, New York County, New York, 10001, United States"
+  },
+  {
+   "id": "e1be6ad2-32e7-4e17-8fd2-2640e77c44e5",
+   "title": "LIFE AND FORM",
+   "venue": "3812 Gallery",
+   "address": "26/F, Wyndham Place, 44 Wyndham Street, Central",
+   "from": {
+    "geo_lat": 22.280156,
+    "geo_lng": 114.1550169
+   },
+   "action": "same"
+  },
+  {
+   "id": "b5c62261-6133-4aec-8111-6d6ead7e711e",
+   "title": "Vincent Dubourg Blue Weather",
+   "venue": "Carpenters Workshop Gallery",
+   "address": "Carpenters, London 79 Barlby Rd, Notting Hill W10 6AZ",
+   "from": {
+    "geo_lat": 34.0836821,
+    "geo_lng": -118.3374986
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 34.0424704,
+    "geo_lng": -118.4445538
+   },
+   "km": 10.9,
+   "found": null
+  },
+  {
+   "id": "ce757af2-4d82-4ee8-894f-2b4d8c416d8a",
+   "title": "František Vízner Beyond the Vessel",
+   "venue": "Carpenters Workshop Gallery",
+   "address": "Carpenters, London 79 Barlby Rd, Notting Hill W10 6AZ",
+   "from": {
+    "geo_lat": 34.0836821,
+    "geo_lng": -118.3374986
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 34.0424704,
+    "geo_lng": -118.4445538
+   },
+   "km": 10.9,
+   "found": null
+  },
+  {
+   "id": "1664eb57-1c08-416f-bf9b-5275abfff32b",
+   "title": "ARCHITECTURAL IMAGINARY",
+   "venue": "Fountain Street Gallery",
+   "address": "online",
+   "from": {
+    "geo_lat": 42.3438136,
+    "geo_lng": -71.0637295
+   },
+   "action": "clear"
+  },
+  {
+   "id": "ad80750b-9211-4d2f-974e-32e7aa72e4f8",
+   "title": "Ephemeral Ground",
+   "venue": "Alisan Fine Art",
+   "address": "120 East 65th Street, New York, NY 10065, USA",
+   "from": {
+    "geo_lat": 22.2825969,
+    "geo_lng": 114.1546908
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 40.766128,
+    "geo_lng": -73.9662784
+   },
+   "km": 12954.3,
+   "found": "120, East 65th Street, Lenox Hill, Manhattan Community Board 8, Manhattan, New York County, New York, 10065, United States"
+  },
+  {
+   "id": "55f2b828-aedb-49ef-af7a-421d9a794abb",
+   "title": "Time Voyager",
+   "venue": "Alisan Fine Art",
+   "address": "21/F Lyndhurst Tower, 1 Lyndhurst Terrace, Central, Hong Kong",
+   "from": {
+    "geo_lat": 22.2825969,
+    "geo_lng": 114.1546908
+   },
+   "action": "same"
+  },
+  {
+   "id": "a84216fb-3be7-4b50-8a70-c8f106b12a60",
+   "title": "Arsenal Contemporary Art Tour",
+   "venue": "Arsenal Contemporary Art",
+   "address": "Arsenal Contemporary Art, 2020 rue William, Montréal, Qc",
+   "from": {
+    "geo_lat": 43.6591492,
+    "geo_lng": -79.4506382
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 45.4855519,
+    "geo_lng": -73.5687304
+   },
+   "km": 508.1,
+   "found": "2020, Rue William, Le Sud-Ouest, Montréal, Agglomération de Montréal, Montréal (région administrative), Québec, H3J 1S4, Canada"
+  },
+  {
+   "id": "c67ba472-d0df-4129-9e50-7557e7b36685",
+   "title": "Going Astray [Open Ground 2026]",
+   "venue": "Bangkok Kunsthalle",
+   "address": "599 Pantachit Alley, Pom Prap, Pom Prap Sattru Phai, Bangkok, 10100 Thailand",
+   "from": {
+    "geo_lat": 13.7356,
+    "geo_lng": 100.5109
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 13.7686152,
+    "geo_lng": 100.5004496
+   },
+   "km": 3.8,
+   "found": "ธนาคารแห่งประเทศไทย, ถนนสามเสน, แขวงวัดสามพระยา, เขตพระนคร, กรุงเทพมหานคร, 10200, ประเทศไทย"
+  },
+  {
+   "id": "cf48451e-5f73-4859-a3fd-6db3cd6070a7",
+   "title": "Li Hongwei: Finding the Balance",
+   "venue": "Alisan Fine Art",
+   "address": "120 East 65th Street, New York, NY 10065, USA",
+   "from": {
+    "geo_lat": 22.2825969,
+    "geo_lng": 114.1546908
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 40.766128,
+    "geo_lng": -73.9662784
+   },
+   "km": 12954.3,
+   "found": "120, East 65th Street, Lenox Hill, Manhattan Community Board 8, Manhattan, New York County, New York, 10065, United States"
+  },
+  {
+   "id": "d42a9efb-b9e8-404e-9d63-7bf6ab30d646",
+   "title": "Gift to Entropy Renato Leotta",
+   "venue": "Bangkok Kunsthalle",
+   "address": "599 Pantachit Alley, Pom Prap, Pom Prap Sattru Phai, Bangkok, 10100 Thailand",
+   "from": {
+    "geo_lat": 13.7356,
+    "geo_lng": 100.5109
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 13.7686152,
+    "geo_lng": 100.5004496
+   },
+   "km": 3.8,
+   "found": "ธนาคารแห่งประเทศไทย, ถนนสามเสน, แขวงวัดสามพระยา, เขตพระนคร, กรุงเทพมหานคร, 10200, ประเทศไทย"
+  },
+  {
+   "id": "fa733dfb-3f25-48a9-b30c-982a681f2426",
+   "title": "Angel Vergara, Still Motion",
+   "venue": "Axel Vervoordt Gallery",
+   "address": "Kanaal Stokerijstraat 19 2110 Wijnegem Belgium",
+   "from": {
+    "geo_lat": 22.2495425,
+    "geo_lng": 114.168891
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "c08c6b98-f7e0-4a75-90a0-332328964bc1",
+   "title": "https://carpenters.art/exhibitions/legenda-molenschot-paris-2026",
+   "venue": "Carpenters Workshop Gallery",
+   "address": "Carpenters, Paris 54 Rue De La Verrerie 75004 Paris",
+   "from": {
+    "geo_lat": 34.0836821,
+    "geo_lng": -118.3374986
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "bf99c535-8378-43a8-956e-8c484284d359",
+   "title": "Bright at Midnight Bas Jan Ader",
+   "venue": "Bangkok Kunsthalle",
+   "address": "599 Pantachit Alley, Pom Prap, Pom Prap Sattru Phai, Bangkok, 10100 Thailand",
+   "from": {
+    "geo_lat": 13.7356,
+    "geo_lng": 100.5109
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 13.7686152,
+    "geo_lng": 100.5004496
+   },
+   "km": 3.8,
+   "found": "ธนาคารแห่งประเทศไทย, ถนนสามเสน, แขวงวัดสามพระยา, เขตพระนคร, กรุงเทพมหานคร, 10200, ประเทศไทย"
+  },
+  {
+   "id": "0343b9f6-c87c-4ea6-bb64-7aa2b446e030",
+   "title": "Giorgio Griffa",
+   "venue": "MASSIMODECARLO",
+   "address": "Shop 03-205A & 205B & 206, Second Floor, Barrack Block, Tai Kwun, No. 10 Hollywood Road, Central, Hong Kong",
+   "from": {
+    "geo_lat": 51.4860418,
+    "geo_lng": -0.1845772
+   },
+   "action": "same"
+  },
+  {
+   "id": "50d99848-f011-4780-866b-bf1a94dfd475",
+   "title": "Jean Prouvé | Charlotte Perriand L'Espace du Faire",
+   "venue": "Carpenters Workshop Gallery",
+   "address": "The Workshop Mitry-Mory, Paris",
+   "from": {
+    "geo_lat": 34.0836821,
+    "geo_lng": -118.3374986
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 34.4719383,
+    "geo_lng": -118.1809079
+   },
+   "km": 45.5,
+   "found": null
+  },
+  {
+   "id": "a1f01e6c-db00-46cc-bec8-9e4767626920",
+   "title": "The Architecture of Seeing: Photography and the Düsseldorf School",
+   "venue": "Ben Brown Fine Arts",
+   "address": "12 Brook's Mews London W1K 4DG",
+   "from": {
+    "geo_lat": 22.2482337,
+    "geo_lng": 114.1671675
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 51.512471,
+    "geo_lng": -0.1459039
+   },
+   "km": 9630.1,
+   "found": "Ben Brown Fine Arts, 12, Brook's Mews, East Marylebone, Mayfair, City of Westminster, Greater London, England, W1K 4DX, United Kingdom"
+  },
+  {
+   "id": "a771becf-894d-4857-b212-34e3568c0252",
+   "title": "Mapping the Studio I (Fat Chance John Cage) Bruce Nauman",
+   "venue": "Bangkok Kunsthalle",
+   "address": "599 Pantachit Alley, Pom Prap, Pom Prap Sattru Phai, Bangkok, 10100 Thailand",
+   "from": {
+    "geo_lat": 13.7356,
+    "geo_lng": 100.5109
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 13.7686152,
+    "geo_lng": 100.5004496
+   },
+   "km": 3.8,
+   "found": "ธนาคารแห่งประเทศไทย, ถนนสามเสน, แขวงวัดสามพระยา, เขตพระนคร, กรุงเทพมหานคร, 10200, ประเทศไทย"
+  },
+  {
+   "id": "83d7b70d-8e96-44f0-a209-8df3062a4396",
+   "title": "MARGARET LAZZARI: HEAVEN AND EARTH",
+   "venue": "Billis Williams Gallery",
+   "address": "2716 S La Cienega Blvd Los Angeles, CA 90034",
+   "from": {
+    "geo_lat": 34.0333588,
+    "geo_lng": -118.37558
+   },
+   "action": "same"
+  },
+  {
+   "id": "5a2221d9-82a4-4159-b95b-68a61443da4b",
+   "title": "Jean Prouvé Maison Démontable",
+   "venue": "Carpenters Workshop Gallery",
+   "address": "Carpenters, London 79 Barlby Rd, Notting Hill W10 6AZ",
+   "from": {
+    "geo_lat": 34.0836821,
+    "geo_lng": -118.3374986
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 34.0424704,
+    "geo_lng": -118.4445538
+   },
+   "km": 10.9,
+   "found": null
+  },
+  {
+   "id": "da3f430a-c286-4ec6-a586-8b0fa7ac5072",
+   "title": "Mud and Otherkind",
+   "venue": "Anni Wu Gallery",
+   "address": "Via Rosolino Pilo, 14 – 20129",
+   "from": {
+    "geo_lat": 45.4733768,
+    "geo_lng": 9.2123335
+   },
+   "action": "same"
+  },
+  {
+   "id": "86076dab-7f47-4939-8ad4-0116afe345d6",
+   "title": "PAINTING OF ENTROPY",
+   "venue": "3812 Gallery",
+   "address": "3812 GALLERY LONDON  Unit 3, G/F, The Whiteley, 137 Queensway, London, W2 4DB",
+   "from": {
+    "geo_lat": 22.280156,
+    "geo_lng": 114.1550169
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 22.2818333,
+    "geo_lng": 114.1582831
+   },
+   "km": 0.4,
+   "found": "W2 4DB, City of Westminster, Greater London, England, United Kingdom"
+  },
+  {
+   "id": "580d7164-95dc-40ae-8635-2cebf3916985",
+   "title": "ERIC HESSE: SIGNS + WONDER",
+   "venue": "Billis Williams Gallery",
+   "address": "2716 S La Cienega Blvd Los Angeles, CA 90034",
+   "from": {
+    "geo_lat": 34.0333588,
+    "geo_lng": -118.37558
+   },
+   "action": "same"
+  },
+  {
+   "id": "b97383db-cda9-43b5-86e0-be2db7e20936",
+   "title": "Cori Creed | Mirror",
+   "venue": "Bau-Xi Gallery",
+   "address": "Main Level Gallery 3045 Granville Street, Vancouver",
+   "from": {
+    "geo_lat": 43.6542452,
+    "geo_lng": -79.3927214
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 43.6649777,
+    "geo_lng": -79.3240803
+   },
+   "km": 5.6,
+   "found": null
+  },
+  {
+   "id": "7b07bfdd-b8a1-4b49-b705-674ef03333c7",
+   "title": "Breanna Cee Martins: Dreams Of Falling",
+   "venue": "ALLGORITHIM",
+   "address": "Online",
+   "from": {
+    "geo_lat": 34.0818923,
+    "geo_lng": -118.3804157
+   },
+   "action": "clear"
+  },
+  {
+   "id": "4866acad-e2fd-4e66-9a98-4f8871a02794",
+   "title": "Zheng Haozhong: Everything I Paint Is a Self-Portrait",
+   "venue": "Blindspot Gallery",
+   "address": "15/F, Po Chai Industrial Building 28 Wong Chuk Hang Road, Wong Chuk Hang, Hong Kong",
+   "from": {
+    "geo_lat": 22.2478419,
+    "geo_lng": 114.1648241
+   },
+   "action": "same"
+  },
+  {
+   "id": "62aed5f3-112e-40d1-b135-664b6760b60e",
+   "title": "OLD TOWN WALKABOUT – Time Warp Trick Art Installation",
+   "venue": "PMQ",
+   "address": "PMQ",
+   "from": {
+    "geo_lat": 22.2832741,
+    "geo_lng": 114.1518456
+   },
+   "action": "same"
+  },
+  {
+   "id": "de94df48-d3d5-4833-85f3-82a8e1716643",
+   "title": "Samual Elliot Phillips': Black Polished Chrome",
+   "venue": "ALLGORITHIM",
+   "address": "8618 Melrose Ave, West Hollywood, CA 90069",
+   "from": {
+    "geo_lat": 34.0818923,
+    "geo_lng": -118.3804157
+   },
+   "action": "same"
+  },
+  {
+   "id": "b1535ca4-f1c4-4a65-bacf-0d123b47568b",
+   "title": "Zurich's Art Fair",
+   "venue": "Art Salon Zürich",
+   "address": "Therese-Giehse-Strasse 10, 8050 Zurich-Oerlikon",
+   "from": {
+    "geo_lat": 47.3680969,
+    "geo_lng": 8.5469763
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 47.4131304,
+    "geo_lng": 8.5418143
+   },
+   "km": 5,
+   "found": "Halle 622, 10, Therese-Giehse-Strasse, Oerlikon, Kreis 11, Zürich, Bezirk Zürich, Zürich, 8050, Schweiz / Suisse / Svizzera / Svizra"
+  },
+  {
+   "id": "318e5e9f-edc9-4db6-aec0-42ed314ee9ce",
+   "title": "Il segno e lo sguardo. Featuring a Wunderkammer of Drawings and Photographs from Private Collections",
+   "venue": "Cortesi Gallery",
+   "address": "Via Morigi 8, 20123 Milano, Italia",
+   "from": {
+    "geo_lat": 45.4641005,
+    "geo_lng": 9.1808871
+   },
+   "action": "same"
+  },
+  {
+   "id": "61e860bc-e27a-4412-87f1-ea1c02ae050d",
+   "title": "Long Live the New",
+   "venue": "Blouin Division",
+   "address": "45 Ernest Avenue Toronto (Ontario) M6P 3M7 Canada",
+   "from": {
+    "geo_lat": 43.6592307,
+    "geo_lng": -79.4506543
+   },
+   "action": "same"
+  },
+  {
+   "id": "a3870b38-3ed4-433b-af35-6270f48ebe6a",
+   "title": "Blue Lotus Wintergarden",
+   "venue": "Blue Lotus Gallery",
+   "address": "G/F, 28 Pound Lane, Sheung Wan, Hong Kong",
+   "from": {
+    "geo_lat": 22.2843197,
+    "geo_lng": 114.1472903
+   },
+   "action": "same"
+  },
+  {
+   "id": "33f693b8-83a9-4d0c-a3a1-f3a592c45068",
+   "title": "Quadrant: Drawings and Redirected Objects",
+   "venue": "COOPER COLE",
+   "address": "1134 + 1136 Dupont Street",
+   "from": {
+    "geo_lat": 43.6687871,
+    "geo_lng": -79.4377605
+   },
+   "action": "same"
+  },
+  {
+   "id": "976dbd05-6426-443e-8393-5299ae74ec2e",
+   "title": "Group exhibition, We Saw the Tiger’s Smile",
+   "venue": "Axel Vervoordt Gallery",
+   "address": "Kanaal Stokerijstraat 19 2110 Wijnegem Belgium",
+   "from": {
+    "geo_lat": 22.2495425,
+    "geo_lng": 114.168891
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "ad779a50-d325-45b0-b5db-c2494dd2aafb",
+   "title": "Un isla coronada en el Océano",
+   "venue": "ArtNoble gallery",
+   "address": "Studio Lombard  Viale Premuda 46 ",
+   "from": {
+    "geo_lat": 45.4871008,
+    "geo_lng": 9.2413788
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 45.4641943,
+    "geo_lng": 9.1896346
+   },
+   "km": 4.8,
+   "found": null,
+   "reviewed": "checked by hand 2026-12-19"
+  },
+  {
+   "id": "9b419421-6e4d-4b5e-8962-43aa622c7a4c",
+   "title": "ERIN VINCENT",
+   "venue": "Christie Contemporary",
+   "address": "64 Miller Street Toronto, Ontario M6N 2Z9",
+   "from": {
+    "geo_lat": 43.6688704,
+    "geo_lng": -79.4601784
+   },
+   "action": "same"
+  },
+  {
+   "id": "aa39ef4e-e56e-4aa5-818d-db6c16979c8e",
+   "title": "Nuvola Camera",
+   "venue": "Francesca Minini",
+   "address": "Via Privata Massimiano, 25 20134 Milan, Italy",
+   "from": {
+    "geo_lat": 45.4641943,
+    "geo_lng": 9.1896346
+   },
+   "action": "same"
+  },
+  {
+   "id": "ba98d6f5-dfff-4a50-99ca-979581dfe62f",
+   "title": "MEESON PAE: SEED MEMORY",
+   "venue": "Anat Ebgi",
+   "address": "372 BROADWAY NEW YORK CITY, NY 10013",
+   "from": {
+    "geo_lat": 34.0634284,
+    "geo_lng": -118.3682489
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 40.7176003,
+    "geo_lng": -74.0029509
+   },
+   "km": 3945.9,
+   "found": "Anat Egbi, 372, Broadway, Lower Manhattan, Manhattan Community Board 1, Manhattan, New York County, New York, 10013, United States"
+  },
+  {
+   "id": "c0de9cab-93ee-41f7-b08d-d575b0a30429",
+   "title": "ERIN WRIGHT: MEMNOSPHERE",
+   "venue": "Anat Ebgi",
+   "address": "6150 WILSHIRE BLVD LOS ANGELES, CA 90048",
+   "from": {
+    "geo_lat": 34.0634284,
+    "geo_lng": -118.3682489
+   },
+   "action": "same"
+  },
+  {
+   "id": "fac17e74-afa4-4701-946d-cda7ab0f7d49",
+   "title": "Otherwise, Presence Gaia Fugazza, Paul Maheke, Anousha Payne",
+   "venue": "Artopia Gallery",
+   "address": "Via Lazzaro Papi 2, 20135 Milan, Italy",
+   "from": {
+    "geo_lat": 45.4512237,
+    "geo_lng": 9.2075804
+   },
+   "action": "same"
+  },
+  {
+   "id": "d04dea06-4d6e-4c7a-9ca2-3fc732e0a59c",
+   "title": "Chiara Capellini: Fields. A quantum landscape",
+   "venue": "Cadogan Gallery",
+   "address": "Via Bramante 5, Milan 20154",
+   "from": {
+    "geo_lat": 45.478735,
+    "geo_lng": 9.1800763
+   },
+   "action": "same"
+  },
+  {
+   "id": "0d0e3bc7-571d-4241-9a7c-d7e8fc2f4fed",
+   "title": "Debra Fleury",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "b9037b24-5cc5-46e9-954a-a40e26484518",
+   "title": "Tsultrim Norbu Tibetan Cloisonne Thangka Exhibition",
+   "venue": "PMQ",
+   "address": "H303, Hollywood",
+   "from": {
+    "geo_lat": 22.2832741,
+    "geo_lng": 114.1518456
+   },
+   "action": "same"
+  },
+  {
+   "id": "51a8c9ca-e340-4580-828d-4ce6d7b5ff1c",
+   "title": "JENNY MORGAN: HOURS AT THE EDGE",
+   "venue": "Anat Ebgi",
+   "address": "6150 WILSHIRE BLVD LOS ANGELES, CA 90048",
+   "from": {
+    "geo_lat": 34.0634284,
+    "geo_lng": -118.3682489
+   },
+   "action": "same"
+  },
+  {
+   "id": "9f2caf07-e10c-402b-82e8-655f3440dfe8",
+   "title": "Gavin Turk",
+   "venue": "Ben Brown Fine Arts",
+   "address": "201 The Factory, 1 Yip Fat Street Wong Chuk Hang, Hong Kong",
+   "from": {
+    "geo_lat": 22.2482337,
+    "geo_lng": 114.1671675
+   },
+   "action": "same"
+  },
+  {
+   "id": "31efc799-d933-4e34-846e-65ce11765b1e",
+   "title": "Dog Years",
+   "venue": "Cove Street Arts",
+   "address": "71 Cove St., Portland, ME 04101",
+   "from": {
+    "geo_lat": 43.6686572,
+    "geo_lng": -70.2565735
+   },
+   "action": "same"
+  },
+  {
+   "id": "acdadf31-ba97-46d8-a3fa-f71503806154",
+   "title": "Gifted",
+   "venue": "Cove Street Arts",
+   "address": "71 Cove St., Portland, ME 04101",
+   "from": {
+    "geo_lat": 43.6686572,
+    "geo_lng": -70.2565735
+   },
+   "action": "same"
+  },
+  {
+   "id": "f80e5150-d21d-47e8-aef4-83b9b6fcc9f5",
+   "title": "Roy DeCarava",
+   "venue": "David Zwirner",
+   "address": "108 Rue Vieille du Temple 75003 Paris",
+   "from": {
+    "geo_lat": 22.2830647,
+    "geo_lng": 114.155157
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 48.8609639,
+    "geo_lng": 2.362808
+   },
+   "km": 9627.8,
+   "found": "108, Rue Vieille du Temple, Quartier des Archives, Paris 3e Arrondissement, Paris, Île-de-France, France métropolitaine, 75003, France"
+  },
+  {
+   "id": "87e13edb-5340-447c-8260-b06deb9297d7",
+   "title": "Regina Cassolo Bracchi",
+   "venue": "10 A.M. Gallery",
+   "address": " 10 A.M. ART - Amart Gallery S.r.l. Corso San Gottardo, 5  20136 Milano - Italy",
+   "from": {
+    "geo_lat": 45.4512194,
+    "geo_lng": 9.180109
+   },
+   "action": "same"
+  },
+  {
+   "id": "7d00379d-ef53-45b0-be69-67f39ede0cc5",
+   "title": "The Hong Kong Jockey Club Series: A Day in the City — An Experimental Study of Things Across Time",
+   "venue": "Hong Kong Palace Museum",
+   "address": "Hong Kong Palace Museum West Kowloon Cultural District, 8 Museum Drive, Kowloon",
+   "from": {
+    "geo_lat": 22.3015623,
+    "geo_lng": 114.1547474
+   },
+   "action": "same"
+  },
+  {
+   "id": "ae34b26e-78b1-4073-9994-a49493b31fd7",
+   "title": "The Hong Kong Jockey Club Series: The Art Plaza Project at the Hong Kong Palace Museum",
+   "venue": "Hong Kong Palace Museum",
+   "address": "Hong Kong Palace Museum West Kowloon Cultural District, 8 Museum Drive, Kowloon",
+   "from": {
+    "geo_lat": 22.3015623,
+    "geo_lng": 114.1547474
+   },
+   "action": "same"
+  },
+  {
+   "id": "d16d8a14-e8d1-4399-bfc8-8bcb6fe97106",
+   "title": "The Hong Kong Jockey Club Series: The Forbidden City and the World — Cultural Encounters",
+   "venue": "Hong Kong Palace Museum",
+   "address": "Hong Kong Palace Museum West Kowloon Cultural District, 8 Museum Drive, Kowloon",
+   "from": {
+    "geo_lat": 22.3015623,
+    "geo_lng": 114.1547474
+   },
+   "action": "same"
+  },
+  {
+   "id": "93122063-6c71-4d39-8884-03455325cdae",
+   "title": "Yunyao Zhang When the Surface Thinks",
+   "venue": "White Cube",
+   "address": "White Cube Hong Kong 50 Connaught Road Central Hong Kong",
+   "from": {
+    "geo_lat": 22.2851432,
+    "geo_lng": 114.1558977
+   },
+   "action": "same"
+  },
+  {
+   "id": "f1d68bd3-9ba6-474e-b577-ffd678c4594e",
+   "title": "THE STOLEN TULIP",
+   "venue": "Anderson Yezerski Gallery",
+   "address": "460 Harrison Ave., A16 Boston, MA 02118 U.S.A.",
+   "from": {
+    "geo_lat": 42.3438136,
+    "geo_lng": -71.0637295
+   },
+   "action": "same"
+  },
+  {
+   "id": "0fa665c3-64be-46d1-8622-2ba10e784b21",
+   "title": "Little Village",
+   "venue": "Cove Street Arts",
+   "address": "71 Cove St., Portland, ME 04101",
+   "from": {
+    "geo_lat": 43.6686572,
+    "geo_lng": -70.2565735
+   },
+   "action": "same"
+  },
+  {
+   "id": "b60ecfb6-cdfe-497f-8e70-9fdbb2762380",
+   "title": "J Gina Lee",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "49c20422-1fd7-4f8f-9902-5663c55eab98",
+   "title": "Launch Pad - Susan Siefer",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "1273a739-05d8-417c-bea7-6558d5aacf69",
+   "title": "Launch Pad - Anna Fubini",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "a86371ca-4a31-4380-92f7-ed217872de35",
+   "title": "Fan Ho | Hong Kong Symphony",
+   "venue": "Blue Lotus Gallery",
+   "address": "G/F 28 Pound Lane, Sheung Wan Hong Kong",
+   "from": {
+    "geo_lat": 22.2843197,
+    "geo_lng": 114.1472903
+   },
+   "action": "same"
+  },
+  {
+   "id": "1da2ef17-0d2a-4bf0-a9ba-4bcf4e985516",
+   "title": "Blue Hour",
+   "venue": "Claire Carino Contemporary",
+   "address": "450 Harrison Avenue, Suite 29 Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3426628,
+    "geo_lng": -71.064556
+   },
+   "action": "same"
+  },
+  {
+   "id": "4fbd0e99-ac29-4854-a0b3-e0ab7e09b832",
+   "title": "Childs Gallery Moving to Beacon Hill",
+   "venue": "Childs Gallery",
+   "address": "22 Beacon Street Boston, MA 02108",
+   "from": {
+    "geo_lat": 42.3577578,
+    "geo_lng": -71.0628531
+   },
+   "action": "same"
+  },
+  {
+   "id": "d2d67a24-38fd-4d24-a5fb-5de87ba29df1",
+   "title": "Once, Again",
+   "venue": "Franz Kaka",
+   "address": "945 College Street Toronto, ON M6H 1A6",
+   "from": {
+    "geo_lat": 43.6659807,
+    "geo_lng": -79.4500086
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 43.6534,
+    "geo_lng": -79.42659
+   },
+   "km": 2.3,
+   "found": "945, College Street, Little Portugal, Palmerston-Little Italy, Davenport, Toronto, Ontario, M6H 1A6, Canada"
+  },
+  {
+   "id": "1d7f07d5-2539-4452-aa5c-031b5e4c1678",
+   "title": "Aida Tomescu: From the scarlet-word",
+   "venue": "Flowers Gallery",
+   "address": "9 Tung Street, Sheung Wan Hong Kong",
+   "from": {
+    "geo_lat": 22.28467,
+    "geo_lng": 114.1488143
+   },
+   "action": "same"
+  },
+  {
+   "id": "3ca3d757-2dde-48d9-ae07-77a172f84f87",
+   "title": "CONFLUENCE",
+   "venue": "Fountain Street Gallery",
+   "address": "Southborough History & Arts Center at Fayville Hall 42 Central Street, Southborough, MA",
+   "from": {
+    "geo_lat": 42.3438136,
+    "geo_lng": -71.0637295
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 42.3056501,
+    "geo_lng": -71.5245087
+   },
+   "km": 38.1,
+   "found": "Southborough, Worcester County, Massachusetts, 01772, United States"
+  },
+  {
+   "id": "53020b13-db77-4529-b4b8-ea863f09c3fd",
+   "title": "GRAND ILLUSION PHOTOGRAPHS",
+   "venue": "Fahey/Klein Gallery",
+   "address": "148 NORTH LA BREA AVENUE, LOS ANGELES, CA 90036",
+   "from": {
+    "geo_lat": 34.074268,
+    "geo_lng": -118.343933
+   },
+   "action": "same"
+  },
+  {
+   "id": "4c5722e2-b17e-4b8a-a109-373817d6a87b",
+   "title": "Jim C. Nedd When Love Is Finally Gone",
+   "venue": "Damien and the Love Guru",
+   "address": "Aemtlerstrasse 74, 8003 Zürich, Switzerland",
+   "from": {
+    "geo_lat": 47.373391,
+    "geo_lng": 8.5143582
+   },
+   "action": "same"
+  },
+  {
+   "id": "952db85d-d131-45a0-8edd-fbbe0fbd2327",
+   "title": "FRIDA ESCOBEDO: CREEK",
+   "venue": "Friedman Benda",
+   "address": "FRIEDMAN BENDA 515 WEST 26TH STREET NEW YORK, NY 10001",
+   "from": {
+    "geo_lat": 34.0980398,
+    "geo_lng": -118.3698559
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 40.7501029,
+    "geo_lng": -74.0035148
+   },
+   "km": 3944.2,
+   "found": "Friedman Benda Gallery, 515, West 26th Street, Chelsea District, Manhattan Community Board 4, Manhattan, New York County, New York, 10001, United States"
+  },
+  {
+   "id": "330e02b2-b654-47ca-a57d-1195f5f3434b",
+   "title": "It's About Time",
+   "venue": "Fahey/Klein Gallery",
+   "address": "148 NORTH LA BREA AVENUE, LOS ANGELES, CA 90036",
+   "from": {
+    "geo_lat": 34.074268,
+    "geo_lng": -118.343933
+   },
+   "action": "same"
+  },
+  {
+   "id": "18e03809-f279-43a6-92ec-f8906a5f0da6",
+   "title": "Upcoming Exhibition | Via Brera 16",
+   "venue": "ERA Gallery",
+   "address": "Via Brera 16 20121 Milano, Italy",
+   "from": {
+    "geo_lat": 45.4804067,
+    "geo_lng": 9.2718515
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 45.4707879,
+    "geo_lng": 9.1877009
+   },
+   "km": 6.6,
+   "found": "16, Via Brera, Borgonuovo, Cerchia dei Navigli, Municipio 1, Milano, Rodano, Milano, Lombardia, 20121, Italia"
+  },
+  {
+   "id": "ad1022a0-3b73-41b8-96f0-252273c68f56",
+   "title": "WINTERING",
+   "venue": "Fountain Street Gallery",
+   "address": "online",
+   "from": {
+    "geo_lat": 42.3438136,
+    "geo_lng": -71.0637295
+   },
+   "action": "clear"
+  },
+  {
+   "id": "75898e50-b022-4f7b-a962-00c8f657e46c",
+   "title": "Giving Life Exhibition",
+   "venue": "Dib Bangkok",
+   "address": "111 Soi Sukhumvit 40, Phra Khanong, Khlong Toei, Bangkok 10110 Thailand",
+   "from": {
+    "geo_lat": 13.7129126,
+    "geo_lng": 100.5797653
+   },
+   "action": "same"
+  },
+  {
+   "id": "208aeb8f-e9b4-4e1f-b134-b50ee583ec6b",
+   "title": "Lausanne & Geneva – Reflecting_stream",
+   "venue": "Fabienne Levy",
+   "address": "Avenue d'Ouchy 70 1006 Lausanne Switzerland",
+   "from": {
+    "geo_lat": 47.3686006,
+    "geo_lng": 8.547197
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 46.5075945,
+    "geo_lng": 6.6271768
+   },
+   "km": 174.4,
+   "found": "70, Avenue d'Ouchy, Lausanne, District de Lausanne, Vaud, 1006, Schweiz / Suisse / Svizzera / Svizra"
+  },
+  {
+   "id": "90b35efb-b25a-4370-8fbb-fc279652db2e",
+   "title": "The Lost Collection",
+   "venue": "Asher Grey Gallery",
+   "address": "621 Palms Blvd., Venice, CA 90291",
+   "from": {
+    "geo_lat": 33.9910922,
+    "geo_lng": -118.4632874
+   },
+   "action": "same"
+  },
+  {
+   "id": "5f45d325-61ad-4a48-a918-9b1801be5c87",
+   "title": "Christiane Blattmann The Upright",
+   "venue": "Damien and the Love Guru",
+   "address": "Rue de Tamines 19, 1060 Saint-Gilles, Brussels, Belgium",
+   "from": {
+    "geo_lat": 47.373391,
+    "geo_lng": 8.5143582
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 50.8261526,
+    "geo_lng": 4.3476776
+   },
+   "km": 489.1,
+   "found": "19, Rue de Tamines - Taminesstraat, Ma Campagne, Saint-Gilles - Sint-Gillis, Brussel-Hoofdstad - Bruxelles-Capitale, Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest, 1060, België / Belgique / Belgien"
+  },
+  {
+   "id": "37dc4ea4-b647-4260-94be-05cd9ef6d4b3",
+   "title": "Matthias Bitzer",
+   "venue": "Francesca Minini",
+   "address": "Via Privata Massimiano, 25 20134 Milan, Italy",
+   "from": {
+    "geo_lat": 45.4641943,
+    "geo_lng": 9.1896346
+   },
+   "action": "same"
+  },
+  {
+   "id": "657c4637-b3e9-4459-b6d9-b555e8ec1ff4",
+   "title": "SUBJECT MATTER",
+   "venue": "DTR Modern Galleries",
+   "address": "167 Newbury Street Boston, MA 02116",
+   "from": {
+    "geo_lat": 42.3507845,
+    "geo_lng": -71.0789564
+   },
+   "action": "same"
+  },
+  {
+   "id": "5b7065f3-5e2f-4d9c-a375-443411c0518a",
+   "title": "Sigrid Sandström: Occlusions",
+   "venue": "Anat Ebgi",
+   "address": "6150 Wilshire Blvd, Suite 5, Los Angeles, CA 90048, USA",
+   "from": {
+    "geo_lat": 34.0634284,
+    "geo_lng": -118.3682489
+   },
+   "action": "same"
+  },
+  {
+   "id": "568fa8e5-710b-4edc-b44d-7c7a7fc831e1",
+   "title": "L I T T L E   W O N D E R S B e l l e   L e e   &   J e n n a   B a e",
+   "venue": "CXU Gallery",
+   "address": "1304 W. Commonwealth ave. Fullerton, CA, 92833.",
+   "from": {
+    "geo_lat": 33.869995,
+    "geo_lng": -117.9455116
+   },
+   "action": "same"
+  },
+  {
+   "id": "84abf5ab-b958-47a5-916f-ba1d80cfd631",
+   "title": "Oscar Murillo: Unfinished thinking: Paintings and Social Maps",
+   "venue": "David Zwirner",
+   "address": "108 Rue Vieille du Temple 75003 Paris",
+   "from": {
+    "geo_lat": 22.2830647,
+    "geo_lng": 114.155157
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 48.8609639,
+    "geo_lng": 2.362808
+   },
+   "km": 9627.8,
+   "found": "108, Rue Vieille du Temple, Quartier des Archives, Paris 3e Arrondissement, Paris, Île-de-France, France métropolitaine, 75003, France"
+  },
+  {
+   "id": "438559c6-25d5-484a-98c1-11211249f9ae",
+   "title": "No Plan at All: Prints from BORCH Editions",
+   "venue": "David Zwirner",
+   "address": "24 Grafton Street London W1S 4EZ",
+   "from": {
+    "geo_lat": 22.2830647,
+    "geo_lng": 114.155157
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 51.5094435,
+    "geo_lng": -0.1429652
+   },
+   "km": 9626.2,
+   "found": "David Zwirner, 24, Grafton Street, St. James's, East Marylebone, Mayfair, City of Westminster, Greater London, England, W1S 4EZ, United Kingdom"
+  },
+  {
+   "id": "b88663a1-a0a5-4456-a916-7037ea409a4f",
+   "title": "Jem Perucchini: Sospiro",
+   "venue": "David Zwirner",
+   "address": "52 Walker Street New York, New York 10013",
+   "from": {
+    "geo_lat": 22.2830647,
+    "geo_lng": 114.155157
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 22.2846182,
+    "geo_lng": 114.2122259
+   },
+   "km": 5.9,
+   "found": "52, Walker Street, Civic Center, Manhattan Community Board 1, Manhattan, New York County, New York, 10013, United States"
+  },
+  {
+   "id": "f105897f-99e6-45eb-b74f-8420332f9be1",
+   "title": "Frank Walter: The World Through",
+   "venue": "David Zwirner",
+   "address": "616 N Western Avenue Los Angeles, CA 90004",
+   "from": {
+    "geo_lat": 22.2830647,
+    "geo_lng": 114.155157
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 34.0819822,
+    "geo_lng": -118.3090388
+   },
+   "km": 11646.6,
+   "found": "616, North Western Avenue, Hollywood, Los Angeles, Los Angeles County, California, 90004, United States"
+  },
+  {
+   "id": "8a64741d-da90-4e1b-9d38-b191ccaa6162",
+   "title": "Felix Gonzalez-Torres",
+   "venue": "David Zwirner",
+   "address": "24 Grafton Street London W1S 4EZ",
+   "from": {
+    "geo_lat": 22.2830647,
+    "geo_lng": 114.155157
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 51.5094435,
+    "geo_lng": -0.1429652
+   },
+   "km": 9626.2,
+   "found": "David Zwirner, 24, Grafton Street, St. James's, East Marylebone, Mayfair, City of Westminster, Greater London, England, W1S 4EZ, United Kingdom"
+  },
+  {
+   "id": "6f03d0e4-f31c-4cf3-805f-f24403c197d2",
+   "title": "Thomas Ruff: In Series, 1979–2024",
+   "venue": "David Zwirner",
+   "address": "606 N Western Avenue Los Angeles, CA 90004",
+   "from": {
+    "geo_lat": 22.2830647,
+    "geo_lng": 114.155157
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 34.0818627,
+    "geo_lng": -118.3090383
+   },
+   "km": 11646.6,
+   "found": "606, North Western Avenue, Hollywood, Los Angeles, Los Angeles County, California, 90004, United States"
+  },
+  {
+   "id": "98f82c80-b2bd-4103-8643-f63cb1d18b7f",
+   "title": "Rose Wylie: Napoleon and Wild Flowers",
+   "venue": "David Zwirner",
+   "address": "5–6/F, H Queen’s, 80 Queen’s Road Central Hong Kong",
+   "from": {
+    "geo_lat": 22.2830647,
+    "geo_lng": 114.155157
+   },
+   "action": "same"
+  },
+  {
+   "id": "d9fdcdc3-2b9d-4575-be2f-582679d09e18",
+   "title": "James Welling: Light Sources",
+   "venue": "David Zwirner",
+   "address": "52 Walker Street New York, New York 10013",
+   "from": {
+    "geo_lat": 22.2830647,
+    "geo_lng": 114.155157
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 22.2846182,
+    "geo_lng": 114.2122259
+   },
+   "km": 5.9,
+   "found": "52, Walker Street, Civic Center, Manhattan Community Board 1, Manhattan, New York County, New York, 10013, United States"
+  },
+  {
+   "id": "91bb3d3b-41d8-4c80-8fd2-c2c8857ad890",
+   "title": "On Kawara: Todays",
+   "venue": "David Zwirner",
+   "address": "537 West 20th Street New York, New York 10011",
+   "from": {
+    "geo_lat": 22.2830647,
+    "geo_lng": 114.155157
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 22.2846182,
+    "geo_lng": 114.2122259
+   },
+   "km": 5.9,
+   "found": "David Zwirner Gallery, 537, West 20th Street, Chelsea District, Manhattan Community Board 4, Manhattan, New York County, New York, 10011, United States"
+  },
+  {
+   "id": "be7aa1a5-c539-4505-8cc9-278500d62334",
+   "title": "René Daniëls",
+   "venue": "David Zwirner",
+   "address": "533 West 19th Street New York, New York 10011",
+   "from": {
+    "geo_lat": 22.2830647,
+    "geo_lng": 114.155157
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 22.2846182,
+    "geo_lng": 114.2122259
+   },
+   "km": 5.9,
+   "found": "533, West 19th Street, Chelsea District, Manhattan Community Board 4, Manhattan, New York County, New York, 10011, United States"
+  },
+  {
+   "id": "67c0fedb-8c08-4731-9dba-32849895c0c2",
+   "title": "Lucas Arruda: Eclipse",
+   "venue": "David Zwirner",
+   "address": "606 N Western Avenue Los Angeles, CA 90004",
+   "from": {
+    "geo_lat": 22.2830647,
+    "geo_lng": 114.155157
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 34.0818627,
+    "geo_lng": -118.3090383
+   },
+   "km": 11646.6,
+   "found": "606, North Western Avenue, Hollywood, Los Angeles, Los Angeles County, California, 90004, United States"
+  },
+  {
+   "id": "6b9cd602-7213-47fb-b1ba-c3ff8283bfa6",
+   "title": "Philip-Lorca diCorcia: Hustlers",
+   "venue": "David Zwirner",
+   "address": "616 N Western Avenue Los Angeles, CA 90004",
+   "from": {
+    "geo_lat": 22.2830647,
+    "geo_lng": 114.155157
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 34.0819822,
+    "geo_lng": -118.3090388
+   },
+   "km": 11646.6,
+   "found": "616, North Western Avenue, Hollywood, Los Angeles, Los Angeles County, California, 90004, United States"
+  },
+  {
+   "id": "d2dd6df2-e4ac-4717-b630-b739e9ac8575",
+   "title": "80 YEARS IN MOTION",
+   "venue": "Dawson Cole Fine Art",
+   "address": "Corner of Lincoln & Sixth, Carmel, CA 93921 ",
+   "from": {
+    "geo_lat": 33.5428039,
+    "geo_lng": -117.7823691
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 33.5426975,
+    "geo_lng": -117.785366
+   },
+   "km": 0.3,
+   "found": null
+  },
+  {
+   "id": "4e767371-346f-4a48-9547-33bcb4dc3e5a",
+   "title": "TIMOTHY MULLIGAN: CHROMATIC HORIZONS",
+   "venue": "Dawson Cole Fine Art",
+   "address": "326 Glenneyre Street Laguna Beach, CA 92651",
+   "from": {
+    "geo_lat": 33.5428039,
+    "geo_lng": -117.7823691
+   },
+   "action": "same"
+  },
+  {
+   "id": "0b60f38d-0839-4716-9e5e-49a7765111a3",
+   "title": "Solo Exhibition Sincere Ltd. Chan Ka Kiu",
+   "venue": "DE SARTHE",
+   "address": "2/F, Block A, Vita Tower, 29 Wong Chuk Hang Road, Hong Kong",
+   "from": {
+    "geo_lat": 22.2485413,
+    "geo_lng": 114.1646595
+   },
+   "action": "same"
+  },
+  {
+   "id": "c547d588-baed-4a04-8166-5914e28f67a1",
+   "title": "Eadweard Muybridge and Hiroshi Sugimoto",
+   "venue": "Krakow Witkin Gallery",
+   "address": "10 NEWBURY STREET     BOSTON, MASSACHUSETTS 02116",
+   "from": {
+    "geo_lat": 42.3521967,
+    "geo_lng": -71.0718816
+   },
+   "action": "same"
+  },
+  {
+   "id": "ffc9ccc8-e8a8-4338-994a-ac688efcd6a4",
+   "title": "Geoffrey James | Ancient and Modern: Selected Panoramas",
+   "venue": "Stephen Bulger Gallery",
+   "address": "356 Dundas Street West TORONTO ON M6J 1Y2 CANADA",
+   "from": {
+    "geo_lat": 43.6496209,
+    "geo_lng": -79.4276302
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 43.6542,
+    "geo_lng": -79.39323
+   },
+   "km": 2.8,
+   "found": "356, Dundas Street West, Discovery District, Downtown, Kensington-Chinatown, University—Rosedale, Toronto, Ontario, M5T 1G5, Canada"
+  },
+  {
+   "id": "b51ab26a-a611-480b-8bea-a55d7f598002",
+   "title": "Blazing",
+   "venue": "Nova Contemporary",
+   "address": "86 Si Phraya Road, Bang Rak, Bangkok 10500 Thailand",
+   "from": {
+    "geo_lat": 13.7321738,
+    "geo_lng": 100.5262365
+   },
+   "action": "same"
+  },
+  {
+   "id": "69eb9666-251e-42a3-bc15-dec907417b42",
+   "title": "ALEX COLVILLE Prints and Drawings Directly from the Estate of Alex Colville",
+   "venue": "Mira Godard Gallery",
+   "address": "22 Hazelton Ave, Toronto, ON M5R 2E2",
+   "from": {
+    "geo_lat": 43.6715333,
+    "geo_lng": -79.3934666
+   },
+   "action": "same"
+  },
+  {
+   "id": "42d9a285-cfba-40e4-86a9-9617e5d21b6e",
+   "title": "The Sacred Mountain : A solo exhibition by Jinjoon Lee",
+   "venue": "Gallery VER",
+   "address": "2198/10-11 Soi Narathiwas Ratchanagarindra 22, Chong Nonsi, Yannawa, Bangkok 10120",
+   "from": {
+    "geo_lat": 13.7040618,
+    "geo_lng": 100.537377
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 13.7173522,
+    "geo_lng": 100.5135219
+   },
+   "km": 3,
+   "found": "วัดยานนาวา, ถนนเจริญกรุง, แขวงยานนาวา, เขตสาทร, กรุงเทพมหานคร, 10120, ประเทศไทย"
+  },
+  {
+   "id": "77a9f3cd-db49-4c08-93f0-05943852b67b",
+   "title": "Rose Briccetti: Time Flies Like an Arrow, Fruit Flies Like a Banana (Musa acuminata)",
+   "venue": "Track 16 Gallery",
+   "address": "EAST HOLLYWOOD 706 Heliotrope Dr Los Angeles, CA 90029",
+   "from": {
+    "geo_lat": 34.0354114,
+    "geo_lng": -118.2562788
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "56bb2330-ba89-49af-909f-9fac74eabf34",
+   "title": "Get Noticed",
+   "venue": "The Red Head Gallery",
+   "address": "401 Richmond Street West Ground Floor, Suite 115 Toronto, Canada, M5V 3A8",
+   "from": {
+    "geo_lat": 43.6478841,
+    "geo_lng": -79.3948234
+   },
+   "action": "same"
+  },
+  {
+   "id": "3bffbe2c-85c7-4a28-9ff4-7614abea40a2",
+   "title": "Portal",
+   "venue": "WKM Gallery",
+   "address": "20/F, Coda Designer Centre, 62 Wong Chuk Hang Road",
+   "from": {
+    "geo_lat": 22.2495425,
+    "geo_lng": 114.168891
+   },
+   "action": "same"
+  },
+  {
+   "id": "a458484f-b502-4246-92ab-1a42f427f23a",
+   "title": "GLEN E. FRIEDMAN BOOK SIGNING",
+   "venue": "Subliminal Projects",
+   "address": "1331 Sunset Blvd Los Angeles, CA 90026",
+   "from": {
+    "geo_lat": 34.0722364,
+    "geo_lng": -118.250549
+   },
+   "action": "same"
+  },
+  {
+   "id": "5c5cf9f4-eacc-4246-b9ff-428b116fa109",
+   "title": "Wendy Red Star: False Stars",
+   "venue": "Roberts Projects",
+   "address": "442 South La Brea Avenue Los Angeles, California 90036",
+   "from": {
+    "geo_lat": 34.0663954,
+    "geo_lng": -118.3439192
+   },
+   "action": "same"
+  },
+  {
+   "id": "71a06d74-3a2f-4b67-8e64-07055652b1ca",
+   "title": "Collins Obijiaku: Wherever You Are, Remember Me",
+   "venue": "Roberts Projects",
+   "address": "442 South La Brea Avenue, Los Angeles, CA 90036",
+   "from": {
+    "geo_lat": 34.0663954,
+    "geo_lng": -118.3439192
+   },
+   "action": "same"
+  },
+  {
+   "id": "b9a55d51-c3ee-40cb-bf7b-91c361c06f9c",
+   "title": "Shary Boyle | Night Vision",
+   "venue": "Patel Brown",
+   "address": "21 Wade Ave, #2 Toronto, ON, M6H 1P4",
+   "from": {
+    "geo_lat": 43.6589149,
+    "geo_lng": -79.4439378
+   },
+   "action": "same"
+  },
+  {
+   "id": "e1193040-554c-4801-b810-29894686c681",
+   "title": "Shades of Transparency",
+   "venue": "MKG127",
+   "address": "ARTISTS EXHIBITIONS ART FAIRS NEWS CONTACT STORE MKG127 1445 Dundas St. W Toronto, Ontario, M6J 1Y7",
+   "from": {
+    "geo_lat": 43.6494985,
+    "geo_lng": -79.4301967
+   },
+   "action": "same"
+  },
+  {
+   "id": "441dda5e-fd85-4799-a321-4aecba6dd8df",
+   "title": "Terra, Aqua, Astra",
+   "venue": "MASH Gallery",
+   "address": "812 N. La Cienega Blvd Los Angeles, CA 90069",
+   "from": {
+    "geo_lat": 34.0856076,
+    "geo_lng": -118.3763684
+   },
+   "action": "same"
+  },
+  {
+   "id": "2ea07852-0209-4b87-bf45-3339a7d3ccc3",
+   "title": "Ouattara Watts New Paintings",
+   "venue": "Karma",
+   "address": "549 West 26th Street",
+   "from": {
+    "geo_lat": 34.0910773,
+    "geo_lng": -118.3502917
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 40.7506232,
+    "geo_lng": -74.0046439
+   },
+   "km": null,
+   "found": "549, West 26th Street, Chelsea District, Manhattan Community Board 4, Manhattan, New York County, New York, 10001, United States",
+   "reviewed": "same address as Karma 549 West 26th Street New York"
+  },
+  {
+   "id": "7afc8a6e-1c01-4606-89e0-6c35a953b8aa",
+   "title": "Ann Craven Moons (2009, 2012, 2022), 2026",
+   "venue": "Karma",
+   "address": "7351 Santa Monica Boulevard Los Angeles",
+   "from": {
+    "geo_lat": 34.0910773,
+    "geo_lng": -118.3502917
+   },
+   "action": "same"
+  },
+  {
+   "id": "2f777bda-7aa3-46a9-a72f-d31d9ab90487",
+   "title": "Iran: Memory X Heartbeat",
+   "venue": "ShowUp",
+   "address": "524B Harrison Avenue Boston MA 02118",
+   "from": {
+    "geo_lat": 42.3416395,
+    "geo_lng": -71.0664541
+   },
+   "action": "same"
+  },
+  {
+   "id": "98bfc044-a915-4e2d-a650-e7834959213a",
+   "title": "DANICA PHELPS Reach",
+   "venue": "Luis De Jesus Los Angeles",
+   "address": "1110 Mateo St. Los Angeles, CA 90021",
+   "from": {
+    "geo_lat": 34.0303782,
+    "geo_lng": -118.2321326
+   },
+   "action": "same"
+  },
+  {
+   "id": "8dd9798a-42d9-4c6e-829c-7c9267d228dd",
+   "title": "KIM GARCIA a trace is not a map to you",
+   "venue": "Luis De Jesus Los Angeles",
+   "address": "1110 Mateo St. Los Angeles, CA 90021",
+   "from": {
+    "geo_lat": 34.0303782,
+    "geo_lng": -118.2321326
+   },
+   "action": "same"
+  },
+  {
+   "id": "196d9821-9059-46c1-85d1-121e3bc63b38",
+   "title": "Metamorfosi",
+   "venue": "Galleria Raffaella Cortese",
+   "address": "Via A. Stradella 7-1-4, Milan",
+   "from": {
+    "geo_lat": 45.4782902,
+    "geo_lng": 9.2149939
+   },
+   "action": "same"
+  },
+  {
+   "id": "3a0d07d4-eaa0-4daa-840d-1a4f12797da2",
+   "title": "Franz Wanner",
+   "venue": "Galerie Rosenberg",
+   "address": "Tössweg 29, 8805 Richterswil, Switzerland",
+   "from": {
+    "geo_lat": 47.3546362,
+    "geo_lng": 8.5555327
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 47.2065832,
+    "geo_lng": 8.7011276
+   },
+   "km": 19.8,
+   "found": "27,29, Tössweg, Frohberg, Samstagern, Richterswil, Bezirk Horgen, Zürich, 8805, Schweiz / Suisse / Svizzera / Svizra"
+  },
+  {
+   "id": "ba09087c-7e45-4038-b7e6-98a0e0a03b6f",
+   "title": "HILLARY KANE: FULCRUM",
+   "venue": "Lucy Lacoste Gallery",
+   "address": "25 Main Street, Concord MA, 01742",
+   "from": {
+    "geo_lat": 42.4599444,
+    "geo_lng": -71.3495963
+   },
+   "action": "same"
+  },
+  {
+   "id": "9209f2ed-d7c4-4fde-9e73-b456f34b8779",
+   "title": "LA REALTÀ ATTRAVERSO",
+   "venue": "Prometeo Gallery",
+   "address": "Via Giovanni Ventura, 6 – Via Massimiano, 27 20134 Milano",
+   "from": {
+    "geo_lat": 45.4836199,
+    "geo_lng": 9.2440296
+   },
+   "action": "same"
+  },
+  {
+   "id": "4e51e014-5ccb-4fb9-8729-038f6e6fd308",
+   "title": "(Almost) Every Year: Sixty Years of Printmaking at Gemini G.E.L.",
+   "venue": "Gemini G.E.L.",
+   "address": "8365 Melrose Avenue Los Angeles, California 90069",
+   "from": {
+    "geo_lat": 34.0837369,
+    "geo_lng": -118.371998
+   },
+   "action": "same"
+  },
+  {
+   "id": "0d16da08-a142-46ae-9ccb-31c311934fa5",
+   "title": "Paul Mpagi Sepuya: Sessions and Intervals",
+   "venue": "Galerie Peter Kilchmann",
+   "address": "Rämistrasse 33, 8001 Zurich",
+   "from": {
+    "geo_lat": 47.3864396,
+    "geo_lng": 8.5171926
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 47.3687957,
+    "geo_lng": 8.5474049
+   },
+   "km": 3,
+   "found": "33, Rämistrasse, Hochschulen, Altstadt, Zürich, Bezirk Zürich, Zürich, 8001, Schweiz / Suisse / Svizzera / Svizra"
+  },
+  {
+   "id": "0a91ff1d-01df-4ec4-8195-fb929caa4139",
+   "title": "Ken Nicol Terry's Pipe",
+   "venue": "Olga Korper Gallery",
+   "address": "17 Morrow Avenue Toronto, Canada M6R 2H9",
+   "from": {
+    "geo_lat": 43.6525824,
+    "geo_lng": -79.4468751
+   },
+   "action": "same"
+  },
+  {
+   "id": "dcd6f5f6-63e0-486a-8e7e-9f0ace809ee8",
+   "title": "Troy Brauntuch: Rodeo Sleeping",
+   "venue": "Mai 36 Galerie",
+   "address": "Raemistrasse 37 8001 Zurich",
+   "from": {
+    "geo_lat": 47.3691012,
+    "geo_lng": 8.5476647
+   },
+   "action": "same"
+  },
+  {
+   "id": "ffb809d4-9fa9-45cc-b9ed-b8cda035f995",
+   "title": "Robert Mapplethorpe: Double Take",
+   "venue": "Mai 36 Galerie",
+   "address": "Raemistrasse 37 8001 Zurich",
+   "from": {
+    "geo_lat": 47.3691012,
+    "geo_lng": 8.5476647
+   },
+   "action": "same"
+  },
+  {
+   "id": "4bcf7688-73f5-4323-ab27-22f16ab0b23a",
+   "title": "Ynez Johnston: In Search of the Oracle",
+   "venue": "Louis Stern Fine Arts",
+   "address": "9002 Melrose Avenue West Hollywood, CA 90069",
+   "from": {
+    "geo_lat": 34.0807041,
+    "geo_lng": -118.3878697
+   },
+   "action": "same"
+  },
+  {
+   "id": "d978e4af-f79b-48aa-b69c-a1c3408cf3e3",
+   "title": "Thaddeus Mosley Radial Forms: Early Work 1954–68",
+   "venue": "Karma",
+   "address": "38 White Street, New York",
+   "from": {
+    "geo_lat": 34.0910773,
+    "geo_lng": -118.3502917
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 34.2167566,
+    "geo_lng": -118.3678008
+   },
+   "km": 14.1,
+   "found": "38, White Street, Civic Center, Manhattan Community Board 1, Manhattan, New York County, New York, 10013, United States"
+  },
+  {
+   "id": "7c34ad7a-1956-4c14-8919-aba823a367dd",
+   "title": "Le Grand Bleu",
+   "venue": "Tobias Mueller Modern Art",
+   "address": "Waldmannstrasse 8 8001 Zurich Switzerland",
+   "from": {
+    "geo_lat": 47.3686886,
+    "geo_lng": 8.5466775
+   },
+   "action": "same"
+  },
+  {
+   "id": "7bd55fef-fcf8-4415-87e2-5617195417b1",
+   "title": "Tactile Terrains",
+   "venue": "La Lanta Fine Art",
+   "address": "Unit B, 3rd Floor N22, Art Warehouse 2198/10-11, Narathiwas Rajanakarin Road soi 22 Chong Nonsi, Yannawa Bangkok 10120 Thailand",
+   "from": {
+    "geo_lat": 13.7304469,
+    "geo_lng": 100.5133237
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "0db0836e-3535-4e27-9690-f9ff6930fe40",
+   "title": "The Last Supper",
+   "venue": "Mimmo Scognamiglio Artecontemporanea",
+   "address": "Via Goito, 7 - 20121 Milano - Italy",
+   "from": {
+    "geo_lat": 45.474447,
+    "geo_lng": 9.1893509
+   },
+   "action": "same"
+  },
+  {
+   "id": "edbcc269-1a94-4902-a262-47e11f55f21a",
+   "title": "Chen Yuxing - Liu Xuanzhu",
+   "venue": "Galleria d'arte ArteA di Alessandro Deponti",
+   "address": "Corso XXII Marzo 39",
+   "from": {
+    "geo_lat": 45.4621836,
+    "geo_lng": 9.2099936
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 45.4676129,
+    "geo_lng": 9.2122998
+   },
+   "km": 0.6,
+   "found": "Corso Indipendenza, XXII Marzo, Municipio 4, Milano, Rodano, Milano, Lombardia, 20129, Italia",
+   "reviewed": "checked by hand 2026-12-19"
+  },
+  {
+   "id": "054f60a1-6ba9-45dd-b1e1-ba609beee383",
+   "title": "Sim Chan Solo Exhibition: “A Fleeting Moment”",
+   "venue": "SC Gallery",
+   "address": "1902, Sungib Industrial Centre, 53 Wong Chuk Hang Rd, Wong Chuk Hang",
+   "from": {
+    "geo_lat": 22.2496346,
+    "geo_lng": 114.1679253
+   },
+   "action": "same"
+  },
+  {
+   "id": "9d94b0e6-ab20-4a36-ac9d-5509fd1c7e34",
+   "title": "Circles and Squares",
+   "venue": "MASSIMODECARLO (Milan)",
+   "address": "viale Lombardia, 17, I-20131 Milano",
+   "from": {
+    "geo_lat": 45.5474422,
+    "geo_lng": 9.1902693
+   },
+   "action": "same"
+  },
+  {
+   "id": "91384c91-28b4-4dfc-a5b6-f0c568471225",
+   "title": "Lucia Farrow",
+   "venue": "Make Room",
+   "address": "6361 Waring Ave, Los Angeles, CA 90038",
+   "from": {
+    "geo_lat": 34.0853726,
+    "geo_lng": -118.3334447
+   },
+   "action": "same"
+  },
+  {
+   "id": "cddf2c6c-4625-4994-90e8-4a203c949967",
+   "title": "Anouk Tschanz: Imago",
+   "venue": "Galerie Tschudi",
+   "address": "Rämistrasse 5 8001 Zurich · Switzerland",
+   "from": {
+    "geo_lat": 47.3678933,
+    "geo_lng": 8.5457287
+   },
+   "action": "same"
+  },
+  {
+   "id": "0223ecfb-77d6-4de9-9c79-04316b6ebe70",
+   "title": "The Power of Love",
+   "venue": "Lucie Chang Fine Arts",
+   "address": "Unit C, 12/F , Gee Chang Hong Centre, 65 Wong Chuk Hang Road, Wong Chuk Hang, Hong Kong",
+   "from": {
+    "geo_lat": 22.2503274,
+    "geo_lng": 114.1692163
+   },
+   "action": "same"
+  },
+  {
+   "id": "b90025bb-6efe-494f-a610-018f5f1bd19d",
+   "title": "Cartoon Planet",
+   "venue": "Towards Gallery",
+   "address": "163 Sterling Road, Unit 144 Toronto, Canada",
+   "from": {
+    "geo_lat": 43.6544581,
+    "geo_lng": -79.4443233
+   },
+   "action": "same"
+  },
+  {
+   "id": "c469e202-edea-4767-b5b4-1eb98a476879",
+   "title": "A Gaze That Wanders: From the Table to the Horizon",
+   "venue": "Soluna Fine Art",
+   "address": "G/F, 52 Sai Street, Sheung Wan, Hong Kong",
+   "from": {
+    "geo_lat": 22.2846578,
+    "geo_lng": 114.1485796
+   },
+   "action": "same"
+  },
+  {
+   "id": "bc1fcac2-ae66-4b39-99b3-48b6dbf240b5",
+   "title": "Rouzbeh Akhbari: Of Wool and Diesel",
+   "venue": "Mercer Union",
+   "address": "1286 Bloor Street West Toronto ON M6H 1N9, Canada",
+   "from": {
+    "geo_lat": 43.6585593,
+    "geo_lng": -79.4417763
+   },
+   "action": "same"
+  },
+  {
+   "id": "62c050b2-4c66-4d5a-b9fc-84e6fac44328",
+   "title": "Holiday \"Smalls\"",
+   "venue": "Gallery NAGA",
+   "address": "67 Newbury Street Boston, MA 02116",
+   "from": {
+    "geo_lat": 42.3521713,
+    "geo_lng": -71.0739726
+   },
+   "action": "same"
+  },
+  {
+   "id": "e9b99457-d06c-482e-a98f-e97cd014153e",
+   "title": "Joseph McNamara: Matters of Fact",
+   "venue": "Gallery NAGA",
+   "address": "67 Newbury Street Boston, MA 02116",
+   "from": {
+    "geo_lat": 42.3521713,
+    "geo_lng": -71.0739726
+   },
+   "action": "same"
+  },
+  {
+   "id": "bbf842f4-92ca-4e01-8c71-83d47819df7d",
+   "title": "Beyond Visible Reality",
+   "venue": "Galerie Peter Kilchmann",
+   "address": "Zahnradstrasse 21, 8005 Zurich",
+   "from": {
+    "geo_lat": 47.3864396,
+    "geo_lng": 8.5171926
+   },
+   "action": "same"
+  },
+  {
+   "id": "8b4d63aa-ab29-4a01-bc92-ef3f3a623e57",
+   "title": "Walter Grab (1927 - 1989)",
+   "venue": "Galerie Peter Kilchmann",
+   "address": "Zahnradstrasse 21, 8005 Zurich",
+   "from": {
+    "geo_lat": 47.3864396,
+    "geo_lng": 8.5171926
+   },
+   "action": "same"
+  },
+  {
+   "id": "c05bb108-174b-40ed-b628-d0711d724114",
+   "title": "Jessica Frances Grégoire Lancaster: Morceaux/Fragments",
+   "venue": "United Contemporary",
+   "address": "129 Tecumseth Street, Toronto, ON M6J 2H2 Canada",
+   "from": {
+    "geo_lat": 43.6453388,
+    "geo_lng": -79.4059623
+   },
+   "action": "same"
+  },
+  {
+   "id": "6969ae30-c65c-4938-97e7-20fd4ad78d2a",
+   "title": "Dan Climan: Leaning In",
+   "venue": "United Contemporary",
+   "address": "129 Tecumseth Street, Toronto, ON M6J 2H2 Canada",
+   "from": {
+    "geo_lat": 43.6453388,
+    "geo_lng": -79.4059623
+   },
+   "action": "same"
+  },
+  {
+   "id": "a7b2e3aa-f8eb-42d8-b820-4eafad38e8d0",
+   "title": "XX",
+   "venue": "Track 16 Gallery",
+   "address": "Track16DTLA 1206MapleAve Suite100 LosAngeles 90015",
+   "from": {
+    "geo_lat": 34.0354114,
+    "geo_lng": -118.2562788
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "7f1a81ca-549c-4e68-8f3c-b5398725511e",
+   "title": "Aya Iwata: Traces of Quiet Hands, Solo Exhibition",
+   "venue": "Mobilia Gallery",
+   "address": "Mobilia Gallery 348 Huron Ave. Cambridge, Ma 02138",
+   "from": {
+    "geo_lat": 42.381174,
+    "geo_lng": -71.137959
+   },
+   "action": "same"
+  },
+  {
+   "id": "7aeff7d2-d25c-4c41-a007-26bab0c7c589",
+   "title": "2026 Holiday Show",
+   "venue": "Greenhut Galleries",
+   "address": "71 COVE ST, PORTLAND, ME",
+   "from": {
+    "geo_lat": 43.6686572,
+    "geo_lng": -70.2565735
+   },
+   "action": "same"
+  },
+  {
+   "id": "19dc2396-59f1-4272-9a62-e0a0421f56d2",
+   "title": "Smiling back at You",
+   "venue": "Galerie Mark Müller",
+   "address": "Hafnerstrasse 44 CH – 8005 Zürich",
+   "from": {
+    "geo_lat": 47.381653,
+    "geo_lng": 8.536438
+   },
+   "action": "same"
+  },
+  {
+   "id": "44affe58-59e0-4b57-bb31-1d6ef45b685a",
+   "title": "Isabelle Young - Athens of the South",
+   "venue": "Galerie Fabian Lang",
+   "address": "OBERE ZÄUNE 12 8001 ZÜRICH SWITZERLAND",
+   "from": {
+    "geo_lat": 47.371136,
+    "geo_lng": 8.5458472
+   },
+   "action": "same"
+  },
+  {
+   "id": "c6666186-6440-4f73-a27a-575dd3bb0985",
+   "title": "The Seven Beggars: By Way of Possibility",
+   "venue": "ShowUp",
+   "address": "524B Harrison Avenue Boston MA 02118",
+   "from": {
+    "geo_lat": 42.3416395,
+    "geo_lng": -71.0664541
+   },
+   "action": "same"
+  },
+  {
+   "id": "e59f3397-ae4b-4790-88dc-1def3221bc0e",
+   "title": "Who owns desire?",
+   "venue": "Galerie Romero Paprocki",
+   "address": "8 rue Saint-Claude Paris, 75003",
+   "from": {
+    "geo_lat": 45.4779836,
+    "geo_lng": 9.2025482
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 45.4641943,
+    "geo_lng": 9.1896346
+   },
+   "km": 1.8,
+   "found": "Alain Maître Barbier, 8, Rue Saint-Claude, Quartier des Archives, Paris 3e Arrondissement, Paris, Île-de-France, France métropolitaine, 75003, France"
+  },
+  {
+   "id": "de8a9703-c2e9-477f-b1d7-09e8837b6e02",
+   "title": "Red & White & Black & Gold",
+   "venue": "MKG127",
+   "address": "MKG127 1445 Dundas St. W Toronto, Ontario, M6J 1Y7",
+   "from": {
+    "geo_lat": 43.6494985,
+    "geo_lng": -79.4301967
+   },
+   "action": "same"
+  },
+  {
+   "id": "c6e735af-e459-4a5a-85de-14857b4c2278",
+   "title": "Sihan Guo & Yein Lee: Blooming Reverie, Moonlight Dreams",
+   "venue": "Podium Gallery",
+   "address": "Unit 9D, E Tat Factory Building, 4 Heung Yip Road, Wong Chuk Hang",
+   "from": {
+    "geo_lat": 22.2487731,
+    "geo_lng": 114.1684237
+   },
+   "action": "same"
+  },
+  {
+   "id": "deffcb83-d50a-4050-8106-31720c51358c",
+   "title": "Jannis Kounellis, Richard Long, Mario Merz",
+   "venue": "Galleria Christian Stein",
+   "address": "Metro M3 - cambio a | change at Duomo - M1 San Babila",
+   "from": {
+    "geo_lat": 45.467112,
+    "geo_lng": 9.2012094
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "a93fa438-d621-4465-b508-b7aef53e9c92",
+   "title": "DUMBSHOW: The Sublime Theater of David Henning Larson",
+   "venue": "Moss Galleries",
+   "address": "100 Fore Street, Suite B, Portland, Maine",
+   "from": {
+    "geo_lat": 43.7242966,
+    "geo_lng": -70.229912
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 43.6614853,
+    "geo_lng": -70.2467252
+   },
+   "km": 7.1,
+   "found": "100, Fore Street, India Street, East End, Portland, Cumberland County, Maine, 04101, United States"
+  },
+  {
+   "id": "58aaee64-f813-4f96-a2c8-cb0ce47c181c",
+   "title": "HEArtifact",
+   "venue": "The Catalyst",
+   "address": "No.218 Hollywood Road, Sheung Wan, HK",
+   "from": {
+    "geo_lat": 22.2849978,
+    "geo_lng": 114.1491071
+   },
+   "action": "same"
+  },
+  {
+   "id": "f5df7081-b131-4081-936e-4df5164afffa",
+   "title": "Capogrossi Immagini di una storia 1952/1972",
+   "venue": "Studio Gariboldi",
+   "address": "Corso Monforte 23",
+   "from": {
+    "geo_lat": 45.467112,
+    "geo_lng": 9.2012094
+   },
+   "action": "same"
+  },
+  {
+   "id": "0ff68c16-fe13-4a00-9e79-9ce55aaaafab",
+   "title": "Gold",
+   "venue": "Rossi & Rossi",
+   "address": "11F, M Place 54 Wong Chuk Hang Road Wong Chuk Hang",
+   "from": {
+    "geo_lat": 22.2492391,
+    "geo_lng": 114.1682137
+   },
+   "action": "same"
+  },
+  {
+   "id": "6df3a060-fa01-4a00-b73f-9182aa0a9f94",
+   "title": "Greenhut Artists Group Exhibition",
+   "venue": "Greenhut Galleries",
+   "address": "71 COVE ST, PORTLAND, ME",
+   "from": {
+    "geo_lat": 43.6686572,
+    "geo_lng": -70.2565735
+   },
+   "action": "same"
+  },
+  {
+   "id": "728468cd-9a9f-45b0-8954-79390e9c2fc3",
+   "title": "Rolf Winnewisser",
+   "venue": "Galerie Rosenberg",
+   "address": "Limmatstrasse 214, 8005 ZÜRICH",
+   "from": {
+    "geo_lat": 47.3546362,
+    "geo_lng": 8.5555327
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 47.3876777,
+    "geo_lng": 8.5277413
+   },
+   "km": 4.2,
+   "found": "214, Limmatstrasse, Gewerbeschule, Industriequartier, Zürich, Bezirk Zürich, Zürich, 8005, Schweiz / Suisse / Svizzera / Svizra"
+  },
+  {
+   "id": "e9c0332f-e0ed-40da-99f1-d39c4b2fc110",
+   "title": "Current Exhibition Unbound: A Narrative of Mineral Painting",
+   "venue": "Sun Museum",
+   "address": "G/F & 1/F, Artisan House, 1 Sai Yuen Lane, Sai Ying Pun, Hong Kong",
+   "from": {
+    "geo_lat": 22.2874166,
+    "geo_lng": 114.1418548
+   },
+   "action": "same"
+  },
+  {
+   "id": "1c8897ba-4af0-4510-aba3-ca3432eab616",
+   "title": "Artefacts of Unravelling",
+   "venue": "CHAT Centre for Heritage, Arts and Textile",
+   "address": "CHAT/MILL6 Foundation The Mills, 45 Pak Tin Par Street Tsuen Wan, N.T., Hong Kong",
+   "from": {
+    "geo_lat": 22.3736983,
+    "geo_lng": 114.1177312
+   },
+   "action": "same"
+  },
+  {
+   "id": "45e7b095-9049-4a12-a81f-7fbd5d4bd7d1",
+   "title": "Now That I’ve Met You",
+   "venue": "Laconia Gallery",
+   "address": "433 HARRISON AVENUE | BOSTON, MA 02118",
+   "from": {
+    "geo_lat": 42.343188,
+    "geo_lng": -71.0645974
+   },
+   "action": "same"
+  },
+  {
+   "id": "718a8f51-3270-4c48-b738-f0e97b99533c",
+   "title": "CROWDS!",
+   "venue": "Laconia Gallery",
+   "address": "433 HARRISON AVENUE | BOSTON, MA 02118",
+   "from": {
+    "geo_lat": 42.343188,
+    "geo_lng": -71.0645974
+   },
+   "action": "same"
+  },
+  {
+   "id": "df5d5d75-a2de-4564-8a57-648c7f37db35",
+   "title": "One Wall, One Work: Lawrence Weiner",
+   "venue": "Krakow Witkin Gallery",
+   "address": "10 NEWBURY STREET     BOSTON, MASSACHUSETTS 02116",
+   "from": {
+    "geo_lat": 42.3521967,
+    "geo_lng": -71.0718816
+   },
+   "action": "same"
+  },
+  {
+   "id": "e5b061f2-cca2-43de-a952-d69f4312d8bc",
+   "title": "Victoria Burge, Vija Celmins, Robert Ryman: Place",
+   "venue": "Krakow Witkin Gallery",
+   "address": "10 NEWBURY STREET BOSTON, MASSACHUSETTS 02116",
+   "from": {
+    "geo_lat": 42.3521967,
+    "geo_lng": -71.0718816
+   },
+   "action": "same"
+  },
+  {
+   "id": "fa1696c6-1b64-4c68-a674-1e7e5dc878fe",
+   "title": "Brice Marden: 1973–1993",
+   "venue": "Krakow Witkin Gallery",
+   "address": "10 Newbury Street",
+   "from": {
+    "geo_lat": 42.3521967,
+    "geo_lng": -71.0718816
+   },
+   "action": "same"
+  },
+  {
+   "id": "ecba44a0-2109-4d3f-ba49-05f733a6be9c",
+   "title": "Peter Vanderwarker: Etched Earth",
+   "venue": "Gallery NAGA",
+   "address": "67 Newbury Street Boston, MA 02116",
+   "from": {
+    "geo_lat": 42.3521713,
+    "geo_lng": -71.0739726
+   },
+   "action": "same"
+  },
+  {
+   "id": "46bcb1a7-8362-48f0-99d3-c166994c2426",
+   "title": "Joseph Barbieri: Fowls Awry and Some Maine Landscapes",
+   "venue": "Gallery NAGA",
+   "address": "67 Newbury Street Boston, MA 02116",
+   "from": {
+    "geo_lat": 42.3521713,
+    "geo_lng": -71.0739726
+   },
+   "action": "same"
+  },
+  {
+   "id": "478ee93d-97fc-4dd5-8bb5-a252bfa58b64",
+   "title": "TBA",
+   "venue": "Moss Galleries",
+   "address": "251 Route One, Falmouth, Maine",
+   "from": {
+    "geo_lat": 43.7242966,
+    "geo_lng": -70.229912
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 43.707359,
+    "geo_lng": -70.2366396
+   },
+   "km": 2,
+   "found": "Old Route One Road, Falmouth, Cumberland County, Maine, 04105, United States"
+  },
+  {
+   "id": "7fa60cb6-3d6c-440f-bdd1-f7a7d3e7205e",
+   "title": "Walking Through Life | Yu Hong",
+   "venue": "Koffler Gallery",
+   "address": "180 Shaw St., #104 Toronto, ON M6J 2W5",
+   "from": {
+    "geo_lat": 43.6469097,
+    "geo_lng": -79.4175503
+   },
+   "action": "same"
+  },
+  {
+   "id": "4cea6f85-0a63-43b6-835b-e7b3583626ce",
+   "title": "A Story You Now Hold: Narratives From Gaza",
+   "venue": "ShowUp",
+   "address": "524B Harrison Ave",
+   "from": {
+    "geo_lat": 42.3416395,
+    "geo_lng": -71.0664541
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 42.3350907,
+    "geo_lng": -71.0749666
+   },
+   "km": 1,
+   "found": "Harrison Avenue, Scranton, Lackawanna County, Pennsylvania, 18510, United States",
+   "reviewed": "checked by hand 2026-12-19"
+  },
+  {
+   "id": "34683b87-0454-4626-b532-31e8cae65838",
+   "title": "Between Garden and Sky",
+   "venue": "ShowUp",
+   "address": "524B Harrison Avenue Boston MA 02118",
+   "from": {
+    "geo_lat": 42.3416395,
+    "geo_lng": -71.0664541
+   },
+   "action": "same"
+  },
+  {
+   "id": "3fe40ce7-b826-4fc0-98c4-414cb92d794c",
+   "title": "Walter Dahn: Let’s Get Married, Let’s Get Lost",
+   "venue": "Spruth Magers",
+   "address": "5900 Wilshire Boulevard Los Angeles, CA 90036",
+   "from": {
+    "geo_lat": 34.0621185,
+    "geo_lng": -118.3586189
+   },
+   "action": "same"
+  },
+  {
+   "id": "fd8dc0ed-5a49-4343-a734-633ae701968f",
+   "title": "The Real Heroes by Clint Strydom",
+   "venue": "The Melrose Gallery",
+   "address": "10 The High Street, Melrose Arch , Johannesburg South Africa",
+   "from": {
+    "geo_lat": 34.0536909,
+    "geo_lng": -118.242766
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": -26.1323903,
+    "geo_lng": 28.0674344
+   },
+   "km": 16673,
+   "found": "Bain & Company, 10, The High Street, Birnam Park, Johannesburg Ward 74, Johannesburg, City of Johannesburg Metropolitan Municipality, Gauteng, 2076, South Africa"
+  },
+  {
+   "id": "5c8a65c7-fd42-47e7-a460-73d6803ed295",
+   "title": "Her Mark | Dr Esther Mahlangu at Ninety-One",
+   "venue": "The Melrose Gallery",
+   "address": "10 The High Street, Melrose Arch , Johannesburg South Africa",
+   "from": {
+    "geo_lat": 34.0536909,
+    "geo_lng": -118.242766
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": -26.1323903,
+    "geo_lng": 28.0674344
+   },
+   "km": 16673,
+   "found": "Bain & Company, 10, The High Street, Birnam Park, Johannesburg Ward 74, Johannesburg, City of Johannesburg Metropolitan Municipality, Gauteng, 2076, South Africa"
+  },
+  {
+   "id": "fa569b50-23e4-4758-b294-373bc6739325",
+   "title": "Antoine Roegiers D’UN MONDE À L’AUTRE",
+   "venue": "Wilde | Zürich",
+   "address": "Boulevard Georges-Favon 19 CH — 1204 Genève + 41 22 310 00 13",
+   "from": {
+    "geo_lat": 47.3685983,
+    "geo_lng": 8.5467069
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "b7648302-c7b8-4da5-90aa-26b71eb9e967",
+   "title": "\"Miami Heat\" - A Group Exhibition",
+   "venue": "Sabbatikal",
+   "address": "Sabbatikal | 1224 25th Street, Unit B, Santa Monica, CA, 90404",
+   "from": {
+    "geo_lat": 34.0345887,
+    "geo_lng": -118.4774903
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 34.0287523,
+    "geo_lng": -118.4750767
+   },
+   "km": 0.7,
+   "found": "90404, Santa Monica, Los Angeles County, California, United States"
+  },
+  {
+   "id": "16bcb629-ba42-4c19-9676-401c46826e68",
+   "title": "LA | Peter Stephens",
+   "venue": "Nuart Gallery",
+   "address": "Bergamot Station 2525 Michigan Avenue #B4 Santa Monica, CA 90404",
+   "from": {
+    "geo_lat": 34.0283044,
+    "geo_lng": -118.4676682
+   },
+   "action": "same"
+  },
+  {
+   "id": "62b0c97a-695e-41d3-8298-021dbfcbaca1",
+   "title": "JASPER JOHNS Recent Drawings",
+   "venue": "Matthew Marks Gallery",
+   "address": "526 West 22nd Street New York",
+   "from": {
+    "geo_lat": 34.0904323,
+    "geo_lng": -118.3604258
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 40.7474526,
+    "geo_lng": -74.0059397
+   },
+   "km": 3943.6,
+   "found": "Matthew Marks Gallery, 526, West 22nd Street, Chelsea District, Manhattan Community Board 4, Manhattan, New York County, New York, 10011, United States",
+   "reviewed": "checked by hand 2026-12-19"
+  },
+  {
+   "id": "55b47099-b15a-4a22-a624-ac878eb14dca",
+   "title": "101 DRAWINGS",
+   "venue": "Matthew Marks Gallery",
+   "address": "523 West 24th Street New York",
+   "from": {
+    "geo_lat": 34.0904323,
+    "geo_lng": -118.3604258
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 40.7489603,
+    "geo_lng": -74.0048233
+   },
+   "km": 3943.7,
+   "found": "Matthew Marks Gallery, 523, West 24th Street, Chelsea District, Manhattan Community Board 4, Manhattan, New York County, New York, 10011, United States",
+   "reviewed": "checked by hand 2026-12-19"
+  },
+  {
+   "id": "2519cc6d-43c8-48e8-9bde-aa7a149c4443",
+   "title": "WADE GUYTON Sculpture",
+   "venue": "Matthew Marks Gallery",
+   "address": "522 West 22nd Street New York",
+   "from": {
+    "geo_lat": 34.0904323,
+    "geo_lng": -118.3604258
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 40.7474028,
+    "geo_lng": -74.0058325
+   },
+   "km": 3943.6,
+   "found": "Matthew Marks Gallery, 522, West 22nd Street, Chelsea District, Manhattan Community Board 4, Manhattan, New York County, New York, 10011, United States",
+   "reviewed": "checked by hand 2026-12-19"
+  },
+  {
+   "id": "dd528d03-47f9-4b83-a4e6-85c597ce6148",
+   "title": "Da occidente a oriente",
+   "venue": "Poleschi Fine Art",
+   "address": "Poleschi Fine Art Via Sant'Agnese 18 - 20123 Milano",
+   "from": {
+    "geo_lat": 45.4644885,
+    "geo_lng": 9.176065
+   },
+   "action": "same"
+  },
+  {
+   "id": "a940ff3f-8c3a-4ac8-ac8b-9f50e3c4aa60",
+   "title": "HER TRAIL WAS CRIMSON",
+   "venue": "Matthew Marks Gallery",
+   "address": "1062 North Orange Grove 7818 Santa Monica Boulevard Los Angeles",
+   "from": {
+    "geo_lat": 34.0904323,
+    "geo_lng": -118.3604258
+   },
+   "action": "same"
+  },
+  {
+   "id": "bfa1d613-2652-4b34-ab35-9f383b4b4577",
+   "title": "Maine the Painted State",
+   "venue": "Greenhut Galleries",
+   "address": "71 COVE ST, PORTLAND, ME",
+   "from": {
+    "geo_lat": 43.6686572,
+    "geo_lng": -70.2565735
+   },
+   "action": "same"
+  },
+  {
+   "id": "cabc4cc8-86f0-448e-a7d2-be5e08c171eb",
+   "title": "2026 Holiday Winter Exhibition",
+   "venue": "Bayview Gallery",
+   "address": "58 Maine Street, Brunswick, Maine 04011",
+   "from": {
+    "geo_lat": 43.9174534,
+    "geo_lng": -69.9666904
+   },
+   "action": "same"
+  },
+  {
+   "id": "4728dbb9-4581-432a-a5db-0a029c165178",
+   "title": "The Art of Giving",
+   "venue": "Sahar K. Boluki Fine Art Gallery",
+   "address": "160 Davenport Rd Toronto, ON M5R 1J1",
+   "from": {
+    "geo_lat": 43.6753549,
+    "geo_lng": -79.3945298
+   },
+   "action": "same"
+  },
+  {
+   "id": "2ccacc47-2035-4d7b-b8f5-ae7bc6fbfa11",
+   "title": "Jaclyn Janis, Diana Roper McDowell, and Kim Case",
+   "venue": "Portland Art Gallery",
+   "address": "154 Middle Street",
+   "from": {
+    "geo_lat": 43.6581272,
+    "geo_lng": -70.2540967
+   },
+   "action": "same"
+  },
+  {
+   "id": "a8ffac5b-ea85-446c-b3ae-6474e03aaa20",
+   "title": "Brilliance Winter Group Exhibition",
+   "venue": "Portland Art Gallery",
+   "address": "154 Middle Street Portland, Maine 04101",
+   "from": {
+    "geo_lat": 43.6581272,
+    "geo_lng": -70.2540967
+   },
+   "action": "same"
+  },
+  {
+   "id": "4e66b0c2-6fcc-4767-a659-18a5fff7b040",
+   "title": "Evergreen Holiday Group Exhibition",
+   "venue": "Portland Art Gallery",
+   "address": "154 Middle Street",
+   "from": {
+    "geo_lat": 43.6581272,
+    "geo_lng": -70.2540967
+   },
+   "action": "same"
+  },
+  {
+   "id": "44526ca8-67be-4e4e-88c4-63ddac604cf9",
+   "title": "Rosengarten",
+   "venue": "Sentiment",
+   "address": "Hallwylstrasse 54 8004 Zürich",
+   "from": {
+    "geo_lat": 47.3709452,
+    "geo_lng": 8.527887
+   },
+   "action": "same"
+  },
+  {
+   "id": "6dc24573-a05c-422f-a29d-69d1c32c7ba0",
+   "title": "Peter Bradley Burning On",
+   "venue": "Karma",
+   "address": "7351 Santa Monica Boulevard Los Angeles",
+   "from": {
+    "geo_lat": 34.0910773,
+    "geo_lng": -118.3502917
+   },
+   "action": "same"
+  },
+  {
+   "id": "afa02af8-c17e-4d5f-afa5-3300022fa459",
+   "title": "February 2027  “Inside Voices”",
+   "venue": "Alki Arts",
+   "address": "6030 California Avenue SW Seattle, WA  98136",
+   "from": {
+    "geo_lat": 47.5475441,
+    "geo_lng": -122.3869788
+   },
+   "action": "same"
+  },
+  {
+   "id": "5230d05b-dbb3-4175-9465-b2a82622991d",
+   "title": "Todd Pavlisko: Whats the Use",
+   "venue": "LaMontagne Gallery",
+   "address": "450 Harrison Avenue #1, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3426628,
+    "geo_lng": -71.064556
+   },
+   "action": "same"
+  },
+  {
+   "id": "65693997-a3b7-4fe4-8d23-e89cbbef3698",
+   "title": "Gwenyth Fugard: Fifth Floor",
+   "venue": "Francis Gallery",
+   "address": "8323 Melrose Avenue Los Angeles, ca 90069 United States",
+   "from": {
+    "geo_lat": 34.0837521,
+    "geo_lng": -118.3709564
+   },
+   "action": "same"
+  },
+  {
+   "id": "5da67cb6-1fc0-4906-b5cf-4e5696899512",
+   "title": "SPRING SUMMER 2027 PREVIEW & POP-UP",
+   "venue": "HART HAUS",
+   "address": "G/F Cheung Hing Industrial Building, 12P Smithfield",
+   "from": {
+    "geo_lat": 22.2808654,
+    "geo_lng": 114.1289781
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 22.2782867,
+    "geo_lng": 114.1313982
+   },
+   "km": 0.4,
+   "found": "Smithfield, Johnston County, North Carolina, 27577, United States"
+  },
+  {
+   "id": "99d512f1-c5fc-42d1-a91c-60443758f02a",
+   "title": "HART Studio Programme 藝術家工作室計畫 2026",
+   "venue": "HART HAUS",
+   "address": "G/F, 3/F - 4F, Cheung Hing Industrial Building, 12P Smithfield,  Kennedy Town, Hong Kong",
+   "from": {
+    "geo_lat": 22.2808654,
+    "geo_lng": 114.1289781
+   },
+   "action": "same"
+  },
+  {
+   "id": "f41d738a-97ce-484a-a98a-da9c23977775",
+   "title": "NINE ARTISTS IN GOOD COMPANY",
+   "venue": "Petra Gut Contemporary",
+   "address": "Petra Gut Contemporary | Nueschelerstrasse 31 | 8001 Zurich",
+   "from": {
+    "geo_lat": 47.3724709,
+    "geo_lng": 8.5351597
+   },
+   "action": "same"
+  },
+  {
+   "id": "53b09553-8f52-4ab1-8b5d-44054e61f463",
+   "title": "Ryan Preciado",
+   "venue": "Karma",
+   "address": "7351 Santa Monica Boulevard Los Angeles",
+   "from": {
+    "geo_lat": 34.0910773,
+    "geo_lng": -118.3502917
+   },
+   "action": "same"
+  },
+  {
+   "id": "06663ce4-4c8f-45f9-b4d8-2a25bda14f9f",
+   "title": "Untitled (LA Works)",
+   "venue": "Make Room",
+   "address": "6361 Waring Ave. Los Angeles, CA 90038",
+   "from": {
+    "geo_lat": 34.0853726,
+    "geo_lng": -118.3334447
+   },
+   "action": "same"
+  },
+  {
+   "id": "968197f6-5f4f-401c-982a-726c35e569fd",
+   "title": "Escapism",
+   "venue": "Thinkspace Projects",
+   "address": "4217 W. Jefferson Blvd. Los Angeles, CA 90016",
+   "from": {
+    "geo_lat": 34.0256383,
+    "geo_lng": -118.3419832
+   },
+   "action": "same"
+  },
+  {
+   "id": "375fb289-40fe-4e25-8849-c101f2428226",
+   "title": "Spotlight on Local Creatives (with Derek Bruns | Jimi Martinez | Adam Singer)",
+   "venue": "Thinkspace Projects",
+   "address": "4217 W. Jefferson Blvd. Los Angeles, CA 90016",
+   "from": {
+    "geo_lat": 34.0256383,
+    "geo_lng": -118.3419832
+   },
+   "action": "same"
+  },
+  {
+   "id": "bd35a8bd-cf76-4b75-95f0-cb4d736fa4ba",
+   "title": "How To Be Reborn",
+   "venue": "Thinkspace Projects",
+   "address": "4217 W. Jefferson Blvd. Los Angeles, CA 90016",
+   "from": {
+    "geo_lat": 34.0256383,
+    "geo_lng": -118.3419832
+   },
+   "action": "same"
+  },
+  {
+   "id": "a435fa14-2f57-468a-a6b4-fb2aef3aa0da",
+   "title": "Wearing Earthquakes Like Crowns",
+   "venue": "Thinkspace Projects",
+   "address": "4217 W. Jefferson Blvd. Los Angeles, CA 90016",
+   "from": {
+    "geo_lat": 34.0256383,
+    "geo_lng": -118.3419832
+   },
+   "action": "same"
+  },
+  {
+   "id": "4e1fef1b-7bce-410e-aa5a-6ad472613994",
+   "title": "Xiao Jiang Outside In",
+   "venue": "Karma",
+   "address": "549 West 26th Street New York",
+   "from": {
+    "geo_lat": 34.0910773,
+    "geo_lng": -118.3502917
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 40.7506232,
+    "geo_lng": -74.0046439
+   },
+   "km": 3942.8,
+   "found": "549, West 26th Street, Chelsea District, Manhattan Community Board 4, Manhattan, New York County, New York, 10001, United States",
+   "reviewed": "checked by hand 2026-12-19"
+  },
+  {
+   "id": "4045406f-0179-4ff3-a639-49a1eebfc11e",
+   "title": "JOSÉ DELGADO ZÚÑIGA Otherwise",
+   "venue": "Luis De Jesus Los Angeles",
+   "address": "1110 Mateo St., Los Angeles, CA 90021",
+   "from": {
+    "geo_lat": 34.0303782,
+    "geo_lng": -118.2321326
+   },
+   "action": "same"
+  },
+  {
+   "id": "2c862c40-b3dd-46fa-8bb2-ab1b7f67c9ac",
+   "title": "Hughie Lee-Smith",
+   "venue": "Karma",
+   "address": "38 White Street New York, NY 10013",
+   "from": {
+    "geo_lat": 34.0910773,
+    "geo_lng": -118.3502917
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 40.718835,
+    "geo_lng": -74.0044162
+   },
+   "km": 3943,
+   "found": "38, White Street, Civic Center, Manhattan Community Board 1, Manhattan, New York County, New York, 10013, United States"
+  },
+  {
+   "id": "b1481410-0fe5-4f71-b597-c53aa15130e6",
+   "title": "Suchitra Mattai: sojourn",
+   "venue": "Roberts Projects",
+   "address": "442 South La Brea Avenue, Los Angeles, CA 90036",
+   "from": {
+    "geo_lat": 34.0663954,
+    "geo_lng": -118.3439192
+   },
+   "action": "same"
+  },
+  {
+   "id": "afbd5b3d-eaf6-490d-85e5-03750a09251b",
+   "title": "Launch Pad - Susan Richards",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "e33355f8-fdcd-41d4-94f3-a47aabee0baf",
+   "title": "Launch Pad - Dana Filibert",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "04c884c4-aa2d-4571-8bd2-1155f738fbe5",
+   "title": "Chris Abrams",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "2a83ebc5-609f-44ef-a5af-79ec673025d5",
+   "title": "March 2027  “Day Dreaming”",
+   "venue": "Alki Arts",
+   "address": "6030 California Avenue SW Seattle, WA  98136",
+   "from": {
+    "geo_lat": 47.5475441,
+    "geo_lng": -122.3869788
+   },
+   "action": "same"
+  },
+  {
+   "id": "fe879e61-076e-4396-9169-fcb0fb79abe8",
+   "title": "Jonathan Latiano",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "bb5d6dda-2dcc-4743-95f8-70681d6747fe",
+   "title": "Launch Pad - Hildreth Potts",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "c7e0c543-ce55-4bbe-9085-a303b5fc7aff",
+   "title": "Sally Fine",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "b732c7c8-42b1-406c-a763-6cc6c71c6c74",
+   "title": "Nora Valdez",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "4e5a098b-46ee-4864-8dd7-ac68b7945b8b",
+   "title": "Bronlyn Jones: Drafts of an Empty Page",
+   "venue": "Krakow Witkin Gallery",
+   "address": "10 Newbury Street",
+   "from": {
+    "geo_lat": 42.3521967,
+    "geo_lng": -71.0718816
+   },
+   "action": "same"
+  },
+  {
+   "id": "b3871363-ea19-4122-8cd9-67579a39ca47",
+   "title": "Jean-Michel Basquiat, Jenny Holzer, Barbara Kruger: Certain Terms, 1982–1986",
+   "venue": "Krakow Witkin Gallery",
+   "address": "10 NEWBURY STREET BOSTON, MASSACHUSETTS 02116",
+   "from": {
+    "geo_lat": 42.3521967,
+    "geo_lng": -71.0718816
+   },
+   "action": "same"
+  },
+  {
+   "id": "3f498a7b-06c6-4256-8e60-2930a802bcae",
+   "title": "April 2027  “Duality”",
+   "venue": "Alki Arts",
+   "address": "6030 California Avenue SW Seattle, WA  98136",
+   "from": {
+    "geo_lat": 47.5475441,
+    "geo_lng": -122.3869788
+   },
+   "action": "same"
+  },
+  {
+   "id": "2136de41-dae7-4898-9dde-b58785081267",
+   "title": "Didier William: Lot Bò D'lo A (The Other Side of the Water)",
+   "venue": "Galerie Peter Kilchmann",
+   "address": "11-13, rue des Arquebusiers, 75003 Paris, France",
+   "from": {
+    "geo_lat": 47.3864396,
+    "geo_lng": 8.5171926
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 48.859238,
+    "geo_lng": 2.366809
+   },
+   "km": 484.8,
+   "found": "Rue des Arquebusiers, Quartier des Archives, Paris 3e Arrondissement, Paris, Île-de-France, France métropolitaine, 75003, France"
+  },
+  {
+   "id": "9af8e45b-d5ca-4d61-babb-5b659e231f4a",
+   "title": "Kila Kitu",
+   "venue": "Make Room",
+   "address": "6361 Waring Ave, Los Angeles, CA 90038",
+   "from": {
+    "geo_lat": 34.0853726,
+    "geo_lng": -118.3334447
+   },
+   "action": "same"
+  },
+  {
+   "id": "824a487e-23ff-4f34-8435-692e5e07ab4c",
+   "title": "Persica Vulgaris",
+   "venue": "Make Room",
+   "address": "6361 Waring Ave, Los Angeles, CA 90038",
+   "from": {
+    "geo_lat": 34.0853726,
+    "geo_lng": -118.3334447
+   },
+   "action": "same"
+  },
+  {
+   "id": "210c3d5e-c655-436d-a181-8dfed51a9a3a",
+   "title": "SEVEN ARTISTS FOUR WAYS OF SEEING",
+   "venue": "Petra Gut Contemporary",
+   "address": "Via Chavallera 1A (Entrance: Via dal Bagn 13) | 7500 St. Moritz",
+   "from": {
+    "geo_lat": 47.3724709,
+    "geo_lng": 8.5351597
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "8ec70359-4c4d-493f-a8b2-870e7f09d850",
+   "title": "Travis Boyer: Surf and Turf",
+   "venue": "Galerie Peter Kilchmann",
+   "address": "11-13, rue des Arquebusiers, 75003 Paris, France",
+   "from": {
+    "geo_lat": 47.3864396,
+    "geo_lng": 8.5171926
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 48.859238,
+    "geo_lng": 2.366809
+   },
+   "km": 484.8,
+   "found": "Rue des Arquebusiers, Quartier des Archives, Paris 3e Arrondissement, Paris, Île-de-France, France métropolitaine, 75003, France"
+  },
+  {
+   "id": "14ad3e46-28d7-43bc-8acf-bfe3f7359a99",
+   "title": "Dreamscape",
+   "venue": "General Hardware Contemporary",
+   "address": "1520 Queen Street West, Toronto, ON, M6R 1A4, Canada",
+   "from": {
+    "geo_lat": 43.6401822,
+    "geo_lng": -79.4386883
+   },
+   "action": "same"
+  },
+  {
+   "id": "0b9d91ab-6b30-45b5-8d2a-ee448894ac94",
+   "title": "Harold Town – Toy Horse",
+   "venue": "Christopher Cutts Gallery",
+   "address": "21 Morrow Ave, Toronto ON, M6R 2H9",
+   "from": {
+    "geo_lat": 43.6527347,
+    "geo_lng": -79.4467522
+   },
+   "action": "same"
+  },
+  {
+   "id": "2cdad81a-c9dd-403e-8d9a-8fbe7d67c63c",
+   "title": "DeSe Escobar, Sofia Defino Leiby, Sam Lipp, Anastasia Pavlou, Rafal Skoczek, Marina Sula",
+   "venue": "Sentiment",
+   "address": "Hallwylstrasse 54 8004 Zürich",
+   "from": {
+    "geo_lat": 47.3709452,
+    "geo_lng": 8.527887
+   },
+   "action": "same"
+  },
+  {
+   "id": "6f62d635-cdd6-4bd2-9dc2-a7ecd6453f20",
+   "title": "DAVID YARROW WINTER TALES",
+   "venue": "Petra Gut Contemporary",
+   "address": "Via Chavallera 1A (Entrance: Via dal Bagn 13) | 7500 St. Moritz",
+   "from": {
+    "geo_lat": 47.3724709,
+    "geo_lng": 8.5351597
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "b7ee62f7-3f2e-4771-a0d0-feffffa7d946",
+   "title": "Claudia Olds Goldie",
+   "venue": "Boston Sculptors Gallery",
+   "address": "486 Harrison Avenue, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3422,
+    "geo_lng": -71.065819
+   },
+   "action": "same"
+  },
+  {
+   "id": "59f4f878-a9a9-411e-b0c7-aa384fbf48a3",
+   "title": "EVA ARMISÉN Winter Sun",
+   "venue": "CMay Gallery",
+   "address": "CMay Gallery 5828 Wilshire Blvd. Los Angeles, CA 90036",
+   "from": {
+    "geo_lat": 34.0623041,
+    "geo_lng": -118.3558389
+   },
+   "action": "same"
+  },
+  {
+   "id": "c8952248-8c71-4c14-8cca-53a672c6c2b2",
+   "title": "May 2027  “Surrounded by Beauty”",
+   "venue": "Alki Arts",
+   "address": "6030 California Avenue SW Seattle, WA  98136",
+   "from": {
+    "geo_lat": 47.5475441,
+    "geo_lng": -122.3869788
+   },
+   "action": "same"
+  },
+  {
+   "id": "4a42e45b-673f-4692-8374-3b31acdd552c",
+   "title": "June 2027  “Waterways”",
+   "venue": "Alki Arts",
+   "address": "6030 California Avenue SW Seattle, WA  98136",
+   "from": {
+    "geo_lat": 47.5475441,
+    "geo_lng": -122.3869788
+   },
+   "action": "same"
+  },
+  {
+   "id": "d486c926-2b95-4006-a4b2-26438caa32ff",
+   "title": "September 2027  “Enchanted Spaces”",
+   "venue": "Alki Arts",
+   "address": "6030 California Avenue SW Seattle, WA  98136",
+   "from": {
+    "geo_lat": 47.5475441,
+    "geo_lng": -122.3869788
+   },
+   "action": "same"
+  },
+  {
+   "id": "42b9f087-222d-4a7a-a33c-fe0aa39837fa",
+   "title": "December 2027  “Small Treasures”",
+   "venue": "Alki Arts",
+   "address": "6030 California Avenue SW Seattle, WA  98136",
+   "from": {
+    "geo_lat": 47.5475441,
+    "geo_lng": -122.3869788
+   },
+   "action": "same"
+  },
+  {
+   "id": "9b3779c7-6882-420a-a5ae-6afbc59ef9cc",
+   "title": "RAZZLE DAZZLE",
+   "venue": "Three Stones Gallery",
+   "address": "32 Main Street  Concord, MA 01742",
+   "from": {
+    "geo_lat": 42.4601338,
+    "geo_lng": -71.3499217
+   },
+   "action": "same"
+  },
+  {
+   "id": "a4660732-e1f3-445f-880c-b7c9a34dd452",
+   "title": "LAST CALL",
+   "venue": "Patricia Sweetow Gallery",
+   "address": "1700 So. Santa Fe Ave. Suite 351 Los Angeles, CA 90021",
+   "from": {
+    "geo_lat": 34.0242475,
+    "geo_lng": -118.2296583
+   },
+   "action": "same"
+  },
+  {
+   "id": "5ef599c5-dd77-4faa-8c77-5b68627e7a49",
+   "title": "Bradford Washburn: Mountain Photographs Opening Reception",
+   "venue": "Panopticon Gallery",
+   "address": " 502c Commonwealth Avenue (Inside Hotel Commonwealth) Boston, MA 02215",
+   "from": {
+    "geo_lat": 42.3491307,
+    "geo_lng": -71.0962423
+   },
+   "action": "same"
+  },
+  {
+   "id": "bbe5075f-6092-4d65-b58f-14514a1fab66",
+   "title": "DISSOLUTION – MARCO TAGLIAFICO | ANGELO DEMITRI MORANDINI",
+   "venue": "Manuel Zoia Gallery",
+   "address": "Via Maroncelli, 7 – Milano",
+   "from": {
+    "geo_lat": 45.4827431,
+    "geo_lng": 9.1833795
+   },
+   "action": "same"
+  },
+  {
+   "id": "817f4e16-5f6f-44a7-8288-19b56d00053d",
+   "title": "Barbara Müller – Painting",
+   "venue": "Lullin + Ferrari",
+   "address": "Limmatstrasse 214 CH-8005 Zürich",
+   "from": {
+    "geo_lat": 47.3877057,
+    "geo_lng": 8.5275412
+   },
+   "action": "same"
+  },
+  {
+   "id": "fce3938e-bf65-4ae4-a323-8c1b0a9b3515",
+   "title": "Ohne Dich will ich nicht",
+   "venue": "Galerie Gmurzynska",
+   "address": "Paradeplatz 2  8001 Zurich",
+   "from": {
+    "geo_lat": 47.3694171,
+    "geo_lng": 8.538892
+   },
+   "action": "same"
+  },
+  {
+   "id": "c560d97a-8fb6-4fe1-800d-a1942f2d4ea8",
+   "title": "A Tear in the Fabric of Life — Michael Harrington and Celeste Cares",
+   "venue": "Hunt Gallery",
+   "address": "1278 St. Clair Ave West, Unit 8 Toronto/Tkaronto, Ontario",
+   "from": {
+    "geo_lat": 43.6771812,
+    "geo_lng": -79.446846
+   },
+   "action": "same"
+  },
+  {
+   "id": "3f166e8d-dd91-4324-826c-6b44308d7d07",
+   "title": "Mohsen Jamal, Mirak Jamal",
+   "venue": "Towards Gallery",
+   "address": "163 Sterling Road, Unit 144 Toronto, ON",
+   "from": {
+    "geo_lat": 43.6544581,
+    "geo_lng": -79.4443233
+   },
+   "action": "same"
+  },
+  {
+   "id": "5ffed13f-9c3f-4646-ae40-9c981fe21bb4",
+   "title": "PRESENCE, a Group Exhibition of Small Works",
+   "venue": "TAG The Art Gallery",
+   "address": "460C Harrison Ave, C1, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3438136,
+    "geo_lng": -71.0637295
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 42.3588336,
+    "geo_lng": -71.0578303
+   },
+   "km": 1.7,
+   "found": "Boston, Suffolk County, Massachusetts, United States"
+  },
+  {
+   "id": "f65d6dde-6f95-400e-8d3f-e7e6fd0d0841",
+   "title": "Carrie Nixon Returns to Printmaking in Solo",
+   "venue": "TAG The Art Gallery",
+   "address": " 460C Harrison Ave, C1, Boston, MA 02118",
+   "from": {
+    "geo_lat": 42.3438136,
+    "geo_lng": -71.0637295
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 42.3588336,
+    "geo_lng": -71.0578303
+   },
+   "km": 1.7,
+   "found": null
+  },
+  {
+   "id": "ceac1d0a-1e97-40f2-a308-4c4fbfc09421",
+   "title": "A Selection of Prints",
+   "venue": "Soprafina Gallery",
+   "address": "450 Harrison Ave.- Suite 55 Boston, Massachusetts 02118",
+   "from": {
+    "geo_lat": 42.3426628,
+    "geo_lng": -71.064556
+   },
+   "action": "same"
+  },
+  {
+   "id": "87654d63-061a-43ea-8627-caf16d3872ee",
+   "title": "Holiday 2026",
+   "venue": "New Era Gallery",
+   "address": "60 Main Street, Vinalhaven, Maine 04863",
+   "from": {
+    "geo_lat": 44.0474754,
+    "geo_lng": -68.8323995
+   },
+   "action": "same"
+  },
+  {
+   "id": "0a4ddcc3-e89c-45d2-9c49-34b06a9eb68b",
+   "title": "THOMAS BOSSARD",
+   "venue": "M Fine Arts Galerie",
+   "address": "460 HARRISON AVE #C24 BOSTON, MA 02118",
+   "from": {
+    "geo_lat": 42.3438136,
+    "geo_lng": -71.0637295
+   },
+   "action": "same"
+  },
+  {
+   "id": "855e0d1c-84c2-4610-9061-b71ec2a2633b",
+   "title": "THE WIND IN OUR SAIL",
+   "venue": "MKG127",
+   "address": "1445 Dundas St.W, Toronto ON, M6J 1Y7",
+   "from": {
+    "geo_lat": 43.6494985,
+    "geo_lng": -79.4301967
+   },
+   "action": "same"
+  },
+  {
+   "id": "ade1496f-4edf-4dfd-b645-5c51bde0b34c",
+   "title": "Lita Albuquerque",
+   "venue": "Michael Kohn Gallery",
+   "address": "1227 North Highland Ave Los Angeles, CA 90038 T 323 461 3311",
+   "from": {
+    "geo_lat": 34.0931116,
+    "geo_lng": -118.3387119
+   },
+   "action": "same"
+  },
+  {
+   "id": "3c8565de-4faa-4d82-8ab4-27b6db84cb79",
+   "title": "Titina Maselli. Frammenti di realtà",
+   "venue": "M77 Gallery",
+   "address": "Via Mecenate, 77 Milan",
+   "from": {
+    "geo_lat": 45.4475715,
+    "geo_lng": 9.2565674
+   },
+   "action": "same"
+  },
+  {
+   "id": "fb09e68b-6786-47b7-a3ed-cbe28910642d",
+   "title": "Welded and Woven: Masterpieces of Japanese Metal and Textile",
+   "venue": "Liang Yi Museum",
+   "address": "181-199 Hollywood Rd, Sheung Wan, Hong Kong",
+   "from": {
+    "geo_lat": 22.2848057,
+    "geo_lng": 114.149548
+   },
+   "action": "same"
+  },
+  {
+   "id": "cc41cab3-98d3-4925-a884-1483198ec30f",
+   "title": "2026 Neon and Glow",
+   "venue": "Las Laguna Art Gallery",
+   "address": "550 South Coast Highway, Suite A1 Laguna Beach, CA 92651",
+   "from": {
+    "geo_lat": 33.5048606,
+    "geo_lng": -117.7463033
+   },
+   "action": "same"
+  },
+  {
+   "id": "ff5c0a28-c111-4f97-83f9-da196c52b617",
+   "title": "Architects of Motion: Featuring John “CRASH” Matos. Matt Devine",
+   "venue": "JoAnne Artman Gallery",
+   "address": "346 N Coast Highway Laguna Beach, CA 92651",
+   "from": {
+    "geo_lat": 33.5048606,
+    "geo_lng": -117.7463033
+   },
+   "action": "same"
+  },
+  {
+   "id": "6e50267a-feb9-4a72-a512-2278c48a6141",
+   "title": "From the Archives: America Martin",
+   "venue": "JoAnne Artman Gallery",
+   "address": "346 N Coast Highway Laguna Beach, CA 92651",
+   "from": {
+    "geo_lat": 33.5048606,
+    "geo_lng": -117.7463033
+   },
+   "action": "same"
+  },
+  {
+   "id": "4e98f61a-42bb-407d-8727-67bf4fe500db",
+   "title": "Susan Low-Beer: Being in the In Between",
+   "venue": "James Rottman Fine Art Gallery",
+   "address": "830 St Clair Avenue West, Toronto",
+   "from": {
+    "geo_lat": 43.6807356,
+    "geo_lng": -79.4311432
+   },
+   "action": "same"
+  },
+  {
+   "id": "96bc9a62-be8c-4d05-8a84-5cc38d81cf1e",
+   "title": "vA! Greenery",
+   "venue": "Hong Kong Visual Arts Centre",
+   "address": "7A Kennedy Road, Central, Hong Kong",
+   "from": {
+    "geo_lat": 22.2767057,
+    "geo_lng": 114.1593608
+   },
+   "action": "same"
+  },
+  {
+   "id": "a94d591d-cfcd-4ae2-8f11-a485f5d84181",
+   "title": "Impressions of Nam Sang Wai",
+   "venue": "Hong Kong Visual Arts Centre",
+   "address": "7A Kennedy Road, Central, Hong Kong",
+   "from": {
+    "geo_lat": 22.2767057,
+    "geo_lng": 114.1593608
+   },
+   "action": "same"
+  },
+  {
+   "id": "17873f43-c85c-437a-8ab6-b2a69ccfb1c9",
+   "title": "Shared Horizon: Where Artistic Journeys Converge",
+   "venue": "Hong Kong Visual Arts Centre",
+   "address": "7A Kennedy Road, Central, Hong Kong",
+   "from": {
+    "geo_lat": 22.2767057,
+    "geo_lng": 114.1593608
+   },
+   "action": "same"
+  },
+  {
+   "id": "d33c8225-b70f-4876-a8e4-2282d95c2f3a",
+   "title": "Tre maestri da riscoprire: Giuseppe Ajmone, Sergio Dangelo, Salvatore Fiume",
+   "venue": "Galleria Rubin - arte contemporanea",
+   "address": "Via S.Marta, 10 20123, Milano, Italy",
+   "from": {
+    "geo_lat": 45.4622714,
+    "geo_lng": 9.1833995
+   },
+   "action": "same"
+  },
+  {
+   "id": "d925757b-a0e8-49cf-8e9a-0f67ed8309ee",
+   "title": "Interactive Experience : Illumin-Loom",
+   "venue": "CHAT Centre for Heritage, Arts and Textile",
+   "address": "The Mills, 45 Pak Tin Par Street",
+   "from": {
+    "geo_lat": 22.3736983,
+    "geo_lng": 114.1177312
+   },
+   "action": "move",
+   "to": {
+    "geo_lat": 22.3744464,
+    "geo_lng": 114.1097126
+   },
+   "km": 0.8,
+   "found": null
+  },
+  {
+   "id": "279e19ae-e5b4-4b27-a442-5f22a5f8bd21",
+   "title": "December 2026  “Small but Mighty”",
+   "venue": "Alki Arts",
+   "address": "6030 California Avenue SW Seattle, WA 98136",
+   "from": {
+    "geo_lat": 47.5475441,
+    "geo_lng": -122.3869788
+   },
+   "action": "same"
+  },
+  {
+   "id": "4327bb3f-2b40-40c8-a1cd-1c333b8d66b7",
+   "title": "January 2027  “Take Me Away”",
+   "venue": "Alki Arts",
+   "address": "6030 California Avenue SW Seattle, WA  98136",
+   "from": {
+    "geo_lat": 47.5475441,
+    "geo_lng": -122.3869788
+   },
+   "action": "same"
+  },
+  {
+   "id": "806e62ea-627c-4972-bdb2-ca8fc4fbaf24",
+   "title": "July 2027  “Imagine That!”",
+   "venue": "Alki Arts",
+   "address": "6030 California Avenue SW Seattle, WA  98136",
+   "from": {
+    "geo_lat": 47.5475441,
+    "geo_lng": -122.3869788
+   },
+   "action": "same"
+  },
+  {
+   "id": "078dd14d-ef8d-4f62-a204-cb8dadef5882",
+   "title": "August 2027  “Stylized Structure”",
+   "venue": "Alki Arts",
+   "address": "6030 California Avenue SW Seattle, WA  98136",
+   "from": {
+    "geo_lat": 47.5475441,
+    "geo_lng": -122.3869788
+   },
+   "action": "same"
+  },
+  {
+   "id": "55e5feb0-ab76-4ce4-9ba3-29a4d3d6b432",
+   "title": "October 2027  “Outside Voices”",
+   "venue": "Alki Arts",
+   "address": "6030 California Avenue SW Seattle, WA  98136",
+   "from": {
+    "geo_lat": 47.5475441,
+    "geo_lng": -122.3869788
+   },
+   "action": "same"
+  },
+  {
+   "id": "d46ab7a2-6513-4818-8c31-908b588b8811",
+   "title": "November 2027  “Sublime”",
+   "venue": "Alki Arts",
+   "address": "6030 California Avenue SW Seattle, WA  98136",
+   "from": {
+    "geo_lat": 47.5475441,
+    "geo_lng": -122.3869788
+   },
+   "action": "same"
+  },
+  {
+   "id": "5b838b01-c4ae-40a6-af2c-757fdde84b24",
+   "title": "Evelina Hägglund Works on Paper",
+   "venue": "Alma Pearl",
+   "address": "Online",
+   "from": {
+    "geo_lat": 51.53726,
+    "geo_lng": -0.07873
+   },
+   "action": "clear"
+  },
+  {
+   "id": "57f2fac3-93da-41b1-a3b8-a1b437c9c3fe",
+   "title": "Evelina Hägglund On How To Stand in a World on Fire",
+   "venue": "Alma Pearl",
+   "address": "Unit T, Reliance Wharf 2-10 Hertford Road London N1 5ET",
+   "from": {
+    "geo_lat": 51.53726,
+    "geo_lng": -0.07873
+   },
+   "action": "same"
+  },
+  {
+   "id": "3d8e7864-d72a-4baa-8050-7fed3da6e500",
+   "title": "Weirdos",
+   "venue": "AMcE Creative Arts",
+   "address": "612 19th Avenue E Seattle, WA 98112",
+   "from": {
+    "geo_lat": 47.6247952,
+    "geo_lng": -122.3071318
+   },
+   "action": "same"
+  },
+  {
+   "id": "b8b3cf62-69fc-4820-8fe0-be0253802a13",
+   "title": "Only Natural",
+   "venue": "AMcE Creative Arts",
+   "address": "612 19th Avenue E Seattle, WA 98112",
+   "from": {
+    "geo_lat": 47.6247952,
+    "geo_lng": -122.3071318
+   },
+   "action": "same"
+  },
+  {
+   "id": "82851c8e-d3ca-43dc-a2e9-86cc655bca9d",
+   "title": "Rocky Cajigan, Bjorn Calleja, Is Jumalon, Kaloy Sanchez, Carina Santos, Derek Tumala, Yeo Kaa old gods, new city",
+   "venue": "Ames Yavuz",
+   "address": "SINGAPORE Gillman Barracks 9 Lock Road, #02-23 Singapore 108937",
+   "from": {
+    "geo_lat": 51.511,
+    "geo_lng": -0.1465
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "391a156d-74b0-431e-a43b-6bf322cbc834",
+   "title": "Mónica de Miranda Meu nome é terra [My Name Is Earth]",
+   "venue": "Ames Yavuz",
+   "address": "LONDON 31 Grosvenor Hill, London, W1K 3QU, UK",
+   "from": {
+    "geo_lat": 51.511,
+    "geo_lng": -0.1465
+   },
+   "action": "same"
+  },
+  {
+   "id": "0af7e338-d325-4e35-aa52-a351c33312e5",
+   "title": "Tada Hengsapkul Beneath the Calm",
+   "venue": "Ames Yavuz",
+   "address": "SINGAPORE Gillman Barracks 9 Lock Road, #02-23 Singapore 108937",
+   "from": {
+    "geo_lat": 51.511,
+    "geo_lng": -0.1465
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "647d5672-366c-437e-909d-e26ed7d39487",
+   "title": "Drawings by Nicky Nodjoumi",
+   "venue": "ANTiPODE Art Gallery",
+   "address": "103 South Main Street, Seattle",
+   "from": {
+    "geo_lat": 47.5999358,
+    "geo_lng": -122.3338924
+   },
+   "action": "same"
+  },
+  {
+   "id": "27c981fe-4253-4fdb-b4a5-e76aae8b64b9",
+   "title": "觀看的見證 Witness Of Seeing 伏流物件 The Undercurrent Object Artemin Gallery",
+   "venue": "Artemin Gallery",
+   "address": "111 台北市士林區基河路251巷32號1樓",
+   "from": {
+    "geo_lat": 25.09258,
+    "geo_lng": 121.52262
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "98b4473d-3c5e-472e-9708-ccfdabd34185",
+   "title": "Butsapasila Wanjing Solo Exhibition Butsapasila Wanjing Artemin Gallery",
+   "venue": "Artemin Gallery",
+   "address": "111 台北市士林區基河路251巷32號1樓",
+   "from": {
+    "geo_lat": 25.09258,
+    "geo_lng": 121.52262
+   },
+   "action": "keep",
+   "why": "address not found"
+  },
+  {
+   "id": "ef2bfa00-df73-4963-a082-5238cc34750c",
+   "title": "Dong Shaw-hwei 2026: Clear & Pure Mind as a Mirror",
+   "venue": "Asia Art Center",
+   "address": "1F, No. 128, Lequn 3rd Rd., Taipei City 104050, Taiwan",
+   "from": {
+    "geo_lat": 25.08248,
+    "geo_lng": 121.55491
+   },
+   "action": "same"
+  },
+  {
+   "id": "78105e6e-03b6-4387-ae06-be9ea2bccbab",
+   "title": "Visions of Worldbuilding",
+   "venue": "ARTS at King Street Station",
+   "address": "303 S Jackson St, Seattle, WA 98104",
+   "from": {
+    "geo_lat": 47.5984461,
+    "geo_lng": -122.3298978
+   },
+   "action": "same"
+  },
+  {
+   "id": "b3b26d32-6559-4f6d-952e-acac89144d5d",
+   "title": "Decad",
+   "venue": "ARTS at King Street Station",
+   "address": "303 S Jackson St, Seattle, WA 98104",
+   "from": {
+    "geo_lat": 47.5984461,
+    "geo_lng": -122.3298978
+   },
+   "action": "same"
+  },
+  {
+   "id": "ee32e41b-c655-4f19-b30b-488adcc08c31",
+   "title": "ACROSS TIME AND TERRAIN | INDIGENOUS AUSTRALIAN ARTISTS",
+   "venue": "ArtX Contemporary",
+   "address": "512 1st Ave S Seattle, Washington 98104",
+   "from": {
+    "geo_lat": 47.5979,
+    "geo_lng": -122.333938
+   },
+   "action": "same"
+  },
+  {
+   "id": "91d1c658-eeb3-4928-b0ec-c7c76aed7ec6",
+   "title": "Shen Qin·Chen Qi",
+   "venue": "Asia Art Center",
+   "address": "1F, No. 128, Lequn 3rd Rd., Taipei City 104050, Taiwan",
+   "from": {
+    "geo_lat": 25.08248,
+    "geo_lng": 121.55491
+   },
+   "action": "same"
+  },
+  {
+   "id": "d1abffd6-8d43-433d-83c4-3dc2d2f5a619",
+   "title": "DIE VÖGEL Oscar Kargruber",
+   "venue": "Brunette Coleman",
+   "address": "42 Theobalds Road London WC1X 8NW United Kingdom",
+   "from": {
+    "geo_lat": 51.521,
+    "geo_lng": -0.1161
+   },
+   "action": "same"
+  },
+  {
+   "id": "99feffed-fae5-4db4-82a5-f67a49dc5a16",
+   "title": "CRISTINA SCHEK'S FERN GIRL | MONUMENTAL PUBLIC ART ON LONDON'S W4TH PLINTH",
+   "venue": "Cynthia Corbett Gallery",
+   "address": "5b Pall Mall, London, SW1Y 4QG, UK, United Kingdom",
+   "from": {
+    "geo_lat": 51.5067262,
+    "geo_lng": -0.1336696
+   },
+   "action": "same"
+  },
+  {
+   "id": "7346e5d4-6ff4-46a3-8e8f-d7255b078d6c",
+   "title": "CHARLES ATLAS",
+   "venue": "Champ Lacombe",
+   "address": "1 Woburn Walk, WC1H 0JJ",
+   "from": {
+    "geo_lat": 51.5267329,
+    "geo_lng": -0.1294272
+   },
+   "action": "same"
+  },
+  {
+   "id": "fb3b3075-9e15-468e-8c4b-d534ddd22028",
+   "title": "Color Therapy",
+   "venue": "Chatwin Arts",
+   "address": "323 1st Ave S. Seattle, WA, 98104",
+   "from": {
+    "geo_lat": 47.5993291,
+    "geo_lng": -122.3344053
+   },
+   "action": "same"
+  },
+  {
+   "id": "6a78d9bf-63bd-43af-a7d1-b695672c4af9",
+   "title": "Ink, Plate, Paper",
+   "venue": "Columbia City Gallery",
+   "address": "Columbia City Gallery 4864 Rainier Ave S Seattle, WA 98118",
+   "from": {
+    "geo_lat": 47.5581191,
+    "geo_lng": -122.2849735
+   },
+   "action": "same"
+  },
+  {
+   "id": "e0b6da9d-9c78-4572-91ac-d8b3d72f2785",
+   "title": "Impressions",
+   "venue": "Columbia City Gallery",
+   "address": "Columbia City Gallery 4864 Rainier Ave S Seattle, WA 98118 United States",
+   "from": {
+    "geo_lat": 47.5581191,
+    "geo_lng": -122.2849735
+   },
+   "action": "same"
+  },
+  {
+   "id": "272ec806-f942-4301-be74-9e816dcc9508",
+   "title": "Annual Silent Auction",
+   "venue": "Columbia City Gallery",
+   "address": "Columbia City Gallery 4864 Rainier Ave S Seattle, WA 98118 United States",
+   "from": {
+    "geo_lat": 47.5581191,
+    "geo_lng": -122.2849735
+   },
+   "action": "same"
+  },
+  {
+   "id": "764f98bb-b61c-4290-8048-ac67717e17ae",
+   "title": "Artists’ Reception: Annual Silent Auction",
+   "venue": "Columbia City Gallery",
+   "address": "Columbia City Gallery 4864 Rainier Ave S Seattle, WA 98118 United States",
+   "from": {
+    "geo_lat": 47.5581191,
+    "geo_lng": -122.2849735
+   },
+   "action": "same"
+  },
+  {
+   "id": "f3a5af44-a890-4d53-ac54-4f601187f8b2",
+   "title": "January 2027 Portrait Life Drawing Session",
+   "venue": "Columbia City Gallery",
+   "address": "Columbia City Gallery 4864 Rainier Ave S Seattle, WA 98118 United States",
+   "from": {
+    "geo_lat": 47.5581191,
+    "geo_lng": -122.2849735
+   },
+   "action": "same"
+  }
+ ],
+ "reviewed": "2026-12-19T06:15:54.492Z"
+}

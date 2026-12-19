@@ -56,9 +56,45 @@ check("choosing an event zooms in far enough for its pin to leave the cluster", 
 let LISTINGS = [], GEO = null, geoCalls = 0;
 base44.entities.CollectorProfile.page = async () => ({ rows: LISTINGS, count: LISTINGS.length });
 base44.functions.invoke = async (name, { address }) => { geoCalls++; if (name !== "geocodeAddress") throw new Error("wrong function"); if (!GEO) return { error: "not found" }; return { data: { ...GEO, matched: address } }; };
-LISTINGS = [{ display_name: "Kwai Fung Hin Art Gallery", geo_lat: 22.28, geo_lng: 114.15 }];
-check("1. a gallery's own pin wins", eq(await P.placeEvent({ venue: "Kwai Fung Hin Art Gallery", pin: { geo_lat: 1, geo_lng: 2 } }), { geo_lat: 1, geo_lng: 2 }));
-check("2. the venue's listing pin, ignoring capitals and spaces", eq(await P.placeEvent({ venue: "  kwai fung hin art gallery " }), { geo_lat: 22.28, geo_lng: 114.15 }));
+LISTINGS = [{ display_name: "Kwai Fung Hin Art Gallery", address: "G/F, 1 Wing Lok St, Sheung Wan, Hong Kong", geo_lat: 22.28, geo_lng: 114.15 }];
+check("1. no address: a gallery's own pin", eq(await P.placeEvent({ venue: "Kwai Fung Hin Art Gallery", pin: { geo_lat: 1, geo_lng: 2 } }), { geo_lat: 1, geo_lng: 2 }));
+check("2. no address: the venue's listing pin, ignoring capitals and spaces", eq(await P.placeEvent({ venue: "  kwai fung hin art gallery " }), { geo_lat: 22.28, geo_lng: 114.15 }));
+// ---- J1 (Julie 19/12): the event's own address decides, not the gallery's
+geoCalls = 0; GEO = { lat: 40.75, lng: -74.0 };
+check("J1: the gallery's address written another way: its exact pin, no look-up", eq(await P.placeEvent({ venue: "Kwai Fung Hin Art Gallery", address: "1 Wing Lok Street Sheung Wan" }), { geo_lat: 22.28, geo_lng: 114.15 }) && geoCalls === 0, String(geoCalls));
+check("J1: an address elsewhere is looked up, the gallery's pin is NOT used", eq(await P.placeEvent({ venue: "Kwai Fung Hin Art Gallery", address: "520 W. 20th St. New York, NY 10011" }), { geo_lat: 40.75, geo_lng: -74.0 }) && geoCalls === 3, String(geoCalls)); // + a retry in each of the gallery's place parts (Central, Hong Kong)
+check("J1: the passed-in gallery pin is not used for an address elsewhere either", eq(await P.placeEvent({ venue: "X", address: "520 W. 20th St. New York", pin: { geo_lat: 1, geo_lng: 2, address: "5130 W. Edgewood Pl., Los Angeles" } }), { geo_lat: 40.75, geo_lng: -74.0 }));
+check("J1: the passed-in pin with its own address written alike: used", eq(await P.placeEvent({ venue: "X", address: "5130 W Edgewood Place, Los Angeles CA", pin: { geo_lat: 1, geo_lng: 2, address: "5130 W. Edgewood Pl., Los Angeles" } }), { geo_lat: 1, geo_lng: 2 }));
+// A gallery with several listings (locations): the one at the event's address.
+LISTINGS = [
+  { display_name: "Kordansky", address: "5130 W. Edgewood Pl., Los Angeles, CA 90019", geo_lat: 34.05, geo_lng: -118.35 },
+  { display_name: "Kordansky", address: "520 W 20th St, New York, NY 10011", geo_lat: 40.7464, geo_lng: -74.0064 },
+];
+geoCalls = 0;
+check("J1: several locations: the listing whose address it is", eq(await P.placeEvent({ venue: "Kordansky", address: "520 W. 20th St. New York, NY 10011" }), { geo_lat: 40.7464, geo_lng: -74.0064 }) && geoCalls === 0);
+GEO = { lat: 40.7465, lng: -74.0065 };
+check("J1: looked up right beside one of its locations: that location's exact pin", eq(await P.placeEvent({ venue: "Kordansky", address: "Chelsea, NYC" }), { geo_lat: 40.7464, geo_lng: -74.0064 }));
+check("J1: several locations and no address: not guessed", eq(await P.placeEvent({ venue: "Kordansky" }), {}));
+GEO = null;
+check("J1: address elsewhere that cannot be found: not placed (never the gallery's pin)", eq(await P.placeEvent({ venue: "Kordansky", address: "Somewhere 9, Bern" }), {}));
+{
+  // Address without its city, looked up far away: tried again in the gallery's city.
+  LISTINGS = [{ display_name: "Hart", address: "G/F, 1 Hollywood Rd, Central, Hong Kong", geo_lat: 22.28, geo_lng: 114.15 }];
+  const asked = [];
+  base44.functions.invoke = async (name, { address }) => { asked.push(address); return /Hong Kong$/.test(address) ? { data: { lat: 22.285, lng: 114.13 } } : { data: { lat: 34.1, lng: -118.3 } }; };
+  check("J1: an address missing its city, found far away, is placed in the gallery's city", eq(await P.placeEvent({ venue: "Hart", address: "H303, Hollywood" }), { geo_lat: 22.285, geo_lng: 114.13 }) && asked.includes("H303, Hollywood, Hong Kong"), asked.join(" | "));
+  base44.functions.invoke = async (name, { address }) => (/Hong Kong$/.test(address) ? { error: "not found" } : { data: { lat: 40.72, lng: -74.0 } });
+  check("J1: a real address in another city stays there (not pulled to the gallery)", eq(await P.placeEvent({ venue: "Hart", address: "52 Walker Street New York" }), { geo_lat: 40.72, geo_lng: -74.0 }));
+  check("J1: far, not found in the gallery's city and no house number: not trusted", eq(await P.placeEvent({ venue: "Hart", address: "ARTISTS EXHIBITIONS NEWS CONTACT" }), {}));
+  asked.length = 0; base44.functions.invoke = async (n, { address }) => { asked.push(address); return { data: { lat: 1, lng: 1 } }; };
+  check("J1: 'Online', 'TBA': no pin and no look-up", eq(await P.placeEvent({ venue: "Hart", address: "Online" }), {}) && eq(await P.placeEvent({ venue: "Hart", address: " TBA " }), {}) && asked.length === 0);
+  check("placesOf: city first, no postcodes or codes", JSON.stringify(P.placesOf("1134 + 1136 Dupont Street, Toronto, ON, M6R 1A4, Canada")) === JSON.stringify(["Toronto", "Canada"]) && P.cityOf("5130 W. Edgewood Pl., Los Angeles, CA 90019") === "Los Angeles" && P.cityOf("G/F, 1 Hollywood Rd, Central, Hong Kong") === "Central" && P.cityOf("Online") === "", JSON.stringify(P.placesOf("G/F, 1 Hollywood Rd, Central, Hong Kong")));
+  check("hasHouseNumber", P.hasHouseNumber("38 White Street") && P.hasHouseNumber("11-13, rue des Arquebusiers") && P.hasHouseNumber("Unit #101B") && !P.hasHouseNumber("ARTISTS EXHIBITIONS STORE MKG127") && !P.hasHouseNumber("Online"));
+  base44.functions.invoke = async (name, { address }) => { geoCalls++; if (!GEO) return { error: "not found" }; return { data: { ...GEO, matched: address } }; };
+}
+check("sameAddress: unit/house numbers must match", P.sameAddress("Via Statuto 13 20121 Milano (MI)", "Via Statuto, 13, Milano") && P.sameAddress("460 Harrison Ave., A16 Boston, MA 02118 U.S.A.", "460 Harrison Ave, A16, Boston, MA 02118") && !P.sameAddress("Rathausgasse 21, CH-3011 Bern", "Limmatstrasse 270, 8005 Zurich, Switzerland") && !P.sameAddress("486 Harrison Avenue, Boston", "460 Harrison Ave, Boston"));
+check("sameAddress: short forms (St. W / Street West, Ontario / ON)", P.sameAddress("MKG127 1445 Dundas St. W Toronto, Ontario, M6J 1Y7", "1445 Dundas Street West, Toronto, ON, M6J 1Y7, Canada"));
+check("sameAddress: no numbers to compare is not a match", !P.sameAddress("West Kowloon", "West Kowloon"));
 geoCalls = 0;
 LISTINGS = [{ display_name: "Twin", geo_lat: 1, geo_lng: 1 }, { display_name: "Twin", geo_lat: 9, geo_lng: 9 }];
 GEO = { lat: 50, lng: 5 };
@@ -70,6 +106,7 @@ check("nothing to place it by: {} (the event still saves)", eq(await P.placeEven
 base44.entities.CollectorProfile.page = async () => { throw new Error("offline"); };
 base44.functions.invoke = async () => { throw new Error("offline"); };
 check("a failure never stops the save", eq(await P.placeEvent({ venue: "X", address: "Y" }), {}));
+base44.functions.invoke = async () => ({ data: { lat: 7, lng: 8 } });
 base44.entities.CollectorProfile.page = async () => ({ rows: [{ display_name: "Here", geo_lat: 7, geo_lng: 8 }] });
 check("edit that leaves venue and address alone keeps its position (an admin may have fixed it)", eq(await P.eventPosition({ venue: "Here", address: "a" }, { venue: "Here", address: "a", geo_lat: 1, geo_lng: 1 }), {}));
 check("edit that changes the venue is placed again", eq(await P.eventPosition({ venue: "Here", address: "a" }, { venue: "Old", address: "a", geo_lat: 1, geo_lng: 1 }), { geo_lat: 7, geo_lng: 8 }));
@@ -84,7 +121,15 @@ check("event form: placed when created", /const position = await eventPosition\(
 check("event form: the organiser's own time, and no end date is allowed", /const dates = whenToEvent\(when\);/.test(cal) && /\.\.\.dates,/.test(cal));
 check("event form: a refused save says so", /catch \(err\) \{\s*setError\(/.test(cal) && /role="alert">\{error\}/.test(cal));
 check("admin Events tab: placed again when venue/address change", /eventPosition\(\{ \.\.\.ev, \.\.\.patch \}, ev\)/.test(src("src/components/AdminEventsPanel.jsx")));
-check("gallery exhibition: the gallery's own pin, unless elsewhere", /eventPosition\(payload, isEdit \? exhibition : null, elsewhere \? null : profile\)/.test(src("src/components/gallery/ExhibitionsSection.jsx")));
+{
+  const ex = src("src/components/gallery/ExhibitionsSection.jsx");
+  check("gallery exhibition: the gallery's own pin, unless elsewhere", /eventPosition\(payload, isEdit \? exhibition : null, elsewhere \? null : profile\)/.test(ex));
+  check("J1 gallery exhibition: a Venue field; another venue is 'elsewhere' and never gets the gallery's address", /data-exhibition-venue/.test(ex) && /const elsewhere = !atGallery \|\|/.test(ex) && /address: form\.address\.trim\(\) \|\| \(atGallery \? profile\.address \|\| "" : ""\)/.test(ex));
+  check("J1 AI publish (admin and organiser): placed from its own address afterwards", /if \(state === "published"\) await placePublishedDraft\(d\.id\)/.test(src("src/components/AdminAiEventsPanel.jsx")) && /if \(action === "approve"\) await placePublishedDraft\(d\.id\)/.test(src("src/components/OrganiserEventDrafts.jsx")));
+  const m43 = src("supabase/migrations/043_event_own_address.sql");
+  check("043: gallery pin only with no address or the gallery's own address", /same_place := l\.id is not null and lower\(trim\(coalesce\(d\.venue, ''\)\)\) = lower\(trim\(l\.display_name\)\)\s*and \(nullif\(trim\(coalesce\(d\.address, ''\)\), ''\) is null\s*or regexp_replace\(lower\(d\.address\)/.test(m43));
+  check("043: an update to a new address clears the old pin", /geo_lat = case when coalesce\(d\.address, address\) is distinct from address/.test(m43));
+}
 check("map page understands ?show=events", /events: "Events"/.test(src("src/pages/ArtistMap.jsx")));
 for (const f of ["src/components/map/GoogleSpacesSurface.jsx", "src/components/map/LeafletSpacesSurface.jsx"]) {
   check(`${f.split("/").pop()}: a calendar pin for events`, /type === EVENT_TYPE\s*\?\s*`<rect x="4\.5" y="5\.5"/.test(src(f)));

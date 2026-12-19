@@ -8,7 +8,8 @@ import { useDataRevision } from "@/lib/dataRevision";
 import { loadAll } from "@/lib/loadAll";
 import { CHAPTER_OPTIONS } from "@/lib/chaptersData";
 import { hoursFor } from "@/lib/openingHours";
-import { CHAPTER_ZONES, EVENT_TYPES, bookingFor, dateRange, daysWaiting, draftLastDay, draftSection, isSocial, listingFits, siteKey } from "@/lib/aiEvents";
+import { placePublishedDraft } from "@/lib/eventPlace";
+import { CHAPTER_ZONES, EVENT_TYPES, bookingFor, dateRange, daysWaiting, draftLastDay, draftSection, isSocial, listingFits, oneLocation, siteKey } from "@/lib/aiEvents";
 
 /**
  * Admin → AI Events (C8): review what the weekly check found, choose which
@@ -59,6 +60,8 @@ export default function AdminAiEventsPanel() {
     setBusy(d.id); setError(""); setDone("");
     try {
       const state = await base44.auth.reviewAiEvent({ draftId: d.id, action, patch, note });
+      // J1: an event away from its gallery is placed from its own address.
+      if (state === "published") await placePublishedDraft(d.id);
       setEditing(null);
       await load();
       say(action === "save" ? "Saved." : state === "published" ? `“${d.title}” is now live.` : state === "awaiting_organiser" ? "Approved. Waiting for the organiser." : state === "checked" ? "Marked as checked. Nothing was published (trial)." : state === "rejected" ? "Rejected. It will not be suggested again unless its dates change." : "Done.");
@@ -207,13 +210,20 @@ function EditDraft({ d, busy, save }) {
     const noAddress = !String(d.address || "").trim(), noTime = !d.start_time;
     if ((!noAddress && !noTime) || !d.listing_id) return undefined;
     let gone = false;
-    base44.entities.CollectorProfile.filter({ id: d.listing_id }, null, 1, "id,address,based_in,opening_hours")
-      .then((rows) => {
+    base44.entities.CollectorProfile.filter({ id: d.listing_id }, null, 1, "id,address,based_in,opening_hours,website")
+      .then(async (rows) => {
         const l = rows?.[0];
         if (gone || !l || (d.chapter && !listingFits(l.based_in, d.chapter))) return;
         if (noAddress && String(l.address || "").trim()) {
-          setF((x) => (String(x.address || "").trim() ? x : { ...x, address: String(l.address).trim().slice(0, 300) }));
-          setAddressNote("From the gallery's listing. Change it if the show is somewhere else.");
+          // J1: never a gallery's address when it has more than one location.
+          const same = l.website ? await base44.entities.CollectorProfile.filter({ website: l.website }, null, 50, "id,based_in").catch(() => null) : [];
+          if (gone) return;
+          if (same && oneLocation(l, same, d.chapter)) {
+            setF((x) => (String(x.address || "").trim() ? x : { ...x, address: String(l.address).trim().slice(0, 300) }));
+            setAddressNote("From the gallery's listing. Change it if the show is somewhere else.");
+          } else if (same) {
+            setAddressNote("This gallery has more than one location, so its address was not filled in. Add the event's own address.");
+          }
         }
         const h = noTime && d.start_date ? hoursFor(l.opening_hours, d.start_date) : null;
         if (h) {

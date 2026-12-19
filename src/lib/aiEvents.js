@@ -55,6 +55,17 @@ export function listingFits(basedIn, chapter) {
 const bareName = (n) => String(n || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
 
 /**
+ * J1: is this listing the gallery's only location for a show in `chapter`?
+ * Its own place is one city, and no other listing of the same website is in
+ * that city. `listings`: every listing with this website (may include it).
+ */
+export function oneLocation(listing, listings = [], chapter = null) {
+  if (!listing || !singlePlace(listing.based_in)) return false;
+  const city = chapter || chapterFor(listing.based_in) || "Other";
+  return !listings.some((l) => l && l.id !== listing.id && listingFits(l.based_in, city));
+}
+
+/**
  * Which listing a show belongs to, when several listings share one website or
  * the show is in another city. Returns the draft with listing_id, organiser
  * and venue set to match, and a flag when it belongs to none.
@@ -88,8 +99,12 @@ export function placeDraft(c, source, listings = []) {
   // H3 (Julie 18/12): no address on the page -> the gallery's own address,
   // when the show is in that gallery's city. A quiet note says where it came
   // from, so a show held elsewhere is easy to spot and correct.
+  // J1 (Julie 19/12): "sometimes the galleries have multiple locations". Only
+  // a gallery with ONE location: its listing names one place, and no other
+  // listing of the same website is in the show's city.
   const addressHere = !String(c.address || "").trim() && pick && String(pick.address || "").trim()
-    && (fits || (!c.chapter && pick === own));
+    && (fits || (!c.chapter && pick === own))
+    && oneLocation(pick, listings, c.chapter);
   if (addressHere) flags.push({ field: "address", message: "Address taken from the gallery's listing. Change it if the show is somewhere else.", soft: true });
   // H2 (Julie 18/12): no time on the page -> the gallery's opening hours for
   // the opening day, at the gallery's place only, and only with a time zone

@@ -198,6 +198,8 @@ function AddExhibitionModal({ profile, events, exhibition, onClose, onCreated })
     title: exhibition?.title || "",
     description: exhibition?.description || "",
     event_type: exhibition?.event_type || "Exhibition",
+    // J1: a show can be somewhere other than the gallery.
+    venue: exhibition?.venue || profile?.display_name || "",
     address: exhibition?.address || "",
     external_link: exhibition?.external_link || "",
     image_url: exhibition?.image_url || "",
@@ -247,6 +249,8 @@ function AddExhibitionModal({ profile, events, exhibition, onClose, onCreated })
     setSaving(true);
     let image_url = form.image_url;
     if (file) { const r = await base44.integrations.Core.UploadFile({ file: file }); image_url = r.file_url; }
+    const venueName = String(form.venue || "").trim() || profile.display_name;
+    const atGallery = venueName.toLowerCase() === String(profile.display_name || "").trim().toLowerCase();
     const payload = {
       ...form,
       image_url,
@@ -255,15 +259,16 @@ function AddExhibitionModal({ profile, events, exhibition, onClose, onCreated })
       // chapter pages. Defaults to the gallery's own chapter and can be
       // overridden per exhibition — a gallery may show elsewhere.
       chapter: form.chapter || "Other",
-      venue: profile.display_name,
-      address: form.address || profile.address || "",
+      // J1: the gallery's address only for a show at the gallery itself.
+      venue: venueName,
+      address: form.address.trim() || (atGallery ? profile.address || "" : ""),
       organizer_id: profile.user_id,
       organizer_name: profile.display_name,
     };
     try {
       // B7: an exhibition is at the gallery — use the gallery's own pin
       // unless it is somewhere else (a different address).
-      const elsewhere = form.address && profile.address && form.address.trim() !== profile.address.trim();
+      const elsewhere = !atGallery || (form.address.trim() && profile.address && form.address.trim() !== profile.address.trim());
       const position = await eventPosition(payload, isEdit ? exhibition : null, elsewhere ? null : profile);
       if (isEdit) await base44.entities.Event.update(exhibition.id, { ...payload, ...position });
       else await base44.entities.Event.create({ ...payload, ...position });
@@ -319,8 +324,14 @@ function AddExhibitionModal({ profile, events, exhibition, onClose, onCreated })
           </div>
           <EventWhenFields value={when} onChange={setWhen} inputClass={input} />
           <div>
+            <label className="font-mono-caps text-[11px] text-muted-foreground">Venue</label>
+            <input className={`${input} mt-2`} value={form.venue} onChange={(e) => set("venue", e.target.value)} placeholder={profile.display_name} data-exhibition-venue />
+            <p className="mt-1 text-xs text-muted-foreground">Change it if the show is at another place or another of your locations.</p>
+          </div>
+          <div>
             <label className="font-mono-caps text-[11px] text-muted-foreground">Address</label>
-            <input className={`${input} mt-2`} value={form.address} onChange={(e) => set("address", e.target.value)} placeholder="Street, City" />
+            <input className={`${input} mt-2`} value={form.address} onChange={(e) => set("address", e.target.value)} placeholder={profile.address ? `Empty = the gallery's address (${String(profile.address).slice(0, 60)})` : "Street, City"} data-exhibition-address />
+            <p className="mt-1 text-xs text-muted-foreground">The map pin comes from this address.</p>
           </div>
           <div>
             <label className="font-mono-caps text-[11px] text-muted-foreground">External Link / RSVP</label>

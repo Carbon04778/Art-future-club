@@ -4,6 +4,7 @@ import { base44 } from "@/api/base44Client";
 import ThumbImage from "@/components/ThumbImage";
 import { useDataRevision } from "@/lib/dataRevision";
 import { dateRange } from "@/lib/aiEvents";
+import { placePublishedDraft } from "@/lib/eventPlace";
 
 /**
  * A gallery owner approves events the AFC team prepared for their listing
@@ -35,6 +36,8 @@ export default function OrganiserEventDrafts({ user }) {
     setBusy(d.id); setMsg("");
     try {
       await base44.auth.organiserReviewAiEvent({ draftId: d.id, action, note: text });
+      // J1: an event away from its gallery is placed from its own address.
+      if (action === "approve") await placePublishedDraft(d.id);
       setRows((r) => r.filter((x) => x.id !== d.id));
       setAsking(null); setNote("");
       setMsg(action === "approve" ? `“${d.title}” is now live.` : action === "change" ? "Sent back to the AFC team." : `“${d.title}” will not be published.`);

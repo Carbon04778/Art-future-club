@@ -386,6 +386,13 @@ check("booking: the editor shows it for drafts already waiting", /booking_url: b
   check("address: no city read -> the gallery's own address", P({ chapter: null }).address === G.address);
   check("address: the job loads each listing's address", /collector_profile\?website=not\.is\.null&select=[^"]*\baddress\b/.test(s("api/_lib/aiEventsJob.js")));
   check("address: the editor fills waiting drafts from the gallery, same city only", /CollectorProfile\.filter\(\{ id: d\.listing_id \}/.test(s("src/components/AdminAiEventsPanel.jsx")) && /d\.chapter && !listingFits\(l\.based_in, d\.chapter\)/.test(s("src/components/AdminAiEventsPanel.jsx")));
+  // J1 (Julie 19/12): "sometimes the galleries have multiple locations".
+  const G2 = { id: "g2", display_name: "Gallery G (East)", based_in: "London", address: "9 Vyner St, London E2" };
+  check("J1 address: a second listing of the same gallery in that city -> no address filled", !P({}, [G, G2]).address && !P({}, [G, G2]).flags.some((f) => f.field === "address"));
+  check("J1 address: a second listing in ANOTHER city does not stop it", P({}, [G, { ...G2, based_in: "Hong Kong" }]).address === G.address);
+  check("J1 address: a listing naming several places (\"Hong Kong, London\") -> no address filled", !P({}, [{ ...G, based_in: "Hong Kong, London" }]).address);
+  check("J1 oneLocation", A.oneLocation(G, [G]) && !A.oneLocation(G, [G, G2]) && A.oneLocation(G, [G, { ...G2, based_in: "Bern" }], "London") && !A.oneLocation({ ...G, based_in: "" }, [G]));
+  check("J1 address: the editor checks the gallery's other listings and says why it left the address empty", /oneLocation\(l, same, d\.chapter\)/.test(s("src/components/AdminAiEventsPanel.jsx")) && /more than one location, so its address was not filled in/.test(s("src/components/AdminAiEventsPanel.jsx")));
 }
 const HK = { id: "hk", display_name: "MDC", based_in: "Hong Kong" }, MI = { id: "mi", display_name: "MDC (Milan)", based_in: "Milano" };
 const pd = (chapter, src, ls, x = {}) => A.placeDraft({ chapter, venue: src.name, organiser: src.name, evidence: { city: chapter }, flags: [{ field: "venue", message: "Venue taken from the gallery's listing, not the page." }], ...x }, src, ls);

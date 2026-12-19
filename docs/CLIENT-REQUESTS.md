@@ -926,3 +926,40 @@ Split into one item each (worked one at a time):
   it scrolls or fades in. Mouse only, never on phones. Tested on TEST: pointer "auto",
   no frame on text or margins, frame fits the picture exactly (0 px off) on an artist
   page and the Artists page, also after scrolling; no frame on a phone tap.
+
+## Julie, 19/12 (relayed by the owner 2026-12-19, the owner's words)
+
+> she said there is a big problem that its using the gallery locations for the event address that is in the evet
+>
+> and sometimes the event are at diffrenent locations to the gallery and sometines the galleries have multiple locations
+
+- J1 Event location must come from the event's own address, not the gallery's. IN PROGRESS 2026-12-19.
+  Found (live, read-only): the map placed an event on the pin of the gallery whose name is the
+  venue BEFORE looking at the event's own address (B7 rule). 330 of 405 placed upcoming events
+  sit exactly on a gallery pin; for 312 the event's address text differs from the gallery's
+  (mostly the same address written differently, but e.g. David Kordansky: event in New York,
+  pin on their Los Angeles gallery; annex14: Bern events on their Zurich pin; Axel Vervoordt:
+  Belgium event on their Hong Kong pin; Blouin Division: Montréal event on a Toronto pin).
+  BUILT 2026-12-19 (v12, not yet live):
+  - src/lib/eventPlace.js: the event's own address decides. A listing's exact pin only when the
+    address IS that listing's address (written alike: house numbers must match; St/Street,
+    W/West, ON/Ontario...) or the look-up lands within 250 m of it. Of a gallery's several
+    listings, the one at the event's address. A look-up more than 50 km from every location of
+    the gallery is retried in the gallery's city ("H303, Hollywood" -> Hong Kong); a far result
+    is kept only with a real house number (a real show in another city stays there). "Online",
+    "TBA" etc.: no pin. No address at all: the gallery's pin as before.
+  - 043_event_own_address.sql (+ revert): ai_event_publish copies the gallery's pin only when
+    the event has no address or the gallery's own; an update with a new address clears the pin.
+    The app then places it (admin Publish and the organiser's Approve). NOT RUN yet.
+  - H3 guard: the gallery's address is filled in only for a gallery with ONE location (its
+    listing names one place and no other listing of the same website is in that city); the
+    editor otherwise says "This gallery has more than one location...".
+  - Gallery "Post Exhibition": a Venue field (another venue never gets the gallery's address).
+  - scripts/fix-event-pins.mjs: dry run by default, applies only a reviewed plan with --yes.
+    TEST rehearsal: 2 throwaway events (New York address / "Online" on a Hong Kong gallery pin)
+    -> moved to 520 W 20th St Manhattan / cleared; second run 0 changed; TEST plan refused on
+    LIVE; throwaways deleted. LIVE dry run (nothing written): 328 upcoming events on a gallery
+    pin with their own address: 238 already right, 67 to move (e.g. 13 David Zwirner shows in
+    New York/LA/Paris/London off their Hong Kong pin), 4 "Online" to clear, 19 not found (kept).
+    8 vague ones checked by hand. Reviewed plan: docs/plans/j1-event-pins-live-plan.json. NOT APPLIED.
+  - Tests: verify:eventmap 57/57, verify:ai-events 269/269.
