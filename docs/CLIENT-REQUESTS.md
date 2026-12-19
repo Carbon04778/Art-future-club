@@ -970,3 +970,11 @@ Split into one item each (worked one at a time):
   after the push 8/8 (new code in the bundle, pages load, phone card rows with arrows, no errors).
   043: run on TEST (own_address_rule 1), then on LIVE (owner, 2026-12-19). 042 confirmed on live
   (352/352 approved works have ids). Live pin fix (67 moves, 4 cleared): NOT applied, waiting for OK.
+  LIVE PIN FIX APPLIED 2026-12-19 (owner: "yes please ... apply the changes professionally"):
+  pre-check 71/71 still exactly as planned; backup of their pins in
+  docs/plans/j1-event-pins-backup-2026-12-19T06-47-32-647Z.json, undo plan docs/plans/j1-event-pins-UNDO.json
+  (npx vite-node scripts/fix-event-pins.mjs --commit docs/plans/j1-event-pins-UNDO.json --yes).
+  Applied one event at a time, each only if its pin was unchanged: 71 updated, 0 skipped.
+  Cross-check: 71/71 as planned, the other 257 untouched, pinned events 778 -> 774 (4 "Online"
+  cleared; 2 past "online" shows from June-August keep theirs, never on the map). Live visitor
+  check (phone): Zwirner London/LA shows show their own address and directions, map loads, no errors: 5/5.

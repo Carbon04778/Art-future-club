@@ -51,8 +51,9 @@ if (has("--commit")) {
   let done = 0, skipped = 0;
   for (const r of rows) {
     // Only if the pin is still the one the plan saw (nobody fixed it meanwhile).
-    const q = `event?id=eq.${r.id}&geo_lat=eq.${r.from.geo_lat}&geo_lng=eq.${r.from.geo_lng}`;
-    const res = await fetch(U + "/rest/v1/" + q, { method: "PATCH", headers: { ...H, "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify(r.action === "clear" ? { geo_lat: null, geo_lng: null } : r.to) });
+    const at = (k) => (r.from[k] == null ? `${k}=is.null` : `${k}=eq.${r.from[k]}`);
+    const q = `event?id=eq.${r.id}&${at("geo_lat")}&${at("geo_lng")}`;
+    const res = await fetch(U + "/rest/v1/" + q, { method: "PATCH", headers: { ...H, "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify(r.action === "clear" || !r.to ? { geo_lat: null, geo_lng: null } : r.to) });
     if (!res.ok) throw new Error(`event ${r.id}: ${res.status} ${await res.text()}`);
     const out = await res.json();
     if (out.length === 1) done++; else skipped++;
