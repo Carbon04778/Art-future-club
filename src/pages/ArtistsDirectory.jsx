@@ -12,6 +12,7 @@ import { useDataRevision } from "@/lib/dataRevision";
 import { useProgressiveList, staggerDelay } from "@/hooks/useProgressiveList";
 import { isForSale } from "@/lib/workSale";
 import { DISCIPLINES as ALL_DISCIPLINES, hasDiscipline, disciplineLabel } from "@/lib/disciplines";
+import { rankSearch } from "@/lib/searchRank";
 
 // The same list as the profile form. This copy had lost Printmaking, so an
 // artist who chose it could never be found by the filter.
@@ -48,7 +49,7 @@ export default function ArtistsDirectory() {
     ).then(setArtists);
   }, [rev]);
 
-  const filtered = artists.filter((a) => {
+  const matching = artists.filter((a) => {
     // Any of the artist's disciplines, not only the main one (A3).
     if (filter !== "All" && !hasDiscipline(a, filter)) return false;
     // Matched on chapter OR based_in, the same rule the chapter page uses.
@@ -62,12 +63,10 @@ export default function ArtistsDirectory() {
     if (premiumOnly && !a.is_premium) return false;
     // B2: a sold work is no longer for sale.
     if (forSaleOnly && !a.portfolio_works?.some(isForSale)) return false;
-    if (search) {
-      const q = search.toLowerCase();
-      if (!a.display_name?.toLowerCase().includes(q) && !disciplineLabel(a).toLowerCase().includes(q) && !a.based_in?.toLowerCase().includes(q)) return false;
-    }
     return true;
   });
+  // K1: best matches first (name, then discipline and city); the usual order within each.
+  const filtered = rankSearch(matching, search, (a) => ({ name: a.display_name, places: [disciplineLabel(a), a.based_in] }));
 
   // Batched last, so every filter above still searches the whole directory.
   const { visible, sentinelRef, hasMore, shown, total } = useProgressiveList(filtered);

@@ -10,6 +10,7 @@ import UnpublishedBadge from "@/components/UnpublishedBadge";
 import { chapterFilterOptions } from "@/lib/chaptersData";
 import { useDataRevision } from "@/lib/dataRevision";
 import { useProgressiveList, staggerDelay } from "@/hooks/useProgressiveList";
+import { rankSearch } from "@/lib/searchRank";
 
 /*
  * "Uncategorised" is not a discipline — it selects galleries that have no
@@ -27,6 +28,20 @@ import { useProgressiveList, staggerDelay } from "@/hooks/useProgressiveList";
  */
 const INTERESTS = ["All", "Painting", "Sculpture", "Photography", "Installation", "Video Art", "Performance", "Drawing", "Ceramics", "Digital Art", "Mixed Media", "Uncategorised"];
 const CHAPTERS = chapterFilterOptions("All Chapters");
+
+/*
+ * Alphabetical, always (within each search group, K1).
+ *
+ * The list came back in whatever order the database returned, so finding a
+ * particular gallery meant reading the whole page. localeCompare with
+ * numeric handling keeps "10 Chancery Lane" before "2 Ships" rather than
+ * sorting by character code, and ignores case.
+ */
+const byGalleryName = (a, b) =>
+  (a.display_name || "").localeCompare(b.display_name || "", undefined, {
+    sensitivity: "base",
+    numeric: true,
+  });
 
 export default function GalleryShowcase() {
   const [galleries, setGalleries] = useState([]);
@@ -58,7 +73,7 @@ export default function GalleryShowcase() {
     return acc;
   }, new Set());
 
-  const filtered = galleries.filter((g) => {
+  const matching = galleries.filter((g) => {
     const disciplines = g.interests || [];
     if (filter === "Uncategorised") {
       if (disciplines.length) return false;
@@ -67,26 +82,10 @@ export default function GalleryShowcase() {
     }
     if (chapter !== "All Chapters" && g.based_in && !g.based_in.includes(chapter)) return false;
     if (forSaleOnly && !saleByGallery.has(g.id)) return false;
-    if (search) {
-      const q = search.toLowerCase();
-      if (!g.display_name?.toLowerCase().includes(q) && !g.based_in?.toLowerCase().includes(q) && !g.bio?.toLowerCase().includes(q)) return false;
-    }
     return true;
-  })
-    /*
-     * Alphabetical, always.
-     *
-     * The list came back in whatever order the database returned, so finding a
-     * particular gallery meant reading the whole page. localeCompare with
-     * numeric handling keeps "10 Chancery Lane" before "2 Ships" rather than
-     * sorting by character code, and ignores case.
-     */
-    .sort((a, b) =>
-      (a.display_name || "").localeCompare(b.display_name || "", undefined, {
-        sensitivity: "base",
-        numeric: true,
-      })
-    );
+  });
+  // K1: best matches first (name, then city, then description), A–Z within each.
+  const filtered = rankSearch(matching, search, (g) => ({ name: g.display_name, places: [g.based_in], texts: [g.bio] }), byGalleryName);
 
   /*
    * Batching happens LAST, on the already-filtered and sorted list, so search

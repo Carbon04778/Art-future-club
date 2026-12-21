@@ -8,6 +8,7 @@ import CollectorsGate from "@/components/CollectorsGate";
 import { PEOPLE_TYPES, isPeopleType } from "@/lib/venueTypes";
 import { collectorPath } from "@/lib/slugs";
 import { useDataRevision } from "@/lib/dataRevision";
+import { rankSearch } from "@/lib/searchRank";
 
 /**
  * The Collectors page (B10). Members only — see CollectorsGate. The list is
@@ -37,8 +38,8 @@ function CollectorList() {
       .catch(() => setRows([]));
   }, [rev]);
 
-  const q = query.trim().toLowerCase();
-  const shown = (rows || []).filter((r) => !q || [r.display_name, r.based_in, r.bio, ...(r.interests || [])].filter(Boolean).some((s) => String(s).toLowerCase().includes(q)));
+  // K1: best matches first (name, then city and interests, then description).
+  const shown = rankSearch(rows || [], query, (r) => ({ name: r.display_name, places: [r.based_in, ...(r.interests || [])], texts: [r.bio] }));
 
   return (
     <div className="px-6 py-16 md:px-10" data-testid="collectors-page">

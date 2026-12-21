@@ -11,6 +11,7 @@ import { motion } from "framer-motion";
 import { chapterFilterOptions } from "@/lib/chaptersData";
 import { useDataRevision } from "@/lib/dataRevision";
 import { useProgressiveList, staggerDelay } from "@/hooks/useProgressiveList";
+import { rankSearch } from "@/lib/searchRank";
 
 const CHAPTERS = chapterFilterOptions("All");
 const PLURAL = { "Art Store": "Art Stores", Framer: "Framers", Printer: "Printers" };
@@ -47,15 +48,17 @@ export default function Directory() {
       .finally(() => setLoading(false));
   }, [rev]);
 
-  const q = query.trim().toLowerCase();
-  const filtered = rows
-    .filter((v) => {
+  // K1: best matches first (name, then city/address/type, then description), A–Z within each.
+  const filtered = rankSearch(
+    rows.filter((v) => {
       const inChapter = chapter === "All" || (v.based_in || "").includes(chapter) || (v.address || "").includes(chapter);
       const inCategory = category === "All" || v.type === category;
-      const matches = !q || [v.display_name, v.based_in, v.address, v.bio, v.type].filter(Boolean).some((s) => s.toLowerCase().includes(q));
-      return inChapter && inCategory && matches;
-    })
-    .sort((a, b) => (a.display_name || "").localeCompare(b.display_name || "", undefined, { sensitivity: "base", numeric: true }));
+      return inChapter && inCategory;
+    }),
+    query,
+    (v) => ({ name: v.display_name, places: [v.based_in, v.address, v.type], texts: [v.bio] }),
+    (a, b) => (a.display_name || "").localeCompare(b.display_name || "", undefined, { sensitivity: "base", numeric: true }),
+  );
 
   const { visible, sentinelRef, hasMore, shown, total } = useProgressiveList(filtered);
 

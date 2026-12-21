@@ -1005,3 +1005,22 @@ To fix (found, not fixed yet):
 Checked and fine: no broken pictures, no page errors, no sideways scroll on phones, sign-in pages ask
 to sign in, unknown addresses say not available, every work has its id, no broken saved works, no
 duplicate gallery slugs, every published AI draft has its event.
+
+## Julie, 21/12 (relayed by the owner 2026-12-21, the owner's words)
+
+> she said she noticed hat the search fuctions well for instance in the galleries when she is looking for qith and she searches q that its untill she searches most of the lettr before is shows check if that correct or needs fix
+
+- K1 Search shows the wanted gallery only after most of the name is typed. CONFIRMED on live
+  (read-only, 604 galleries): the search matched the letters anywhere in the name, city OR the
+  whole description, then listed A–Z. "q": 147 results, all from descriptions ("unique",
+  "technique"); "pa": 410 results, first name starting "Pa" is #318; "pace": 232 results, Pace
+  Gallery #184. Same matching on the Directory and Collectors pages; Artists matches name,
+  discipline and city but also lists A–Z.
+  BUILT 2026-12-21: one ranked search (src/lib/searchRank.js) on Galleries, Directory, Collectors
+  and Artists: name starts with it -> a word of the name starts with it -> name contains it ->
+  city/address/discipline -> description; A–Z within each group; accents, capitals and
+  punctuation ignored ("spruth" -> Sprüth Magers). With 1–2 letters only names and places count.
+  On live data (read-only): "pace" Pace Gallery #184 -> #1; "whi" White Cube #66 -> #1;
+  "kar" Karma #5 -> #1; "pa" 410 results -> 24, all names starting "Pa"; "q" 147 -> 2 (Double Q
+  Gallery, Erynne Byrd-Quigtar). Tests: verify:search 23/23 (new); real Chrome on TEST typing
+  into Galleries and Artists, phone + desktop: 18/18.
