@@ -1024,3 +1024,8 @@ duplicate gallery slugs, every published AI draft has its event.
   "kar" Karma #5 -> #1; "pa" 410 results -> 24, all names starting "Pa"; "q" 147 -> 2 (Double Q
   Gallery, Erynne Byrd-Quigtar). Tests: verify:search 23/23 (new); real Chrome on TEST typing
   into Galleries and Artists, phone + desktop: 18/18.
+  LIVE 2026-12-21 (owner: "when you are done push and test"): verify:all 2724 checks 0 failed;
+  pushed v11/GitHub 2853406..16ea397, bundle index-Bu7dIQSW.js. Live, real Chrome: typed "q" ->
+  2 galleries (Double Q Gallery, Erynne Byrd-Quigtar); "pa" -> 24, Pablo Bogdan, Pace, Page
+  Waterman first; "pace" -> Pace Gallery first; "whi" -> White Cube first. Typing test on Galleries
+  and Artists, phone + desktop: 18/18, no page errors.
