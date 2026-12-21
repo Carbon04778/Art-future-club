@@ -1,10 +1,70 @@
 # Outstanding
 
 Running list of open items for the v12 gallery import and the claim path.
-Tick things off here as they land. Last updated 2026-09-18.
+Tick things off here as they land. Last updated 2026-12-21.
 
 Julie's change requests (batches A and B) are tracked separately, word for
 word, in [CLIENT-REQUESTS.md](CLIENT-REQUESTS.md).
+
+## To do — from the full read-only check of 2026-12-19
+
+Found by a read-only check of the live site (nothing was changed): lint and
+verify:all passed (48 groups, 2697 checks, 0 failed); all 1857 sitemap pages
+load; real Chrome on 208 live pages, phone and desktop; live data checks; 400
+random pictures all load. Full write-up in [CLIENT-REQUESTS.md](CLIENT-REQUESTS.md)
+under "Full read-only check, 2026-12-19".
+
+Rules for each item: test on TEST first, dry run before any live data change,
+owner's OK before changing live data or pushing.
+
+### First (before Julie looks)
+- [ ] **1. Bare "USD" on the artwork page.** A work marked for sale with no
+      price shows "USD" and nothing else (36 works on live). Use `priceLabel`
+      from `src/lib/workSale.js` in `src/pages/ArtworkDetail.jsx` (lines ~55 and ~241).
+- [ ] **7. Failing request on every article page.** `src/pages/ArticleReader.jsx`
+      calls `Article.get(slug)` with the readable address first, a 400 error
+      ("invalid input syntax for type uuid") on 23/23 article pages before the
+      slug lookup works. Only look up by id when `isUuid(slug)` (`src/lib/slugs.js`).
+      Same 400 on unknown artist and event addresses (`findBySlugOrId`).
+- [ ] **4. "Art, Writing, and Friendship" ends before it starts.** One live
+      event (`/events/art-writing-and-friendship`). Show the dates to the owner, then correct.
+
+### Next (live data, dry run + owner's OK each)
+- [ ] **5. 189 upcoming events are not on the map.** Many have a good address
+      that was never looked up. Place them with the J1 rule (`src/lib/eventPlace.js`),
+      same dry-run/plan/commit pattern as `scripts/fix-event-pins.mjs`.
+- [ ] **2. Duplicate events.** 12 HK WALLS pairs (2015/2026, all past) and ~5
+      others with a "-2" copy: The Ideal: Art Education..., Beyond the
+      Ordinary – Contemporary Book Art, Mr. Mena 2015, V3RBO 2026, Active
+      Imagination with Dez'Mon Omega Fair. Decide which copy to keep (likes,
+      saves and links may point at either).
+- [ ] **3. An event titled as a web link:**
+      `https://carpenters.art/exhibitions/legenda-molenschot-paris-2026` (Carpenters Workshop Gallery).
+- [ ] **6. Pasted website menu as an address:** MKG127 "Shades of
+      Transparency" ("ARTISTS EXHIBITIONS ART FAIRS NEWS CONTACT STORE MKG127 1445 Dundas St...").
+
+### Later (polish)
+- [ ] **8. SEO titles and headings.** Artists, Galleries, Venues, Events,
+      Editorial, Open Calls, Map, About, Terms, Privacy, Cookies... all share
+      "Art Future Club — Global Artist Community", in the browser and in the
+      server version Google reads. Home, Membership policy and Upgrade have no H1.
+- [ ] **9. Hong Kong Cultural Centre** listing carries the Xiqu Centre's SEO
+      title ("Xiqu Centre Hong Kong | Cantonese Opera in West Kowloon").
+- [ ] **10. Small data gaps.** No map pin: Caviar20, Sarah Bouchard Gallery.
+      No photo: christie melville. No works: JoyNess, Mia Nel, Bharat Khemlani.
+      Work without a picture: Viktoriya Burgess, "The Draft#1".
+
+### Other open items (carried over)
+- [ ] C11 contact exports: only newsletter subscribers can be exported; the
+      other exports Julie asked for are not built (only if the owner wants them).
+- [ ] C8 AI events: first real live run, the 10-20 gallery trial, the report email sender.
+- [ ] D4 slow event images and D5 image in "For you": status not verified.
+- [ ] Zoom lightbox has no dialog semantics (screen readers).
+- [ ] Rotate the Turnstile secret and EMAIL_SECRET.
+- [ ] Open Calls are free since 2026-11-22: remind the owner to run the 031 revert when premium returns.
+- [ ] Migration 012 exists only in the live database, not in the repo.
+- [ ] J1 follow-up: the 19 events whose address could not be found kept their old pin;
+      2 past "online" shows (June–Aug 2026) still have a pin (never on the map).
 
 ## Gallery import — `gallery-import-2026-09`
 
