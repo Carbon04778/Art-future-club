@@ -17,7 +17,7 @@ import CardRow from "@/components/CardRow";
 import { findBySlugOrId, artistPath } from "@/lib/slugs";
 import { absoluteUrl, applySeo, breadcrumbs, SITE_NAME } from "@/lib/seo";
 import { addJsonLd } from "@/hooks/useEntitySeo";
-import { isSold, isForSale, SOLD_LABEL } from "@/lib/workSale";
+import { isSold, isForSale, priceLabel, SOLD_LABEL } from "@/lib/workSale";
 import { disciplineLabel } from "@/lib/disciplines";
 import { loadAll } from "@/lib/loadAll";
 import { STATUS, effectiveStatus } from "@/lib/profileReadiness";
@@ -52,7 +52,8 @@ function WorkCard({ artist, work, index, showArtist }) {
       {showArtist && <p className="mt-0.5 break-words font-mono-caps text-[10px] text-primary">{artist.display_name}</p>}
       <p className="mt-0.5 break-words font-mono-caps text-[10px] text-muted-foreground">{[work.medium, work.year].filter(Boolean).join(" · ")}</p>
       {isSold(work) && <p className="mt-1 font-mono-caps text-[10px] text-muted-foreground">{SOLD_LABEL}</p>}
-      {isForSale(work) && <p className="mt-1 break-words font-mono-caps text-[10px] text-primary">{work.currency || "USD"} {work.price}</p>}
+      {/* priceLabel is "" for a work for sale with no price: it used to show a bare "USD". */}
+      {priceLabel(work) && <p className="mt-1 break-words font-mono-caps text-[10px] text-primary">{priceLabel(work)}</p>}
     </Link>
   );
 }
@@ -238,7 +239,8 @@ export default function ArtworkDetail() {
             )}
             {isForSale(work) && (
               <div className="mt-6" data-work-price>
-                <p className="break-words font-heading text-3xl">{work.currency || "USD"} {work.price}</p>
+                {/* No price set: no bare "USD" (36 works on live, 12/2026) — Enquire still offered. */}
+                {priceLabel(work) && <p className="break-words font-heading text-3xl">{priceLabel(work)}</p>}
                 {!isOwner && (
                   <button type="button" onClick={() => setInquiry(true)} className="mt-4 inline-flex items-center gap-2 bg-primary px-6 py-3 font-mono-caps text-[11px] text-primary-foreground hover:opacity-80">
                     <ShoppingBag className="h-3.5 w-3.5" /> Enquire to Purchase

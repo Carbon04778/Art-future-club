@@ -455,6 +455,33 @@ check("migration starts with trial on and schedule off", /trial_mode\s+boolean n
   check("039: undo removes the trigger and keeps the list", /drop trigger if exists afc_ai_auto_source/.test(r) && !/delete from|truncate/i.test(r));
 }
 
+// ---------- L2 / L3 (Julie, 12/2026): claimed galleries' approvals, and letting AFC publish for them
+{
+  const now = Date.parse("2026-12-28T12:00:00Z");
+  check("L2: waiting on a gallery, still running -> Awaiting organiser",
+    A.draftSection({ state: "awaiting_organiser", start_date: "2026-12-01", end_date: "2027-01-10" }, now) === "organiser");
+  check("L2: waiting on a gallery but ended -> History",
+    A.draftSection({ state: "awaiting_organiser", start_date: "2026-11-01", end_date: "2026-12-20" }, now) === "history");
+  check("L2: waiting, no dates -> stays Awaiting organiser", A.draftSection({ state: "awaiting_organiser" }, now) === "organiser");
+
+  const m = s("supabase/migrations/044_afc_may_publish.sql"), r = s("supabase/migrations/044_afc_may_publish.revert.sql");
+  const page = s("src/pages/GalleryProfile.jsx"), choice = s("src/components/gallery/AfcPublishChoice.jsx");
+  const drafts = s("src/components/OrganiserEventDrafts.jsx"), panel = s("src/components/AdminAiEventsPanel.jsx");
+  const edit = s("src/components/AdminEditListingsPanel.jsx");
+  check("044: refuses to run over an unknown ai_event_review", /raise exception '044: public\.ai_event_review on this database is not the version in 036/.test(m));
+  check("044: guard runs before anything changes", m.indexOf("do $guard$") < m.indexOf("alter table public.collector_profile"));
+  check("044: column added, nullable (not asked = NULL)", /add column if not exists afc_may_publish boolean;/.test(m));
+  check("044: an allowing gallery skips its own approval", /elsif owner_id is not null and not coalesce\(may_publish, false\) then/.test(m));
+  check("044: publish_allowed goes through 'new' (no false 'gallery replied' email)", /set state = 'new'[^;]*;\s*\n\s*perform public\.ai_event_publish\(p_draft\);/.test(m));
+  check("044: revert restores 036 and keeps the answers", !/publish_allowed/.test(r.split("-- alter table")[0]) && /-- alter table public\.collector_profile drop column/.test(r));
+  check("L2: the owner sees Events to approve on their own page", /isActualOwner && !isDirectoryType\(profile\.type\)[\s\S]{0,300}<OrganiserEventDrafts user=\{user\} listingId=\{profile\.id\} \/>/.test(page));
+  check("L2: ended shows are not offered to the gallery", /\(d\.end_date \|\| d\.start_date\) >= today/.test(drafts));
+  check("L3: the owner's choice saves only that one column", /CollectorProfile\.update\(profile\.id, \{ afc_may_publish: allow \}\)/.test(choice));
+  check("L3: nothing shows before 044 has run", /!\("afc_may_publish" in profile\)\) return null/.test(choice));
+  check("L3: admin Publish now only when the gallery allows it", /awaiting_organiser" && allows === true[\s\S]{0,200}act\(d, "publish_allowed"\)/.test(panel));
+  check("L3: Edit Listings sends the box only when changed", /patch\.afc_may_publish === \(row\.afc_may_publish === true\)\) delete patch\.afc_may_publish/.test(edit));
+}
+
 console.log(`verify:ai-events — ${pass} passed, ${fails.length} failed`);
 if (fails.length) { for (const f of fails) console.log("  ✗", f); process.exit(1); }
 process.exit(0);

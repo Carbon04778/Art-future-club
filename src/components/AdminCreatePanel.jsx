@@ -89,6 +89,10 @@ export default function AdminCreatePanel({ onCreated }) {
     address: "",
     website: "",
     bio: "",
+    // L1: galleries and venues — as on the listing's own Edit Profile form.
+    opening_hours: "",
+    phone: "",
+    email: "",
   });
   const [interests, setInterests] = useState([]);
   const [seeking, setSeeking] = useState([]);
@@ -225,6 +229,9 @@ export default function AdminCreatePanel({ onCreated }) {
           address: form.address.trim(),
           website: cleanWebsite(form.website),
           bio: form.bio.trim(),
+          opening_hours: form.opening_hours.trim() || null,
+          phone: form.phone.trim() || null,
+          email: form.email.trim() || null,
           space_images: [],
           interests,
           partnership_type: form.partnership_type || null,
@@ -234,7 +241,13 @@ export default function AdminCreatePanel({ onCreated }) {
       setDone(`${form.display_name.trim()} created.`);
       setDuplicate("");
       setDupConfirmed(false);
-      setForm((f) => ({ ...f, display_name: "", based_in: "", address: "", website: "", bio: "", claim_email: "", instagram: "", twitter: "", linkedin: "", tiktok: "" }));
+      /*
+       * based_in is NOT cleared. It is a dropdown with no empty choice, so
+       * clearing it left the screen showing the first chapter while the next
+       * listing was saved with no city at all — out of every chapter filter.
+       * Keeping the chapter just used also suits adding several in one city.
+       */
+      setForm((f) => ({ ...f, display_name: "", address: "", website: "", bio: "", claim_email: "", instagram: "", twitter: "", linkedin: "", tiktok: "", opening_hours: "", phone: "", email: "" }));
       setInterests([]);
       setSeeking([]);
       setOpenToCommissions(false);
@@ -331,6 +344,18 @@ export default function AdminCreatePanel({ onCreated }) {
             <div>
               <label className="font-mono-caps text-[11px] text-muted-foreground">Address</label>
               <input className={`${field} mt-2`} value={form.address} onChange={(e) => set("address", e.target.value)} placeholder="Street, city" />
+            </div>
+            <div>
+              <label className="font-mono-caps text-[11px] text-muted-foreground">Opening hours</label>
+              <input className={`${field} mt-2`} value={form.opening_hours} onChange={(e) => set("opening_hours", e.target.value)} placeholder="Tue–Sat, 11:00–18:00" data-field="opening_hours" />
+            </div>
+            <div>
+              <label className="font-mono-caps text-[11px] text-muted-foreground">Phone</label>
+              <input className={`${field} mt-2`} value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="+852 …" data-field="phone" />
+            </div>
+            <div>
+              <label className="font-mono-caps text-[11px] text-muted-foreground">Contact email (shown on the page)</label>
+              <input type="email" className={`${field} mt-2`} value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="hello@…" data-field="email" />
             </div>
           </>
         )}

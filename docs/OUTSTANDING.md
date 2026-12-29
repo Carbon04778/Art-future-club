@@ -18,10 +18,12 @@ Rules for each item: test on TEST first, dry run before any live data change,
 owner's OK before changing live data or pushing.
 
 ### First (before Julie looks)
-- [ ] **1. Bare "USD" on the artwork page.** A work marked for sale with no
+- [x] **1. Bare "USD" on the artwork page.** Fixed 2026-12-28 (v12, not pushed) — priceLabel used. A work marked for sale with no
       price shows "USD" and nothing else (36 works on live). Use `priceLabel`
       from `src/lib/workSale.js` in `src/pages/ArtworkDetail.jsx` (lines ~55 and ~241).
-- [ ] **7. Failing request on every article page.** `src/pages/ArticleReader.jsx`
+- [x] **7. Failing request on every article page.** Fixed 2026-12-28 (v12, not pushed) for articles:
+      slug lookup first. NOT done the way first planned (isUuid) — the mock/test ids are not UUIDs,
+      so that would have broken test mode and verify-seo's "old id link" check. The same 400 on UNKNOWN artist/event addresses (findBySlugOrId) remains. `src/pages/ArticleReader.jsx`
       calls `Article.get(slug)` with the readable address first, a 400 error
       ("invalid input syntax for type uuid") on 23/23 article pages before the
       slug lookup works. Only look up by id when `isUuid(slug)` (`src/lib/slugs.js`).

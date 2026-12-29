@@ -692,7 +692,8 @@ export const auth = {
   async reviewAiEvent({ draftId, action, patch = {}, note = null }) {
     const d = table("AiEventDraft").find((x) => x.id === draftId);
     if (!d) throw new Error("This draft no longer exists.");
-    const next = { approve: "checked", reject: "rejected", restore: "new" }[action] || d.state;
+    // publish_allowed: L3 (migration 044) — a gallery that allows AFC to publish for it.
+    const next = { approve: "checked", reject: "rejected", restore: "new", publish_allowed: "published" }[action] || d.state;
     Object.assign(d, patch, { state: next, note });
     persist();
     return next;

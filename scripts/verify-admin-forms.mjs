@@ -48,9 +48,15 @@ const container = document.getElementById("root");
 mkdirSync(".tmp-forms", { recursive: true });
 
 /** Load a panel with the backend replaced by a stub. */
+let loads = 0;
 async function loadPanel(file, stub) {
   globalThis.__stub__ = stub;
-  const name = `${file.split("/").pop()}.jsx`;
+  /*
+   * A new file name per load. The stub is read when the module is evaluated,
+   * and the loader caches by path (the ?t= query does not bust it), so loading
+   * the same panel twice silently reused the FIRST stub.
+   */
+  const name = `${file.split("/").pop()}-${++loads}.jsx`;
   writeFileSync(
     `.tmp-forms/${name}`,
     readFileSync(`src/components/${file}.jsx`, "utf8").replace(
@@ -290,6 +296,84 @@ const ListingsPanel = await loadPanel("AdminEditListingsPanel", {
 // finding it in a form field proves the editor opened on get(), not the list.
 await editOpens({ label: "Edit listings", Component: ListingsPanel, expect: "Spilt Coffee" });
 await editSurvivesRefresh({ label: "Edit listings", Component: ListingsPanel, addWork: true });
+
+/*
+ * L1 (Julie, 12/2026): "when i go to update or edit galleries and venues It
+ * does not have all the original fields such as opening hours". The editor
+ * must show every detail the gallery's own Edit Profile form has, save an
+ * edited one, keep a non-chapter city as it is, and not write fields nobody
+ * touched (null must not become "").
+ */
+async function galleryFieldsSave() {
+  const FULL = { id: "g2", display_name: "Boston Test Gallery", type: "Gallery",
+    based_in: "Boston, USA", address: "1 Main St, Boston", user_id: null, claim_email: "",
+    avatar_url: "/g.jpg", cover_image_url: "/c.jpg", bio: "About.",
+    opening_hours: "Wed–Sat 11–6", phone: "+1 617 555 0100", email: "hi@boston.test",
+    facebook: "bostontest", linkedin: null, twitter: null, tiktok: null,
+    seo_title: "Boston Test Gallery", seo_description: null, seo_keywords: null };
+  const EMPTY = { id: "g3", display_name: "Empty Fields Space", type: "Gallery",
+    based_in: null, address: null, user_id: null, claim_email: null, avatar_url: null,
+    cover_image_url: null, bio: null, opening_hours: null, phone: null, email: null,
+    facebook: null, linkedin: null, twitter: null, tiktok: null, website: null, instagram: null,
+    seo_title: null, seo_description: null, seo_keywords: null, partnership_type: null };
+
+  for (const [row, kind] of [[FULL, "full"], [EMPTY, "empty"]]) {
+    const saved = [];
+    const Panel = await loadPanel("AdminEditListingsPanel", {
+      entities: {
+        ArtistProfile: { ...noop, get: byId([]) },
+        CollectorProfile: { ...noop, get: byId([row]), update: async (id, p) => { saved.push(p); return { id, ...p }; } },
+        AdminListing: { ...noop, page: async () => ({ rows: narrow([row], "collector"), count: 1 }) },
+      },
+      integrations: uploads,
+    });
+    container.innerHTML = "";
+    const root = createRoot(container);
+    try {
+      await new Promise((r) => { root.render(React.createElement(MemoryRouter, null, React.createElement(Panel))); setTimeout(r, 500); });
+      [...container.querySelectorAll("button")].find((b) => b.textContent.trim() === "Edit")
+        ?.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 500));
+      const f = (k) => container.querySelector(`[data-field="${k}"]`);
+      const basedIn = container.querySelector("select[data-based-in]");
+
+      if (kind === "full") {
+        for (const k of ["opening_hours", "phone", "email", "facebook", "linkedin", "twitter", "tiktok", "seo_title", "seo_description", "seo_keywords"]) {
+          check(`L1 gallery editor has ${k}`, !!f(k));
+        }
+        check("L1 opening hours prefilled", f("opening_hours")?.value === "Wed–Sat 11–6", f("opening_hours")?.value);
+        check("L1 phone prefilled", f("phone")?.value === "+1 617 555 0100", f("phone")?.value);
+        check("L1 contact email prefilled", f("email")?.value === "hi@boston.test", f("email")?.value);
+        check("L1 a non-chapter city shows as itself", basedIn?.value === "Boston, USA", basedIn?.value);
+        const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+        setValue.call(f("opening_hours"), "Tue–Sun 10–7");
+        f("opening_hours").dispatchEvent(new window.Event("input", { bubbles: true }));
+      } else {
+        check("L1 a listing with no city shows Not set", basedIn?.value === "", basedIn?.value);
+      }
+
+      container.querySelector("form").dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true }));
+      await new Promise((r) => setTimeout(r, 400));
+      const p = saved[0] || {};
+      check(`L1 ${kind}: Save sends one update`, saved.length === 1, String(saved.length));
+      if (kind === "full") {
+        check("L1 edited opening hours are saved", p.opening_hours === "Tue–Sun 10–7", p.opening_hours);
+        check("L1 untouched phone is kept", p.phone === "+1 617 555 0100", p.phone);
+        check("L1 the city stays Boston", p.based_in === "Boston, USA", p.based_in);
+        check("L1 never-set LinkedIn is not written", !("linkedin" in p), JSON.stringify(p.linkedin));
+      } else {
+        const written = Object.keys(p).filter((k) => p[k] === "");
+        check("L1 empty boxes on never-set fields are not written", written.length === 0, written.join(", "));
+        check("L1 no city is NOT turned into the first chapter", !("based_in" in p), String(p.based_in));
+      }
+    } catch (err) {
+      check(`L1 ${kind}: gallery editor works`, false, err.message);
+    } finally {
+      root.unmount();
+    }
+  }
+}
+await galleryFieldsSave();
 
 const ArticlesPanel = await loadPanel("AdminArticlesPanel", {
   entities: { Article: { ...noop, list: async () => ARTICLES } },

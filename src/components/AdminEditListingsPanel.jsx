@@ -546,7 +546,12 @@ function EditForm({ row, onCancel, onSave, busy }) {
     cover_focal_x: row.cover_focal_x ?? 50,
     cover_focal_y: row.cover_focal_y ?? 50,
     claim_email: row.claim_email || "",
-    based_in: row.based_in || CHAPTER_OPTIONS[0],
+    /*
+     * Kept as stored. It used to fall back to the FIRST chapter, so opening a
+     * listing with no city and pressing Save quietly filed it under that
+     * chapter. Empty now stays empty ("Not set" in the dropdown).
+     */
+    based_in: row.based_in || "",
     website: row.website || "",
     bio: row.bio || "",
     instagram: row.instagram || "",
@@ -560,6 +565,25 @@ function EditForm({ row, onCancel, onSave, busy }) {
           // `common` below spreads the whole form into the patch, so putting it
           // here keeps it out of an artist update entirely.
           interests: row.interests || [],
+          /*
+           * L1 (Julie, 12/2026): every field the gallery's own Edit Profile
+           * form has. These were not editable here at all, so an admin could
+           * not add opening hours or a phone number to a listing. All are
+           * collector_profile columns (001, 016), so they stay in this branch
+           * and never reach an artist update.
+           */
+          opening_hours: row.opening_hours || "",
+          phone: row.phone || "",
+          email: row.email || "",
+          facebook: row.facebook || "",
+          linkedin: row.linkedin || "",
+          twitter: row.twitter || "",
+          tiktok: row.tiktok || "",
+          seo_title: row.seo_title || "",
+          seo_description: row.seo_description || "",
+          seo_keywords: row.seo_keywords || "",
+          // L3 (migration 044). Absent from the row until 044 has run.
+          ...("afc_may_publish" in row ? { afc_may_publish: row.afc_may_publish === true } : {}),
         }),
   });
 
@@ -623,7 +647,12 @@ function EditForm({ row, onCancel, onSave, busy }) {
           ? { cover_image_url, cover_focal_x: form.cover_focal_x, cover_focal_y: form.cover_focal_y }
           : {};
 
-      onSave(row, {
+      /*
+       * A box left empty on a field that was never set must not be written:
+       * null -> "" would count as a change to a field nobody touched. Only
+       * fields that held something before can be cleared to "".
+       */
+      const patch = {
         // Links tidied as typed: "www." gets https://, "@" goes (B13).
         ...cleanLinks(common),
         ...coverFields,
@@ -634,7 +663,15 @@ function EditForm({ row, onCancel, onSave, busy }) {
         // must be null rather than "", or every blank listing would match
         // each other.
         claim_email: form.claim_email.trim().toLowerCase() || null,
-      });
+      };
+      for (const k of Object.keys(patch)) {
+        if (patch[k] === "" && (row[k] === null || row[k] === undefined)) delete patch[k];
+      }
+      // L3: sent only when the box was actually changed (NULL = never asked
+      // must not become false just because the form was saved).
+      if ("afc_may_publish" in patch && patch.afc_may_publish === (row.afc_may_publish === true)) delete patch.afc_may_publish;
+
+      onSave(row, patch);
     } catch (err) {
       /*
        * There was no catch here at all.
@@ -778,7 +815,15 @@ function EditForm({ row, onCancel, onSave, busy }) {
 
         <div>
           <label className="font-mono-caps text-[10px] text-muted-foreground">Based in</label>
-          <select className={`${field} mt-1`} value={form.based_in} onChange={(e) => set("based_in", e.target.value)}>
+          {/* Still the chapter list (the Galleries and Venues pages match
+              chapters against this text), plus "Not set" and the listing's own
+              value when it is not a chapter — "Boston, USA" used to display as
+              the first chapter, so the form showed the wrong city. */}
+          <select className={`${field} mt-1`} value={form.based_in} onChange={(e) => set("based_in", e.target.value)} data-based-in>
+            <option value="">Not set</option>
+            {row.based_in && !CHAPTER_OPTIONS.includes(row.based_in) && (
+              <option value={row.based_in}>{row.based_in}</option>
+            )}
             {CHAPTER_OPTIONS.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </div>
@@ -797,6 +842,72 @@ function EditForm({ row, onCancel, onSave, busy }) {
           <label className="font-mono-caps text-[10px] text-muted-foreground">Short bio</label>
           <textarea rows={3} className={`${field} mt-1`} value={form.bio} onChange={(e) => set("bio", e.target.value)} />
         </div>
+
+        {/* L1: the rest of a gallery / venue's details, as on its own Edit
+            Profile form. Galleries and venues only — artist_profile has none
+            of these columns. */}
+        {row._kind === "collector" && (
+          <>
+            <div>
+              <label className="font-mono-caps text-[10px] text-muted-foreground">Opening hours</label>
+              <input className={`${field} mt-1`} value={form.opening_hours} onChange={(e) => set("opening_hours", e.target.value)} placeholder="Tue–Sat, 11:00–18:00" data-field="opening_hours" />
+            </div>
+            <div>
+              <label className="font-mono-caps text-[10px] text-muted-foreground">Phone</label>
+              <input className={`${field} mt-1`} value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="+852 …" data-field="phone" />
+            </div>
+            <div>
+              <label className="font-mono-caps text-[10px] text-muted-foreground">Contact email (shown on the page)</label>
+              <input type="email" className={`${field} mt-1`} value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="hello@…" data-field="email" />
+              <p className="mt-1 text-xs text-muted-foreground">Not the claim email — this one does not let anyone take over the listing.</p>
+            </div>
+            <div>
+              <label className="font-mono-caps text-[10px] text-muted-foreground">Facebook</label>
+              <input className={`${field} mt-1`} value={form.facebook} onChange={(e) => set("facebook", e.target.value)} placeholder="@page or URL" data-field="facebook" />
+            </div>
+            <div>
+              <label className="font-mono-caps text-[10px] text-muted-foreground">LinkedIn</label>
+              <input className={`${field} mt-1`} value={form.linkedin} onChange={(e) => set("linkedin", e.target.value)} placeholder="@profile or URL" data-field="linkedin" />
+            </div>
+            <div>
+              <label className="font-mono-caps text-[10px] text-muted-foreground">X / Twitter</label>
+              <input className={`${field} mt-1`} value={form.twitter} onChange={(e) => set("twitter", e.target.value)} placeholder="@handle" data-field="twitter" />
+            </div>
+            <div>
+              <label className="font-mono-caps text-[10px] text-muted-foreground">TikTok</label>
+              <input className={`${field} mt-1`} value={form.tiktok} onChange={(e) => set("tiktok", e.target.value)} placeholder="@handle" data-field="tiktok" />
+            </div>
+            {row.user_id && "afc_may_publish" in form && (
+              <div className="md:col-span-2 border border-border p-3" data-afc-may-publish>
+                <label className="flex items-start gap-2 text-sm">
+                  <input type="checkbox" className="mt-1" checked={form.afc_may_publish} onChange={(e) => set("afc_may_publish", e.target.checked)} />
+                  <span>
+                    The gallery agrees that Art Future Club may publish the exhibitions we find for them
+                    <span className="block text-xs text-muted-foreground">
+                      {row.afc_may_publish === true ? "They have allowed it." : row.afc_may_publish === false ? "They chose to approve each event themselves." : "Not answered yet."}{" "}
+                      Tick only with their agreement. They can still post their own, and change this on their page.
+                    </span>
+                  </span>
+                </label>
+              </div>
+            )}
+            <div className="md:col-span-2 border-t border-border pt-3">
+              <p className="font-mono-caps text-[10px] text-primary">Search engines (optional)</p>
+            </div>
+            <div className="md:col-span-2">
+              <label className="font-mono-caps text-[10px] text-muted-foreground">SEO title</label>
+              <input className={`${field} mt-1`} value={form.seo_title} onChange={(e) => set("seo_title", e.target.value)} data-field="seo_title" />
+            </div>
+            <div className="md:col-span-2">
+              <label className="font-mono-caps text-[10px] text-muted-foreground">SEO description</label>
+              <textarea rows={2} className={`${field} mt-1`} value={form.seo_description} onChange={(e) => set("seo_description", e.target.value)} data-field="seo_description" />
+            </div>
+            <div className="md:col-span-2">
+              <label className="font-mono-caps text-[10px] text-muted-foreground">SEO keywords</label>
+              <input className={`${field} mt-1`} value={form.seo_keywords} onChange={(e) => set("seo_keywords", e.target.value)} data-field="seo_keywords" />
+            </div>
+          </>
+        )}
 
         {row._kind === "collector" && (
           <div className="md:col-span-2">

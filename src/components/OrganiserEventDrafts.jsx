@@ -10,7 +10,7 @@ import { placePublishedDraft } from "@/lib/eventPlace";
  * A gallery owner approves events the AFC team prepared for their listing
  * (C8). The database only returns drafts for listings this member owns.
  */
-export default function OrganiserEventDrafts({ user }) {
+export default function OrganiserEventDrafts({ user, listingId = null }) {
   const [rows, setRows] = useState([]);
   const [asking, setAsking] = useState(null);
   const [note, setNote] = useState("");
@@ -23,14 +23,19 @@ export default function OrganiserEventDrafts({ user }) {
     let alive = true;
     (async () => {
       const mine = await base44.entities.CollectorProfile.filter({ user_id: user.id }, "-created_date", 20).catch(() => []);
+      // L2: on a gallery's own page, only that listing's events.
+      const ids = mine.map((m) => m.id).filter((id) => !listingId || id === listingId);
       // An admin can read every draft; here they see only their own listings'.
-      const list = mine.length
-        ? await base44.entities.AiEventDraft.filter({ state: "awaiting_organiser", listing_id: { $in: mine.map((m) => m.id) } }, "start_date", 100).catch(() => [])
+      const list = ids.length
+        ? await base44.entities.AiEventDraft.filter({ state: "awaiting_organiser", listing_id: { $in: ids } }, "start_date", 100).catch(() => [])
         : [];
-      if (alive) setRows(list);
+      // L2: a show that has already ended cannot be approved (the database
+      // refuses it), so it is not offered.
+      const today = new Date().toISOString().slice(0, 10);
+      if (alive) setRows(list.filter((d) => !(d.end_date || d.start_date) || (d.end_date || d.start_date) >= today));
     })();
     return () => { alive = false; };
-  }, [user?.id, rev]);
+  }, [user?.id, rev, listingId]);
 
   const act = async (d, action, text = null) => {
     setBusy(d.id); setMsg("");

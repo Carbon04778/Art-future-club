@@ -28,6 +28,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useGallerySeoMeta } from "@/hooks/useGallerySeoMeta";
 import GeoAddressField from "@/components/gallery/GeoAddressField";
 import SubmitForReview from "@/components/SubmitForReview";
+import OrganiserEventDrafts from "@/components/OrganiserEventDrafts";
+import AfcPublishChoice from "@/components/gallery/AfcPublishChoice";
 import ProfileSwitchPanel from "@/components/ProfileSwitchPanel";
 import { isModeratedCollectorType } from "@/lib/profileReadiness";
 import { findBySlugOrId, shouldRedirectToSlug, spacePath } from "@/lib/slugs";
@@ -166,6 +168,18 @@ export default function GalleryProfile() {
             kind="gallery"
             onSubmitted={(row) => setProfile((p) => ({ ...p, ...row }))}
           />
+        </div>
+      )}
+
+      {/* L2 + L3 (Julie, 12/2026): galleries did not know where to approve
+          the events AFC prepared for them — the list was only on the
+          Notifications page — so shows ended while waiting. The owner now
+          sees them here, on their own page, with the choice to let AFC
+          publish for them. The owner only; admins act from AI Events. */}
+      {isActualOwner && !isDirectoryType(profile.type) && (
+        <div className="mx-auto max-w-3xl px-6 pt-8 md:px-10">
+          <OrganiserEventDrafts user={user} listingId={profile.id} />
+          <AfcPublishChoice profile={profile} onUpdated={onProfileUpdated} />
         </div>
       )}
 

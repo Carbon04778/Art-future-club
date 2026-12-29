@@ -151,6 +151,22 @@ function DraftRow({ d, from, busy, editing, setEditing, act, dup, trial }) {
     if (id) base44.entities.Event.get(id).then((e) => alive && setOther(e)).catch(() => {});
     return () => { alive = false; };
   }, [dup, d.update_of]);
+  /*
+   * L3: may AFC publish for this gallery? Read only for drafts waiting on a
+   * gallery. Before migration 044 the column does not exist, the read fails,
+   * and the row simply shows no Publish now button — nothing else changes.
+   */
+  const [allows, setAllows] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    setAllows(null);
+    if (d.state === "awaiting_organiser" && d.listing_id) {
+      base44.entities.CollectorProfile.filter({ id: d.listing_id }, null, 1, "id,afc_may_publish")
+        .then((r) => alive && setAllows(r[0]?.afc_may_publish === true))
+        .catch(() => {});
+    }
+    return () => { alive = false; };
+  }, [d.state, d.listing_id]);
   const open = ["new", "changes"].includes(d.state);
   const late = d.state === "awaiting_organiser" && daysWaiting(d) >= 7;
   return (
@@ -161,7 +177,13 @@ function DraftRow({ d, from, busy, editing, setEditing, act, dup, trial }) {
         {dateRange(d)}{d.start_time ? ` · ${String(d.start_time).slice(0, 5)}` : ""} · {[d.venue, d.address, d.chapter].filter(Boolean).join(", ") || "location missing"} · {d.event_type}
         {STATE[d.state] ? ` · ${STATE[d.state]}` : ["new", "changes"].includes(d.state) && draftSection(d) === "history" ? " · Ended before it was reviewed" : ""}
         {late ? " · No reply from the organiser" : d.state === "awaiting_organiser" ? ` · waiting ${daysWaiting(d)} day${daysWaiting(d) === 1 ? "" : "s"}` : ""}
+        {d.state === "awaiting_organiser" && draftSection(d) === "history" ? " · Ended before the gallery answered" : ""}
       </p>
+      {d.state === "awaiting_organiser" && allows === false && draftSection(d) !== "history" && (
+        <p className="mt-1 text-xs text-muted-foreground" data-gallery-approves>
+          This gallery approves its own events. If they tell you Art Future Club may publish for them, tick that on their listing (Edit Listings) and this becomes one click.
+        </p>
+      )}
       {from && <p className="mt-1 font-mono-caps text-[10px] text-muted-foreground">Found on: {from.name}</p>}
       {d.note && <p className="mt-2 text-sm text-yellow-600">Note: {d.note}</p>}
       {d.update_of && open && <p className="mt-2 text-sm text-yellow-600">Approving will update the existing event{other ? ` “${other.title}”` : ""}.</p>}
@@ -189,6 +211,11 @@ function DraftRow({ d, from, busy, editing, setEditing, act, dup, trial }) {
         <a href={d.source_url} target="_blank" rel="noreferrer" className={`${btn} inline-flex items-center gap-1`}><ExternalLink className="h-3 w-3" /> View source</a>
         {(open || d.state === "awaiting_organiser") && <button type="button" className={btn} disabled={busy} onClick={() => setEditing(editing ? null : d.id)}>{editing ? "Close" : "Edit"}</button>}
         {open && !dup && <button type="button" className={`${btn} border-primary text-primary`} disabled={busy || editing} onClick={() => act(d, "approve")}>{trial ? "Approve (trial)" : "Approve"}</button>}
+        {d.state === "awaiting_organiser" && allows === true && (
+          <button type="button" className={`${btn} border-primary text-primary`} disabled={busy || editing} onClick={() => act(d, "publish_allowed")} data-publish-allowed>
+            Publish now (the gallery allows it)
+          </button>
+        )}
         {(open || d.state === "awaiting_organiser") && <button type="button" className={btn} disabled={busy} onClick={() => act(d, "reject")}>Reject</button>}
         {["rejected", "declined", "checked"].includes(d.state) && <button type="button" className={btn} disabled={busy} onClick={() => act(d, "restore")}>Review again</button>}
         {busy && <Loader2 className="h-4 w-4 animate-spin" />}

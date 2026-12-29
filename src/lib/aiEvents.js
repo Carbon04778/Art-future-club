@@ -595,8 +595,13 @@ export function draftSection(d, now = Date.now()) {
     if (d.state === "changes" || d.update_of || (d.flags || []).some((f) => !f.soft)) return "checking";
     return "ready";
   }
-  if (d.state === "awaiting_organiser") return "organiser";
-  void now;
+  if (d.state === "awaiting_organiser") {
+    // L2: a show that ended while the gallery never answered is no longer
+    // something to chase. It goes to History, out of the waiting list.
+    const today = new Date(now).toISOString().slice(0, 10);
+    if (draftLastDay(d) && draftLastDay(d) < today) return "history";
+    return "organiser";
+  }
   return "history";
 }
 

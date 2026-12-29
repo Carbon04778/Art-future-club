@@ -1029,3 +1029,66 @@ duplicate gallery slugs, every published AI draft has its event.
   2 galleries (Double Q Gallery, Erynne Byrd-Quigtar); "pa" -> 24, Pablo Bogdan, Pace, Page
   Waterman first; "pace" -> Pace Gallery first; "whi" -> White Cube first. Typing test on Galleries
   and Artists, phone + desktop: 18/18, no page errors.
+
+## Julie, end of December (relayed by the owner 2026-12-28, her words)
+
+> i found some more issues. when i go to update or edit galleries and venues It does not have all the original fields such as opening hours. some are missing and i need to add them
+> also the approval for events for claimed galleries is nto working
+> they dont seem to know how to approve them so some of the events already passed
+> can we have it so when they claim their account they can allow us to post the exhibitions for them but they still have the option to do it themselves as well
+
+Owner (same day): "don't push"; Julie feels things keep breaking while others are fixed.
+Checked in the code 2026-12-28 (nothing changed yet):
+
+- L1 Edit galleries/venues is missing fields. CONFIRMED. Admin → Edit Listings
+  (src/components/AdminEditListingsPanel.jsx) edits only name, logo, cover, claim email, type,
+  address, partnership, based in, website, Instagram, bio, disciplines. Missing although the
+  listing has them (and the gallery's own Edit Profile form shows them): opening hours, phone,
+  contact email, Facebook, LinkedIn, Twitter, TikTok, seeking, budget, SEO title/description/
+  keywords, map pin. Saving does NOT wipe them (only the shown fields are sent). Also: "Based in"
+  is a chapter-only dropdown, so a Boston/Zurich/Bangkok listing cannot show its city, and a
+  listing with none would be saved as the first chapter. Add Listing has no opening hours either.
+- L2 Claimed galleries do not approve their events. CONFIRMED how it fails: the only place a
+  gallery can approve is a box on /notifications, hidden while empty, with no link from their
+  own gallery page; the admin's "Awaiting organiser" tab can only Edit or Reject (no publish on
+  their behalf, the database allows only the owner, 034 ai_event_organiser_review); a waiting
+  event stays there after it ends. The "event awaiting your approval" email exists (037) but
+  only sends if Admin → Emails is switched on and the mail key is set — NOT verified on live.
+- L3 Let a gallery, when claiming, allow AFC to post its exhibitions, while still posting itself.
+  Not built. Needs a per-listing permission and a database change (TEST first, then live).
+
+Live, read-only (2026-12-28, GETs with the service key, nothing written): email sending ON, test
+mode OFF since 2026-12-10. 7 events waiting on galleries: Bernheim | Zürich 5 (2 already ended,
+oldest waiting 32 days), Galerie Andres Thalmann 2 (20 days). 10 claimed galleries/venues. The
+galleries' first "awaiting your approval" emails (5–9 Dec) went ONLY to the owner's test address
+(test mode); after 10 Dec they got the 3-day reminders but never the original request. One real
+"awaiting" email since (26 Dec). Main cause of L2, with the approval box being on /notifications only.
+
+BUILT 2026-12-28 (v12, not pushed — owner: "don't push", test on localhost):
+- L1 Admin → Edit Listings, galleries/venues: opening hours, phone, contact email (with a note it is
+  not the claim email), Facebook, LinkedIn, X/Twitter, TikTok, SEO title/description/keywords.
+  "Based in" stays the chapter dropdown (the Galleries/Venues chapter filters match on it;
+  verify:adminpanel guards that) but also offers "Not set" and the listing's own non-chapter city
+  ("Boston, USA" used to DISPLAY as the first chapter). Saving no longer writes "" over fields that
+  were never set, and a listing with no city is no longer saved as the first chapter. Add Listing:
+  opening hours, phone, contact email; it no longer saves the NEXT listing with no city (the reset
+  cleared based_in while the dropdown still showed the first chapter).
+- L2 The gallery's owner sees "Events to approve" on their OWN gallery page (not only
+  /notifications); ended shows are not offered (the database refuses them anyway, 034). Admin →
+  AI Events: a show that ended while waiting on a gallery moves to History ("Ended before the
+  gallery answered").
+- L3 Migration 044_afc_may_publish (+ revert): collector_profile.afc_may_publish (NULL = not asked).
+  When on, Julie's Approve publishes a claimed gallery's event at once; new admin action
+  "Publish now (the gallery allows it)" for events already waiting. The owner answers on their own
+  page ("Yes, Art Future Club may publish them" / "No, I will approve each one", changeable); Julie
+  can tick it in Edit Listings once a gallery agrees (only shown for claimed listings). Galleries
+  that already claimed start NOT allowed (unanswered) — nothing changes for them until they or
+  Julie say so. 044 is generated from 036's function body by a script (4 edits, each matched once)
+  and refuses to run if the database's ai_event_review is not 036's (md5 of the body), so nothing
+  unseen is overwritten. Publishing on a gallery's behalf goes through 'new' so the admin is not
+  emailed "the gallery replied". Rehearsed in PGlite 22/22 (run 4 times; the very first run failed
+  once while applying and could not be reproduced). NOT RUN on TEST or live yet.
+- Also: artwork page no longer shows a bare "USD" for a work for sale without a price (to-do 1);
+  article pages look up by readable address first, so no failing request on every article (to-do 7).
+- Tests: verify:adminforms 25 -> 48 (new L1 checks, and the test helper now loads each panel fresh —
+  it had been silently reusing the first stub); verify:ai-events 269 -> 284 (L2/L3).

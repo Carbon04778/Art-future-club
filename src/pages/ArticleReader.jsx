@@ -25,16 +25,24 @@ export default function ArticleReader() {
   useEffect(() => {
     let alive = true;
     (async () => {
-      try {
-        const a = await base44.entities.Article.get(slug);
-        if (alive) { setArticle(a); setLoading(false); return; }
-      } catch { /* not an id — try slug below */ }
+      /*
+       * Readable address FIRST — every article link uses one. The id lookup
+       * used to go first, and on the live database an id lookup with a slug
+       * is a 400 error ("invalid input syntax for type uuid") on every article
+       * page (23/23 in the 2026-12-19 check) before the slug lookup worked.
+       * Old links by id still work: the id lookup is the fallback. It is not
+       * skipped for non-UUIDs because the test data's ids are not UUIDs.
+       */
       try {
         const list = await base44.entities.Article.filter({ slug, published: true }, "-created_date", 1);
-        if (alive) {
-          if (list[0]) { setArticle(list[0]); } else { setNotFound(true); }
-          setLoading(false);
+        if (list[0]) {
+          if (alive) { setArticle(list[0]); setLoading(false); }
+          return;
         }
+      } catch { /* fall through to the id lookup */ }
+      try {
+        const a = await base44.entities.Article.get(slug);
+        if (alive) { setArticle(a); setLoading(false); }
       } catch {
         if (alive) { setNotFound(true); setLoading(false); }
       }
