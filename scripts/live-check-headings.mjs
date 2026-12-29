@@ -64,11 +64,11 @@ await p.evaluate(() => [...document.querySelectorAll("button")].find((x) => /^re
 await p.waitForFunction(() => [...document.querySelectorAll("button")].some((x) => /new article/i.test(x.innerText)), { timeout: 30000 }).catch(() => {});
 await p.evaluate(() => [...document.querySelectorAll("button")].find((x) => /new article/i.test(x.innerText))?.click());
 await sleep(2500);
-const adminOnly = await p.evaluate(() => [...document.querySelectorAll("button")].some((x) => /new article/i.test(x.innerText)) || !!document.querySelector("textarea[placeholder='Use blank lines to separate paragraphs.']"));
+const adminOnly = await p.evaluate(() => [...document.querySelectorAll("button")].some((x) => /new article/i.test(x.innerText)) || !!document.querySelector("textarea[data-article-body]"));
 R.ok("Live · real sign-in", "signed in through the real login page (admin-only editor reachable)", adminOnly);
 const hasBtn = await p.evaluate(() => [...document.querySelectorAll("button")].some((x) => x.innerText.trim().toLowerCase() === "+ add heading"));
 R.ok("Live · editor", "'+ Add heading' is in the live editor", hasBtn);
-const body = await p.$("textarea[placeholder='Use blank lines to separate paragraphs.']");
+const body = await p.$("textarea[data-article-body]");
 let value = "";
 if (body) {
   await body.click();
@@ -85,7 +85,7 @@ R.ok("Live · editor", "Add heading works in the live editor", value === "First 
 // close WITHOUT saving
 await p.evaluate(() => [...document.querySelectorAll("button")].find((x) => x.innerText.trim().toLowerCase() === "cancel")?.click());
 await sleep(1500);
-const closed = await p.evaluate(() => !document.querySelector("textarea[placeholder='Use blank lines to separate paragraphs.']"));
+const closed = await p.evaluate(() => !document.querySelector("textarea[data-article-body]"));
 const after = await countArticles();
 R.ok("Live · editor", "closed with Cancel — nothing was saved", closed && after === before, `articles before ${before}, after ${after}`);
 R.ok("Live · whole run", "no page errors", errs.length === 0, errs.join(" | "));

@@ -57,7 +57,7 @@ R.ok("Editor", "a hint explains how headings work", hint);
 await (await fieldAfter("Title")).type(TITLE);
 const author = await fieldAfter("Author");
 await author.click({ clickCount: 3 }); await author.type("B4 Tester");
-const body = await p.$("textarea[placeholder='Use blank lines to separate paragraphs.']");
+const body = await p.$("textarea[data-article-body]");
 await body.click();
 await body.type("Opening paragraph about the artist.");
 const addHeading = () => p.evaluate(() => [...document.querySelectorAll("button")].find((x) => x.innerText.trim().toLowerCase() === "+ add heading")?.click());
