@@ -511,7 +511,7 @@ export default function ArticleForm({ user, article, onClose, onCreated, onSaved
     <div className="fixed inset-0 z-50 bg-background/90 backdrop-blur-sm flex items-center justify-center p-6" onClick={onClose}>
       <div className="bg-card border border-border w-full max-w-6xl max-h-[92vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between px-6 py-5 border-b border-border shrink-0">
-          <p className="font-mono-caps text-[11px]">{isEdit ? "Edit Article" : "New Article"} <span className="text-muted-foreground">— live preview on the right</span></p>
+          <p className="font-mono-caps text-[11px]">{isEdit ? "Edit Article" : "New Article"} <span className="hidden text-muted-foreground lg:inline">— live preview on the right</span></p>
           <button onClick={onClose}><X className="h-4 w-4 text-muted-foreground" /></button>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 flex-1 min-h-0">
@@ -545,7 +545,7 @@ export default function ArticleForm({ user, article, onClose, onCreated, onSaved
               <textarea ref={bodyRef} data-article-body className={`${input} resize-none`} rows={14} value={form.body} onChange={(e) => set("body", e.target.value)} required placeholder={"Return = new line.\nEmpty line = new paragraph."} />
               <p className="mt-1 text-xs text-muted-foreground">
                 <b>Return</b> starts a new line (good for exhibition details). An <b>empty line</b> starts a new paragraph — the middle gallery and the closing image are placed between paragraphs.
-                A line that starts with <code className="font-mono">## </code> shows as a heading, and <code className="font-mono">**words**</code> show in bold — on the page they are styled (see the Live Preview).
+                A line that starts with <code className="font-mono">## </code> shows as a heading, and <code className="font-mono">**words**</code> show in bold — on the page they are styled (the Live Preview on the right shows how, on a wide screen).
               </p>
             </div>
 

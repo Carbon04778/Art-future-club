@@ -1127,3 +1127,15 @@ BUILT 2026-12-29 (local commit, not pushed):
   that already had them. The editor has a toolbar on top of the text box: "+ Add heading" and
   "B" (bold the selected words). Crawler text drops the ** markers.
 - Tests: verify:headings now 44 checks (adds line breaks, bold, toolbar, M1 default, M2 wiring).
+
+Live test 2026-12-29 (Claude in Chrome, logged in as admin, test changes reversed):
+all run checks PASS (gallery fields + save/restore, Add Listing fields, AI Events notes,
+editor line breaks/heading/bold/draft, like 0->1->0, comment, share, old articles, phone width).
+Skipped on purpose: ticking Bernheim's "may publish" (no consent) - covered on TEST (ui-test-l3 17/17).
+Test draft and test comment deleted by exact id afterwards; Bernheim unchanged (hours, not answered).
+Found: Google Maps on gallery pages shows "can't load Google Maps correctly" -
+BillingNotEnabledMapError (Google Cloud billing for the Maps key; not code).
+Found: Hyper-Border's closing details are typed on ONE line in the text (no Returns), so they show
+on one line - press Return between them. Nigel Hall event: venue "Galerie Andres Thalmann Paris"
+with a Zurich address (data to check). Editor said "live preview on the right" on narrow screens
+where the preview is hidden - wording now only shows on wide screens.
