@@ -100,6 +100,35 @@ check("crawlers never see the marker", read("../api/prerender.js").includes('.re
 check("crawler rule matches the page's rule", read("../src/lib/articleText.js").includes("const HEADING_RE = /^##(?=[ \\t]|$)[ \\t]*/;"));
 check("the article page reads text through the parser", /parseArticleText\(article\.body\)/.test(read("../src/components/ArticleBody.jsx")));
 
+// --- M3 (Julie, 28/12): Return = new line, bold --------------------------------------
+check("plain text drops bold markers", plainArticleText("A **big** show") === "A big show", plainArticleText("A **big** show"));
+check("plain text leaves a lone ** alone", plainArticleText("2 ** 3") === "2 ** 3");
+const r7 = await render({ body: "Galerie X\nZürich\n7.02.2026-9.08.2026\n\nNext paragraph.", layout: "cover_top" });
+const firstP = r7.html.match(/<p[^>]*>(.*?)<\/p>/s)?.[1] || "";
+check("Return inside a paragraph is a line break, not one run-on line", (firstP.match(/<br>/g) || []).length === 2, firstP);
+check("Return keeps every line's text", /Galerie X<br>Zürich<br>7\.02\.2026-9\.08\.2026/.test(firstP), firstP);
+check("an empty line still makes a new paragraph", flat(r7.seq).filter((x) => x.startsWith("P:")).length === 2, flat(r7.seq).join(" "));
+const r8 = await render({ body: "A **fiber heart** at the **Southside arts hub**.", layout: "cover_top" });
+check("**words** show in bold", /<strong[^>]*>fiber heart<\/strong>/.test(r8.html) && /<strong[^>]*>Southside arts hub<\/strong>/.test(r8.html), r8.html);
+check("the ** markers never show", !r8.html.includes("**"));
+const r9 = await render({ body: "Price 2 ** 3 and ** spaced **", layout: "cover_top" });
+check("stray or spaced ** is not turned into bold", !/<strong/.test(r9.html) && r9.html.includes("2 ** 3"), r9.html);
+check("editor has a Bold button", /onClick=\{addBold\}/.test(form) && /data-bold-button/.test(form));
+check("editor toolbar sits on the text box", /data-body-toolbar/.test(form));
+check("crawlers never see bold markers", read("../api/prerender.js").includes("\\*\\*"));
+
+// --- M1: new article starts with the gallery in the middle; existing keep their own ----
+check("a new article defaults to Gallery in Middle", /: article \? "cover_top" : "gallery_middle"/.test(form));
+
+// --- M2: like, comment and share on the article page --------------------------------------
+const reader = read("../src/pages/ArticleReader.jsx");
+check("article page has a Like button", /<LikeButton targetId=\{article\.id\} targetType="article"/.test(reader));
+check("article page has Share buttons", /<ShareButtons url=\{pageUrl\}/.test(reader));
+check("article page has Comments, open", /<CommentsSection targetId=\{article\.id\} targetType="article"[^>]*defaultOpen/.test(reader));
+check("actions bar sits above the body", reader.indexOf("data-article-actions") < reader.indexOf("<ArticleBody"));
+check("only one Like button (two would each keep their own count)", (reader.match(/<LikeButton/g) || []).length === 1);
+check("comments stay closed by default elsewhere", /defaultOpen = false/.test(read("../src/components/CommentsSection.jsx")));
+
 console.log(`\n  passed: ${pass}`);
 if (fails.length) { console.log(`  FAILED: ${fails.length}`); fails.forEach((f) => console.log("   ✗ " + f)); window.close(); process.exit(1); }
 console.log("  headings show as headings; images never split a heading from its text\n");

@@ -1,7 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft, Loader2, MessageCircle } from "lucide-react";
+import LikeButton from "@/components/LikeButton";
+import ShareButtons from "@/components/ShareButtons";
+import CommentsSection from "@/components/CommentsSection";
+import { absoluteUrl } from "@/lib/seo";
+import { articlePath } from "@/lib/slugs";
 import { format } from "date-fns";
 import ArticleImage from "@/components/ArticleImage";
 import ArticleBody from "@/components/ArticleBody";
@@ -21,6 +26,14 @@ export default function ArticleReader() {
   const [writerArtist, setWriterArtist] = useState(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  // Signed-in reader, for Like and Comment (M2). Signed out: both say "Log in".
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    base44.auth.me().then((u) => { if (alive) setUser(u); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -84,6 +97,8 @@ export default function ArticleReader() {
   }
 
   const chips = [...(article.categories || []), ...(article.tags || [])];
+  const pageUrl = absoluteUrl(articlePath(article));
+  const shareTitle = `${article.title} — Art Future Club`;
 
   return (
     <>
@@ -126,7 +141,22 @@ export default function ArticleReader() {
             ))}
           </div>
         )}
+        {/* M2 (Julie, 28/12): Like, Share and Comments where they are seen —
+            right under the byline, and again (share + comments) at the end.
+            One Like button only: two would each keep their own count. */}
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-border py-3" data-article-actions>
+          <LikeButton targetId={article.id} targetType="article" userId={user?.id} />
+          <a href="#comments" className="flex items-center gap-1.5 font-mono-caps text-[11px] text-muted-foreground hover:text-foreground" data-jump-comments>
+            <MessageCircle className="h-4 w-4" /> Comments
+          </a>
+          <ShareButtons url={pageUrl} title={shareTitle} compact />
+        </div>
         <ArticleBody article={article} />
+        <section id="comments" className="mt-16 scroll-mt-24 border-t border-border pt-8" data-article-comments>
+          <div className="mb-6"><ShareButtons url={pageUrl} title={shareTitle} /></div>
+          <h2 className="font-heading text-2xl tracking-[-0.01em]">Comments</h2>
+          <CommentsSection targetId={article.id} targetType="article" userId={user?.id} userName={user?.full_name || "Member"} defaultOpen />
+        </section>
         <div className="mt-16">
           <NewsletterSubscribe source="article" />
         </div>

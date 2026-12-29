@@ -463,8 +463,9 @@ function describe(route, row, path) {
     noindex: row.published === false,
     heading: row.title || "Article",
     sub: row.subtitle || "",
-    // "## " marks a heading in article text (B4); crawlers get the words, not the marker.
-    body: String(row.body || row.content || "").replace(/^##(?=[ \t]|$)[ \t]*/gm, ""),
+    // "## " marks a heading in article text (B4) and **…** bold (M3); crawlers
+    // get the words, not the markers. Same rules as src/lib/articleText.js.
+    body: String(row.body || row.content || "").replace(/^##(?=[ \t]|$)[ \t]*/gm, "").replace(/\*\*(?=\S)([^*\n]*?\S)\*\*/g, "$1"),
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "Article",

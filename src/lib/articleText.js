@@ -45,6 +45,42 @@ export function parseArticleText(body) {
   return blocks;
 }
 
-/** The text with heading markers removed — for word counts and plain-text uses. */
+/*
+ * M3 (Julie, 28/12): bold inside the text, written **like this** (the "Bold"
+ * button wraps the selected words). Same line only, and not empty, so a stray
+ * "**" or "* * *" stays as typed. Two live articles already had **…** meant
+ * as bold and showed the asterisks (checked 2026-12-29).
+ */
+export const BOLD_MARK = "**";
+const BOLD_RE = /\*\*(?=\S)([^*\n]*?\S)\*\*/g;
+
+/** One line -> [{ text, bold }] pieces. */
+export function inlineParts(line) {
+  const parts = [];
+  let last = 0;
+  for (const m of String(line || "").matchAll(BOLD_RE)) {
+    if (m.index > last) parts.push({ text: line.slice(last, m.index), bold: false });
+    parts.push({ text: m[1], bold: true });
+    last = m.index + m[0].length;
+  }
+  if (last < String(line || "").length) parts.push({ text: line.slice(last), bold: false });
+  return parts;
+}
+
+/**
+ * M3: a paragraph -> its lines. A single Return inside a paragraph is a line
+ * break on the page (it used to be run into one line: 68 of 128 articles had
+ * exhibition details typed line by line). Blank lines at the very start or
+ * end of a paragraph are dropped from display only; the paragraph itself, and
+ * so every image placement, is unchanged.
+ */
+export function paragraphLines(text) {
+  const lines = String(text || "").split("\n");
+  while (lines.length && !lines[0].trim()) lines.shift();
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+  return lines;
+}
+
+/** The text with heading and bold markers removed — for word counts and plain-text uses. */
 export const plainArticleText = (body) =>
-  String(body || "").split("\n").map((l) => l.replace(HEADING_RE, "")).join("\n");
+  String(body || "").split("\n").map((l) => l.replace(HEADING_RE, "").replace(BOLD_RE, "$1")).join("\n");

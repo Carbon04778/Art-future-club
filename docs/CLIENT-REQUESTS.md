@@ -1092,3 +1092,38 @@ BUILT 2026-12-28 (v12, not pushed — owner: "don't push", test on localhost):
   article pages look up by readable address first, so no failing request on every article (to-do 7).
 - Tests: verify:adminforms 25 -> 48 (new L1 checks, and the test helper now loads each panel fresh —
   it had been silently reusing the first stub); verify:ai-events 269 -> 284 (L2/L3).
+
+## Julie, 28/12 (WhatsApp, relayed by the owner 2026-12-29, her words)
+
+> [14:17, 28/12/2026] also gallery in the middle on the editorials is no longer in the middle when i just posted it ended up at the end
+> [14:18, 28/12/2026] would we be able to add likes, comment and share to the articles as well? somewhere where its pretty obvious?
+> [14:25, 28/12/2026] also i just noticed the articles are still not able to edit the type (bold headers etc.) or layout it i seperate by a return button, it still connects the information in a paragraph form unless i put a space between each one
+
+Checked 2026-12-29 (live read-only, 128 articles, all published):
+- M1 Gallery at the end. Her article of 28/12 ("Hyper-Border: The Expanded Screen", 10 paragraphs,
+  22 images) is saved with layout image_after_intro = Intro image ticked, "Gallery in Middle" NOT
+  ticked, which puts the gallery at the end. New articles start with "Gallery in Middle" off; that
+  default has not changed since August (git), so nothing broke — but 110 of 128 articles use a
+  middle layout, so off is the wrong default for her.
+- M2 Likes, comments, share on articles: none of the three is on the article page today. The
+  like/comment tables accept any target type since 011; no database change needed.
+- M3 Single Return: text is split into paragraphs only at a blank line (src/lib/articleText.js), and
+  the page joins the lines of a paragraph. 68 of 128 articles have single Returns inside a paragraph
+  — mostly exhibition details (title / dates / venue on separate lines) now shown run together.
+  Headings: the "+ Add heading" button (B4) exists, but no article has ever used one (0 of 128).
+  Bold: 2 articles already contain **…** meant as bold ("fiber heart", "Southside arts hub"),
+  currently shown with the asterisks.
+
+BUILT 2026-12-29 (local commit, not pushed):
+- M1: a NEW article starts with "Gallery in Middle" ticked (ArticleForm). Existing articles keep
+  their saved layout. Her 28/12 article is unchanged: tick "Gallery in Middle" and save it (live
+  data is not changed from here).
+- M2: article page has a bar under the byline (Like, Comments link, share icons) and, after the
+  text, "Share" buttons plus an open Comments section. Uses the existing Like/Comment/Share
+  components with target type "article". One Like button only (two would each count separately).
+  CommentsSection gained an optional defaultOpen (other pages unchanged).
+- M3: a single Return is now a line break inside the paragraph; an empty line is still a new
+  paragraph (so image placement is unchanged). **words** show in bold, also in the 2 articles
+  that already had them. The editor has a toolbar on top of the text box: "+ Add heading" and
+  "B" (bold the selected words). Crawler text drops the ** markers.
+- Tests: verify:headings now 44 checks (adds line breaks, bold, toolbar, M1 default, M2 wiring).

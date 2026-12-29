@@ -7,10 +7,11 @@ import { MessageCircle, Send, Check, Loader2 } from "lucide-react";
  * thing being commented on is notified. They are optional so existing call
  * sites keep working; a comment without them simply notifies nobody.
  */
-export default function CommentsSection({ targetId, targetType, userId, userName, ownerId, ownerLabel }) {
+export default function CommentsSection({ targetId, targetType, userId, userName, ownerId, ownerLabel, defaultOpen = false }) {
   const [comments, setComments] = useState([]);
   const [body, setBody] = useState("");
-  const [open, setOpen] = useState(false);
+  // defaultOpen: the article page shows its comments straight away (M2).
+  const [open, setOpen] = useState(defaultOpen);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [posted, setPosted] = useState(false);

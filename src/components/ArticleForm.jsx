@@ -4,7 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { X, Loader2, Trash2 } from "lucide-react";
 import ArticlePreview from "@/components/ArticlePreview";
 import ImageCropBox from "@/components/ImageCropBox";
-import { HEADING_MARK, plainArticleText } from "@/lib/articleText";
+import { HEADING_MARK, BOLD_MARK, plainArticleText } from "@/lib/articleText";
 import { CHAPTER_NAMES } from "@/lib/chaptersData";
 
 // Which gallery-placement layouts also use a full-width intro image (images[0]).
@@ -84,7 +84,10 @@ export default function ArticleForm({ user, article, onClose, onCreated, onSaved
     cover_image_url: article?.cover_image_url || "",
     cover_image_alt: article?.cover_image_alt || "",
     cover_image_caption: article?.cover_image_caption || "",
-    layout: ["cover_top", "image_after_intro", "gallery_middle", "intro_middle"].includes(article?.layout) ? article.layout : "cover_top",
+    layout: ["cover_top", "image_after_intro", "gallery_middle", "intro_middle"].includes(article?.layout) ? article.layout
+      // M1 (Julie, 28/12): a NEW article starts with "Gallery in Middle" on —
+      // a gallery at the end surprised her. Existing articles keep their own.
+      : article ? "cover_top" : "gallery_middle",
     publish_date: toLocalInput(article?.publish_date),
     published: article?.published ?? true,
     featured: article?.featured ?? false,
@@ -151,6 +154,28 @@ export default function ArticleForm({ user, article, onClose, onCreated, onSaved
     set("body", before + insert + gap + after);
     const caret = before.length + insert.length;
     requestAnimationFrame(() => { el?.focus(); el?.setSelectionRange(caret, caret); });
+  };
+
+  /*
+   * M3 (Julie, 28/12): bold. Wraps the selected words in ** … ** (shown bold
+   * on the page); with nothing selected it inserts the pair and puts the
+   * cursor between them. Spaces at the edges of a selection stay outside, or
+   * "** word**" would not count as bold.
+   */
+  const addBold = () => {
+    const el = bodyRef.current;
+    const body = form.body || "";
+    const start = el ? el.selectionStart : body.length;
+    const end = el ? el.selectionEnd : body.length;
+    const picked = body.slice(start, end);
+    const lead = picked.match(/^\s*/)[0];
+    const trail = picked.slice(lead.length).match(/\s*$/)[0];
+    const core = picked.slice(lead.length, picked.length - trail.length);
+    const wrapped = `${lead}${BOLD_MARK}${core}${BOLD_MARK}${trail}`;
+    set("body", body.slice(0, start) + wrapped + body.slice(end));
+    const caretStart = start + lead.length + BOLD_MARK.length;
+    const caretEnd = caretStart + core.length;
+    requestAnimationFrame(() => { el?.focus(); el?.setSelectionRange(caretStart, caretEnd); });
   };
 
   // A publish date in the future hides the article from everyone. Declared
@@ -502,17 +527,25 @@ export default function ArticleForm({ user, article, onClose, onCreated, onSaved
               <div><label className="font-mono-caps text-[11px] text-muted-foreground">Author</label><input className={`${input} mt-2`} value={form.author_name} onChange={(e) => set("author_name", e.target.value)} /></div>
             </div>
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <label className="font-mono-caps text-[11px] text-muted-foreground">Body *</label>
-                {/* B4: headings — larger, bold text between sections. */}
-                <button type="button" onClick={addHeading}
-                  className="border border-border px-2.5 py-1 font-mono-caps text-[10px] text-muted-foreground hover:border-primary hover:text-primary">
+              <label className="font-mono-caps text-[11px] text-muted-foreground">Body *</label>
+              {/* B4 + M3: a toolbar right on top of the text, so it is found.
+                  Heading = larger, bold text between sections; Bold = the
+                  selected words in bold. onMouseDown keeps the selection. */}
+              <div className="mt-2 flex flex-wrap items-center gap-2 border border-b-0 border-border bg-muted/40 px-2 py-1.5" data-body-toolbar>
+                <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={addHeading}
+                  className="border border-border bg-background px-3 py-1 font-heading text-sm font-semibold hover:border-primary hover:text-primary" title="Start a heading">
                   + Add heading
                 </button>
+                <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={addBold}
+                  className="border border-border bg-background px-3 py-1 text-sm font-bold hover:border-primary hover:text-primary" title="Make the selected words bold" data-bold-button>
+                  B
+                </button>
+                <span className="text-xs text-muted-foreground">Select words, then press B to make them bold.</span>
               </div>
-              <textarea ref={bodyRef} className={`${input} mt-2 resize-none`} rows={10} value={form.body} onChange={(e) => set("body", e.target.value)} required placeholder="Use blank lines to separate paragraphs." />
+              <textarea ref={bodyRef} className={`${input} resize-none`} rows={14} value={form.body} onChange={(e) => set("body", e.target.value)} required placeholder={"Return = new line.\nEmpty line = new paragraph."} />
               <p className="mt-1 text-xs text-muted-foreground">
-                A paragraph that starts with <code className="font-mono">## </code> shows as a heading — larger, bold text. Press "Add heading" to start one.
+                <b>Return</b> starts a new line (good for exhibition details). An <b>empty line</b> starts a new paragraph — the middle gallery and the closing image are placed between paragraphs.
+                A line that starts with <code className="font-mono">## </code> shows as a heading, and <code className="font-mono">**words**</code> show in bold — on the page they are styled (see the Live Preview).
               </p>
             </div>
 

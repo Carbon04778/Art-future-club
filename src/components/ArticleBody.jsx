@@ -1,6 +1,6 @@
 import React from "react";
 import ArticleImage from "@/components/ArticleImage";
-import { parseArticleText } from "@/lib/articleText";
+import { parseArticleText, paragraphLines, inlineParts } from "@/lib/articleText";
 import ArticleGallery from "@/components/ArticleGallery";
 
 /**
@@ -27,7 +27,19 @@ function TextBlock({ block }) {
       </h2>
     );
   }
-  return <p className="mb-6 text-lg leading-relaxed text-foreground">{block.text}</p>;
+  // M3: each Return is a new line, and **words** are bold. The block's text is
+  // not changed — only how it is shown — so image placement stays the same.
+  const lines = paragraphLines(block.text);
+  return (
+    <p className="mb-6 text-lg leading-relaxed text-foreground">
+      {lines.map((line, i) => (
+        <React.Fragment key={i}>
+          {i > 0 && <br />}
+          {inlineParts(line).map((part, j) => (part.bold ? <strong key={j} className="font-semibold">{part.text}</strong> : <React.Fragment key={j}>{part.text}</React.Fragment>))}
+        </React.Fragment>
+      ))}
+    </p>
+  );
 }
 
 export default function ArticleBody({ article }) {
