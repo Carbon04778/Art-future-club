@@ -62,6 +62,7 @@ export default function AboutUs() {
                 { name: "Saskia Key", role: "Editorial Editor", city: "Zurich", img: "/images/team/saskia-key.webp" },
                 { name: "Erynne Byrd-Quigtar", role: "Editorial Editor", city: "Seattle", img: "/images/team/erynne-byrd-quigtar.webp" },
                 { name: "Heidi Mak", role: "Editorial Editor", city: "Hong Kong", img: "/images/team/heidi-mak.webp" },
+                { name: "Akinyosola Emmanuel", role: "Web Developer", city: "Lagos", img: "/images/team/akinyosola-emmanuel.webp" },
               ].map((p) => (
                 <div key={p.name} className="group">
                   <div className="aspect-[4/5] overflow-hidden bg-muted">
